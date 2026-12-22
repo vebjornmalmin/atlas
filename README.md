@@ -37,6 +37,8 @@ Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygge
 
 Ikke kontrollert i simulatoren: full lagring og en databaseforbindelse som lukkes i bakgrunnen (dekket av tester eller kode, ikke fremkalt), sammenslåing fra to ekte telefoner, om iPhone rydder bort data over tid, VoiceOver i bruk, stilen Normal, og hvor lang tid en kopi tar på en ekte telefon med flere års historikk.
 
+Publisert 22. desember 2026: app 1.13.0, utgivelse `23cc3c34b8f3`, kunnskapspakke 2.3.0, via Wrangler fra `main` (`05f2315`), som alt var sendt til GitHub. `/version.json` viser den nye utgivelsen, `/` svarer med sikkerhetshodene, og `/api/*` som ikke finnes, svarer 404. Den installerte hjemmeskjermappen for den publiserte adressen i iPhone 17 Pro-simulatoren viste «En ny utgave er klar», oppdaterte seg fra 1.12.0, viste app 1.13.0 og Trygghet i Innstillinger, og sto på samme side etter at den var lukket helt og åpnet igjen. Den hadde ingen svar, så automatiske kopier er bare prøvd lokalt.
+
 ## 1.12.0: Skattkister og Samlingen
 
 Læring gir **kister**, og kistene gir **samlekort** laget av kunnskapen i Atlas. Kortene samles i **Samlingen**, en ny fane i Atlas.
