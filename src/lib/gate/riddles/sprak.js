@@ -162,7 +162,7 @@ export default [
   {id: 'norsk-tegnsprak', name: 'Norsk tegnspråk', kind: 'begrep', page: 'unit:spr-hva-er-sprak', fields: ['sprak'], from: ['spr-hva-er-sprak', 'spr-samisk-og-truede-sprak', 'lit-norsk-sprak'], years: null, place: 'norway', accept: ['Tegnspråk', 'Tegnspråket'],
     clues: ['Jeg kan si to ting på én gang, og det helt uten lyd.',
       'Jeg har min egen grammatikk, og rekkefølgen betyr mindre hos meg enn i tale.',
-      'Britene har sin egen slektning av meg, og amerikanerne har en annen, enda de hørende der snakker samme språk.',
+      'Britene har sitt eget av mitt slag, og amerikanerne har et annet, enda de hørende i begge landene snakker samme språk.',
       'Hos meg er det hendene som fører ordet.',
       'Språkloven fra 2022 verner meg, sammen med blant annet kvensk og romani.',
       'Jeg er språket til døve her i landet.'],
