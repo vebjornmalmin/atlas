@@ -850,7 +850,7 @@
 <main id="main-view" tabindex="-1">
   {#if error}<div class="banner error" role="alert"><p>{error}</p><button class="quiet" onclick={()=>error=''}>Lukk</button></div>{/if}
   {#if offlineTest}<div class="banner warm stacked" role="status"><div><p class="eyebrow">NETTVERKET ER AVSLÅTT FOR APPEN</p><p class="muted">Frakoblet test: innhold hentes bare fra det som er lagret på enheten.</p></div><button class="secondary sm" onclick={()=>run(()=>offlineMode(false))}>Avslutt frakoblet test</button></div>{/if}
-  {#if updateReady && !sessionScreen && !quizoffInfo?.inGame && !playing}<div class="banner" role="status"><div><p><strong>En ny utgave er klar.</strong></p><p class="muted">Fremgangen beholdes.</p></div><button class="primary sm" disabled={busy} onclick={()=>run(applyUpdate)}>Oppdater appen</button></div>{/if}
+  {#if updateReady && !sessionScreen && !quizoffInfo?.inGame && !playing && !(view==='atlas' && entry)}<div class="banner" role="status"><div><p><strong>En ny utgave er klar.</strong></p><p class="muted">Fremgangen beholdes.</p></div><button class="primary sm" disabled={busy} onclick={()=>run(applyUpdate)}>Oppdater appen</button></div>{/if}
   {#if loading}
     <section class="hero"><h1>Laster quiz…</h1></section><div class="card skeleton" aria-busy="true"><span></span><span></span></div>{#if slowStart}<p class="muted">Det tar lengre tid enn vanlig. Første gang hentes hele kunnskapsbiblioteket.</p><button class="secondary" onclick={()=>stopped=new SafetyStop('crash','Oppstarten tok for lang tid.')}>Få hjelp</button>{/if}
   {:else if !data}

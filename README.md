@@ -38,6 +38,8 @@ Ved gjennomgangen etterpå ble det rettet at spørsmål om steder som begynner p
 
 Ikke kontrollert i simulatoren: at siden starter øverst når man går fra resultatet til nytt spill, og hvordan et spill avsluttes når et besvart kort er borte, et helt spill spilt for hånd fra start til slutt, tiden et spill tar for et menneske (anslått fra 29 spørsmål), kisten når den faktisk blir gitt (en seier tidligere samme dag gjorde at den kommer senere), trinn 3 til 5 utover ett spørsmål på trinn 3, sammenslåing fra to telefoner og skadde spill (dekket av tester), lydene, redusert bevegelse, VoiceOver i bruk, og flyten i kartet på en ekte telefon. Balansen er simulert, ikke prøvd med ekte spillere. Atlas har få kort om Afrikas horn, Øst- og Sentral-Afrika, New Zealand og Karibia, så der handler flere av spørsmålene om verdensdelen og faget enn om stedet.
 
+Publisert 22. desember 2026: app 1.17.0, utgivelse `cc62fa9e05f8`, kunnskapspakke 2.4.1, via Wrangler fra `main` (`f515a84`), som alt var sendt til GitHub. `/version.json` viser den nye utgivelsen, `/` svarer med sikkerhetshodene, og `/api/*` som ikke finnes, svarer 404. Den installerte hjemmeskjermappen for den publiserte adressen i iPhone 17 Pro-simulatoren viste «En ny utgave er klar», oppdaterte seg fra 1.16.0, viste Erobringen i Spill, og sto på siden for et nytt spill etter at appen var lukket helt og åpnet igjen. Selve spillet er bare spilt lokalt.
+
 ## 1.16.0: Søk og leksikon
 
 Alt Atlas vet, kan nå finnes og leses.
