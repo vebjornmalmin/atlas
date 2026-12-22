@@ -148,7 +148,7 @@
             "u + bru + kbar",
             "ubruk + b + ar"
           ],
-          "explain": "Hver del har sin egen oppgave: «u» nekter, «bruk» er kjernen, og «bar» forteller at noe lar seg gjøre. Slike deler kalles morfemer, og læren om dem og om bøyning heter morfologi. De samme delene går igjen i ord som «uklar» og «brennbar».",
+          "explain": "Hver del har sin egen oppgave: «u» nekter, «bruk» er kjernen, og «bar» forteller at noe lar seg gjøre. Slike deler kalles morfemer, og læren om dem og om bøyning heter morfologi.",
           "hint": "Se etter deler som går igjen i andre ord, som «uklar» og «brennbar»."
         },
         {
@@ -406,7 +406,7 @@
             "Sanskritt",
             "Vedisk"
           ],
-          "explain": "De eldste hinduistiske tekstene er på dette språket, og lærde bruker det fortsatt, omtrent som latin i middelalderens Europa. Vi har også lånt ord derfra, blant annet yoga, karma og nirvana.",
+          "explain": "De eldste hinduistiske tekstene er på dette språket, og lærde bruker det fortsatt, omtrent som latin i middelalderens Europa.",
           "hint": "Ordene yoga, karma og nirvana kommer fra dette språket."
         },
         {
@@ -594,8 +594,8 @@
           "url": "https://sites.utexas.edu/dsb/tokens/the-evolution-of-writing/"
         },
         {
-          "title": "How Humans Invented Writing – Four Different Times – Discover Magazine",
-          "url": "https://www.discovermagazine.com/how-humans-invented-writing-four-different-times-135"
+          "title": "Origins of writing – University of Chicago News",
+          "url": "https://news.uchicago.edu/story/origins-writing-make-engaging-new-exhibition-oriental-institute-museum"
         }
       ],
       "cards": [
@@ -721,11 +721,13 @@
           "items": [
             {
               "label": "Kileskriften oppstår i Mesopotamia",
-              "year": -3200
+              "year": -3200,
+              "approx": true
             },
             {
               "label": "Kinesiske tegn risses i spådomsbein",
-              "year": -1300
+              "year": -1200,
+              "approx": true
             },
             {
               "label": "Teksten på Rosettasteinen hugges inn",
@@ -796,8 +798,8 @@
             "Vietnam",
             "Mongolia"
           ],
-          "explain": "Skriften, hangul, har bokstaver som viser hvordan munnen formes når lyden uttales, og de settes sammen til én blokk for hver stavelse. Før det skrev landet med kinesiske tegn.",
-          "hint": "I dag er landet delt i to stater, og begge bruker skriften."
+          "explain": "Skriften, hangul, har bokstaver som viser hvordan munnen formes når lyden uttales. Den brukes i dag både i nord og sør. Før det skrev landet med kinesiske tegn.",
+          "hint": "Bokstavene i skriften samles i blokker, én for hver stavelse."
         }
       ]
     },
@@ -926,7 +928,7 @@
             "Det greske"
           ],
           "explain": "Det arabiske er nummer to og brukes også til språk som ikke er i slekt med arabisk, som persisk. Hindi skrives med devanagari, en indisk skrift som trolig har fjerne røtter i de samme semittiske bokstavene.",
-          "hint": "Du leser det nå."
+          "hint": "Det fulgte først med Romerriket og senere med europeiske kolonier over hele verden."
         },
         {
           "id": "spr-alfabetet-greske-vokaler",
@@ -992,19 +994,23 @@
           "items": [
             {
               "label": "De eldste semittiske alfabetene",
-              "year": -1600
+              "year": -1600,
+              "approx": true
             },
             {
               "label": "Grekerne får sitt alfabet",
-              "year": -900
+              "year": -900,
+              "approx": true
             },
             {
               "label": "Romerne tar i bruk alfabetet",
-              "year": -650
+              "year": -650,
+              "approx": true
             },
             {
               "label": "Kyrillos og Methodios lager skrift for slavisk",
-              "year": 860
+              "year": 860,
+              "approx": true
             },
             {
               "label": "Å erstatter aa i norsk",
@@ -1275,26 +1281,30 @@
           "items": [
             {
               "label": "Runer risses på en kam fra Fyn i Danmark",
-              "year": 160
+              "year": 160,
+              "approx": true
             },
             {
               "label": "Tunesteinen i Østfold får innskrift",
-              "year": 350
+              "year": 350,
+              "approx": true
             },
             {
               "label": "Norrønt har avløst urnordisk",
-              "year": 700
+              "year": 700,
+              "approx": true
             },
             {
               "label": "Svartedauden svekker den norske skrivetradisjonen",
-              "year": 1350
+              "year": 1350,
+              "approx": true
             },
             {
               "label": "Reformasjonen styrker dansk som skriftspråk",
               "year": 1537
             }
           ],
-          "explain": "Kammen har den eldste sikre runeinnskriften vi kjenner. Tunesteinen er fra 300-tallet og er skrevet på urnordisk. Den ble reist etter en mann som het Wodurid, og nevner tre døtre og arvinger.",
+          "explain": "De tre første årstallene er avrundet: Kammen, med den eldste sikre runeinnskriften vi kjenner, er fra rundt 160, Tunesteinen er fra 300-tallet, og overgangen til norrønt var gradvis. Tunesteinen ble reist etter en mann som het Wodurid, og nevner tre døtre og arvinger.",
           "hint": "Tunesteinen er skrevet på urnordisk."
         },
         {
@@ -1364,7 +1374,7 @@
       ],
       "summary": "Norge har to skriftspråk, mange dialekter og ikke noe offisielt talespråk, og det er uvanlig i Europa.",
       "lesson": [
-        "Bokmål og nynorsk er skriftspråk. I tale bruker de fleste dialekt, også i offentlige sammenhenger. Norge har ikke noe offisielt standardtalemål. I mange andre land går folk over til et felles standardspråk i offentlige sammenhenger, og dialekter har gjerne lavere status. Allerede rundt 1880 ble det bestemt at norske skolebarn skulle få bruke sitt eget talemål.",
+        "Bokmål og nynorsk er skriftspråk. I tale bruker de fleste dialekt, også i offentlige sammenhenger. Norge har ikke noe offisielt standardtalemål. I mange andre land går folk over til et felles standardspråk i offentlige sammenhenger, og dialekter har gjerne lavere status. Allerede i 1879 slo regjeringen fast at undervisningen skulle foregå på barnas eget talemål.",
         "Dialektene deles vanligvis i fire grupper: østlandsk, vestlandsk, trøndersk og nordnorsk. Fjell, skog og store avstander gjorde at talen utviklet seg ulikt. Kjente skillemerker er tonegangen, r-lyden og tjukk l, som hører til på Østlandet og i Trøndelag. De fleste dialekter har også to tonelag, det vil si ulike melodier som skiller ord som «bønder» og «bønner».",
         "Bokmål ble til ved at dansk ble fornorsket. Et vendepunkt var rettskrivingsreformen i 1907, som blant annet innførte «dyp» og «vite» for «dyb» og «vide». Hver grunnskole har enten bokmål eller nynorsk som hovedmål. Nynorsk står sterkest på Vestlandet, men andelen elever synker: fra 17,7 prosent i 1992 til 11,1 prosent i 2025. Samtidig blir dialektene likere, særlig innenfor hver region."
       ],
@@ -2038,7 +2048,7 @@
             "Pidgin-språk",
             "Et pidginspråk"
           ],
-          "explain": "Norge har hatt sitt eget: russenorsk, som ble brukt i pomorhandelen mellom russere og nordmenn i Nord-Norge fram til første verdenskrig. De som brukte det, trodde ofte at de snakket den andres språk.",
+          "explain": "Norge har hatt sitt eget: russenorsk, som ble brukt i pomorhandelen mellom russere og nordmenn i Nord-Norge fram til første verdenskrig. Det ble også kalt «moja på tvoja», etter de russiske ordene for «min» og «din».",
           "hint": "Russenorsk i pomorhandelen er et norsk eksempel."
         },
         {

@@ -257,7 +257,7 @@ export function compileCore(domains) {
         if (card.type === 'year') Object.assign(target, {answerFormat: 'year', tolerance: card.tolerance || 0});
         if (card.type === 'number') Object.assign(target, {answerFormat: 'number', tolerance: Number(card.tolerance || 0), ...(card.unit ? {numberUnit: card.unit} : {})});
         if (card.type === 'text') target.answerFormat = 'short';
-        if (card.type === 'order') target.timeline = {id, title: card.prompt, items: card.items.map((item, i) => ({id: `${card.id}-${i}`, label: item.label, year: item.year}))};
+        if (card.type === 'order') target.timeline = {id, title: card.prompt, items: card.items.map((item, i) => ({id: `${card.id}-${i}`, label: item.label, year: item.year, ...(item.approx && {approx: true})}))};
         if (card.type === 'match') target.pairs = card.pairs.map((pair, i) => ({id: `${card.id}-${i}`, label: pair.left, answer: pair.right}));
         targets.push({...target, ...assessDifficulty(target)});
         claims.push({id: factId, entityIds: [entityId], relationshipIds: [], statement: card.explain, sourceIds: [...sourceIds], evidenceStatus: 'documented'});

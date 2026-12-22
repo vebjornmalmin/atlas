@@ -84,6 +84,10 @@ Nettverket stengte for snl.no under gjennomgangen. Anmelderne endret bare fakta 
 
 Påstander om noe som endrer seg (Voyager 1, månelandinger, oppskytinger fra Andøya, land som har sluttet seg til Svalbardtraktaten) er formulert slik at de holder seg, men må sjekkes på nytt ved senere gjennomganger.
 
+## Tre nye fagområder (desember 2026)
+
+Økonomi (8 emner), Språk og skrift (8) og Religion og myter (9) kom med kunnskapspakke 2.4.0, som har 1845 kort i 145 emner og 18 fagområder. Årstall, tall, navn og rekkefølger i de nye emnene er kontrollert mot kildene i hvert emne av en annen enn den som skrev dem. Tall som endrer seg fra år til år (skattesatser, medlemstall, andeler av statsbudsjettet), står med årstall og må ses over ved senere gjennomganger. I religionsemnene står trosinnhold som det tilhengerne tror eller det fortellingene sier, ikke som fakta.
+
 ## Kart
 
 Emnene om verdensdeler og Norge kobles til kartøving. Kartet bruker de 176 landene i kartpakken med norske navn fra registeret; land som er for små til å treffes med en finger på telefonen, er utelatt.

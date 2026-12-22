@@ -191,14 +191,14 @@ Tellingen mot `public/knowledge/foundation.json`:
 
 | | Kort |
 |---|---|
-| Kjernekort i pakken | 1520 |
-| Flervalg (alle har tre egne gale alternativer) | 734 |
-| Tekstsvar: kort svar / årstall / tall | 435 / 76 / 34 (545 til sammen) |
-| **I puljen** | **1279** |
-| Forklaring, med «Med forklaringer» | 120 (ett per emne, 6–12 per fagområde) |
-| Utelatt: kobling / rekkefølge | 45 / 76 |
+| Kjernekort i pakken | 1845 |
+| Flervalg (alle har tre egne gale alternativer) | 914 |
+| Tekstsvar: kort svar / årstall / tall | 518 / 86 / 35 (639 til sammen) |
+| **I puljen** | **1553** |
+| Forklaring, med «Med forklaringer» | 145 (ett per emne, 6–12 per fagområde) |
+| Utelatt: kobling / rekkefølge | 62 / 85 |
 
-Puljen dekker 120 emner og alle 15 fagområder. Et fagområde kan velges som tema når det har minst 10 kort i puljen uten forklaringene; det laveste har 47. Alternativt kan temaet være «blandet».
+Puljen dekker 145 emner og alle 18 fagområder. Et fagområde kan velges som tema når det har minst 10 kort i puljen uten forklaringene; det laveste har 47. Alternativt kan temaet være «blandet».
 
 ### Hvordan spørsmålene velges
 

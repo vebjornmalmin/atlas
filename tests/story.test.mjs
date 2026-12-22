@@ -47,6 +47,9 @@ test('«samtidig i verden» compares events from two subjects in the same period
     assert.ok(t.sourceIds.length);
   }
   assert.equal(new Set(rows.map(t => t.id)).size, rows.length);
+  const estimates = new Set(data.targets.flatMap(t => t.timeline?.items || []).filter(i => i.approx).map(i => i.id));
+  assert.ok(estimates.size);
+  assert.ok(rows.every(t => t.items.every(i => !estimates.has(i.id))), 'an estimated year cannot decide what came first');
 });
 
 test('perspectives are woven into the chapter only from units the learner has met', () => {

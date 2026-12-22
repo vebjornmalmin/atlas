@@ -326,6 +326,10 @@
         {
           "title": "Religion i Norge – Store norske leksikon",
           "url": "https://snl.no/Religion_i_Norge"
+        },
+        {
+          "title": "sjekting – Store norske leksikon",
+          "url": "https://snl.no/sjekting"
         }
       ],
       "cards": [
@@ -425,7 +429,7 @@
             "koscher mat",
             "kosher mat"
           ],
-          "explain": "Svin og skalldyr er ikke tillatt, og kjøtt og melk holdes fra hverandre. Dyrene skal slaktes rituelt. Slik slakting er forbudt ved lov i Norge, så norske jøder må importere kjøttet.",
+          "explain": "Svin og skalldyr er ikke tillatt, og kjøtt og melk holdes fra hverandre. Dyrene skal slaktes rituelt og uten bedøvelse. Norsk lov krever bedøvelse, så norske jøder må importere kjøttet.",
           "hint": "Ordet er hebraisk, og det motsatte heter terefa."
         },
         {
@@ -482,7 +486,8 @@
             },
             {
               "label": "Det andre tempelet innvies",
-              "year": -515
+              "year": -515,
+              "approx": true
             },
             {
               "label": "Romerne brenner tempelet",
@@ -739,7 +744,8 @@
           "items": [
             {
               "label": "Jesus blir korsfestet (omkring)",
-              "year": 30
+              "year": 30,
+              "approx": true
             },
             {
               "label": "De kristne får religionsfrihet i Romerriket",
@@ -868,6 +874,10 @@
         {
           "title": "sjiaislam – Store norske leksikon",
           "url": "https://snl.no/sjiaislam"
+        },
+        {
+          "title": "zakat – Store norske leksikon",
+          "url": "https://snl.no/zakat"
         }
       ],
       "cards": [
@@ -938,7 +948,7 @@
             "ramazan",
             "måneden ramadan"
           ],
-          "explain": "Måneden minner om Muhammeds første åpenbaring. Syke, gamle, reisende, gravide og barn er fritatt. Måltidet etter solnedgang, iftar, samler ofte hele familien, og fasten avsluttes med festen id al-fitr.",
+          "explain": "Ifølge muslimsk tro fikk Muhammed den første åpenbaringen i denne måneden. Syke, gamle, reisende, gravide og barn er fritatt. Måltidet etter solnedgang, iftar, samler ofte hele familien, og fasten avsluttes med festen id al-fitr.",
           "hint": "Det er den niende måneden i den islamske kalenderen."
         },
         {
@@ -1059,7 +1069,7 @@
             "Pakistan"
           ],
           "explain": "Også Irak, Aserbajdsjan og Bahrain har sjiamuslimsk flertall. Da Iran ble en stormakt på 1500-tallet, ble retningen brukt til å samle folket mot det sunnimuslimske osmanske riket.",
-          "hint": "Landet het Persia fram til 1935."
+          "hint": "Landet ble en stormakt på 1500-tallet og lå i strid med det osmanske riket."
         }
       ]
     },
@@ -1073,14 +1083,14 @@
       "summary": "Hinduismen er et mangfold av tradisjoner fra India, holdt sammen av tanker om plikt, gjenfødelse og frigjøring.",
       "lesson": [
         "Hinduisme er et samlenavn på mange tradisjoner fra India. Den har verken stifter, felles trosbekjennelse eller øverste ledelse. De eldste hellige tekstene er Vedaene. I de senere upanishadene finner vi læren om gjenfødelse og tanken om at menneskets innerste selv, atman, hører sammen med brahman, verdensaltet. For mange er livets endelige mål moksha, frihet fra gjenfødelsene.",
-        "Mange guder tilbes, og mange hinduer har et særlig forhold til én av dem. Vishnu beskytter verden og stiger ned på jorda i skikkelser, kalt avatarer, som Krishna og Rama. Shiva er både asketen som mediterer i fjellene, og danseren som skaper og ødelegger verden. Gudinnen kan være Durga, som kjemper mot demoner. Den viktigste formen for tilbedelse heter puja: Guden, til stede i en statue, får mat og stell som en æret gjest, i tempelet eller hjemme.",
+        "Mange hinduer har et særlig forhold til én av de mange gudene. Ifølge mytene beskytter Vishnu verden og stiger ned på jorda i skikkelser, kalt avatarer, som Krishna og Rama. Shiva er både asketen som mediterer i fjellene, og danseren som skaper og ødelegger verden. Gudinnen kan være Durga, som kjemper mot demoner. Den viktigste formen for tilbedelse heter puja: Guden regnes som til stede i en statue og får mat og stell som en æret gjest, i tempelet eller hjemme.",
         "Dharma er den rette ordenen i verden og pliktene den gir hver enkelt, ut fra blant annet alder og plass i samfunnet. I Bhagavadgita forklarer Krishna krigeren Arjuna at han skal gjøre sin plikt uten å tenke på egen vinning. I kastesystemet fødes folk inn i grupper med ulik rang. India har forbudt diskriminering på grunn av kaste, men systemet spiller fortsatt en rolle."
       ],
       "keyPoints": [
         "Hinduismen er et mangfold uten felles stifter, trosbekjennelse eller ledelse.",
         "Moksha er frihet fra rundgangen av fødsel og død.",
         "Dharma er den rette ordenen og pliktene den gir hver enkelt.",
-        "Vishnu stiger ned på jorda i skikkelser som Krishna og Rama når verden er truet.",
+        "Ifølge mytene stiger Vishnu ned på jorda i skikkelser som Krishna og Rama når verden er truet.",
         "I puja blir guden behandlet som en æret gjest."
       ],
       "sources": [
@@ -1139,6 +1149,14 @@
         {
           "title": "avatar (IT) – Store norske leksikon",
           "url": "https://snl.no/avatar_-_IT"
+        },
+        {
+          "title": "gjenfødelse – Store norske leksikon",
+          "url": "https://snl.no/gjenf%C3%B8delse"
+        },
+        {
+          "title": "bhakti – Store norske leksikon",
+          "url": "https://snl.no/bhakti"
         }
       ],
       "cards": [
@@ -1256,7 +1274,7 @@
             "Shiva Nataraja",
             "Nataraja"
           ],
-          "explain": "Gjennom håret hans renner den hellige elva Ganges ned på jorda. Med gudinnen Parvati har han sønnen Ganesha, som er lett å kjenne på elefanthodet. Byen Varanasi ved Ganges er viet til ham.",
+          "explain": "I mytene renner den hellige elva Ganges gjennom håret hans og ned på jorda. Med gudinnen Parvati har han sønnen Ganesha, som er lett å kjenne på elefanthodet. Byen Varanasi ved Ganges er viet til ham.",
           "hint": "Han holder ifølge mytene til på fjellet Kailasha i Himalaya-området."
         },
         {
@@ -1303,7 +1321,7 @@
           "id": "rel-hinduismen-kaste-karma",
           "step": 3,
           "type": "choice",
-          "prompt": "Hvordan har læren om karma tradisjonelt blitt brukt til å forklare hvilken kaste et menneske fødes inn i?",
+          "prompt": "Hvordan har læren om karma tradisjonelt blitt brukt til å forklare at mennesker fødes inn i ulike kår, for eksempel i en høy eller lav kaste?",
           "answer": "Som en følge av handlinger i tidligere liv",
           "distractors": [
             "Som en belønning for flid i dette livet",
@@ -1470,7 +1488,7 @@
           "distractors": [
             "De har ofret dyr på vegne av folket",
             "De har valgt hver nye Buddha",
-            "De har styrt de buddhistiske landene"
+            "De har krevd inn skatt for kongene"
           ],
           "explain": "Fellesskapet deres kalles sangha. Legfolket gir mat og klær og får til gjengjeld god karma. Nonneordenen ble etablert senere enn munkeordenen, og ordinasjon av nonner er i dag omstridt i theravada.",
           "hint": "Tenk på hvem som hadde tid til å lære tekstene utenat."
@@ -1593,7 +1611,7 @@
             "Han er valgt av munker fra hele verden",
             "Han har skrevet de hellige tekstene deres"
           ],
-          "explain": "Når en Dalai Lama dør, leter man etter barnet han er gjenfødt i. Den nåværende flyktet til India i 1959 og fikk Nobels fredspris i 1989. Han er ikke leder for alle buddhister, og i 2011 ga han fra seg den politiske makten.",
+          "explain": "Når en Dalai Lama dør, leter man etter barnet man mener han er gjenfødt i. Den nåværende flyktet til India i 1959 og fikk Nobels fredspris i 1989. Han er ikke leder for alle buddhister, og i 2011 ga han fra seg den politiske makten.",
           "hint": "Tittelen går verken i arv eller avgjøres ved avstemning."
         },
         {
@@ -1693,6 +1711,10 @@
         {
           "title": "fredag – Store norske leksikon",
           "url": "https://snl.no/fredag"
+        },
+        {
+          "title": "Hel – Store norske leksikon",
+          "url": "https://snl.no/Hel"
         }
       ],
       "cards": [
@@ -1874,7 +1896,7 @@
             "I Jelling"
           ],
           "explain": "Ifølge ham sto Tor i midten med Odin og Frøy på hver side, og hvert niende år var det en stor offerfest. Også Mære i Trøndelag nevnes i sagaene som et sted for blot.",
-          "hint": "Stedet ligger i dagens Sverige."
+          "hint": "Ifølge Adam var det svearne som samlet seg der."
         },
         {
           "id": "rel-norron-mytologi-hel",
@@ -2197,12 +2219,12 @@
       ],
       "summary": "Norge har gått fra én påbudt tro til religionsfrihet og mangfold, og den gamle samiske religionen er igjen blitt et tema.",
       "lesson": [
-        "Den norske kirke er størst. Andelen medlemmer har sunket, men er fortsatt over halvparten: 61 prosent av befolkningen i 2025, mot 73 prosent ti år før. I andre tros- og livssynssamfunn er det rundt 800 000 medlemmer. Nesten halvparten av dem tilhører kristne kirker, som Den katolske kirke. En firedel tilhører islamske samfunn, og en femdel livssynssamfunn som Human-Etisk Forbund. Medlemskap og tro er likevel ikke det samme.",
+        "Den norske kirke er størst. Andelen medlemmer har sunket, men er fortsatt over halvparten: 61 prosent av befolkningen i 2025, mot 73 prosent ti år før. I 2026 hadde andre tros- og livssynssamfunn rundt 800 000 medlemmer. Nesten halvparten av dem tilhørte kristne kirker, som Den katolske kirke. En firedel tilhørte islamske samfunn, og en femdel livssynssamfunn som Human-Etisk Forbund. Medlemskap og tro er likevel ikke det samme.",
         "Religionsfriheten kom gradvis. Etter 1814 var luthersk kristendom statens religion, og jøder hadde ikke adgang til landet. Dissenterloven av 1845 lot andre kristne samfunn etablere seg, og forbudet mot jøder ble opphevet i 1851. Først i 1964 ble fri religionsutøvelse for alle skrevet inn i Grunnloven. I dag får registrerte tros- og livssynssamfunn støtte fra staten etter hvor mange medlemmer de har.",
         "I den gamle samiske religionen var naturen besjelet, og hellige steder kunne være fjell eller steiner. Noaiden var bindeleddet til guder og ånder og brukte tromme. På 1600- og 1700-tallet ble religionen motarbeidet med misjon, straff og brenning av trommer. Siden ble læstadianismen, en luthersk vekkelse fra 1840-årene, viktig i nord. De siste tiårene har interessen for den gamle religionen vokst igjen."
       ],
       "keyPoints": [
-        "Omtrent seks av ti i Norge er medlemmer av Den norske kirke, men andelen synker.",
+        "Omtrent seks av ti i Norge var medlemmer av Den norske kirke i 2025, og andelen synker.",
         "De fleste medlemmene i andre trossamfunn er også kristne.",
         "Religionsfriheten kom gradvis, og ble skrevet inn i Grunnloven for alle i 1964.",
         "I den gamle samiske religionen var naturen besjelet, og noaiden var bindeleddet til åndene.",
@@ -2275,14 +2297,14 @@
           "id": "rel-norge-medlemstall",
           "step": 1,
           "type": "choice",
-          "prompt": "Hvordan har andelen medlemmer i Den norske kirke utviklet seg de siste ti årene?",
+          "prompt": "Hvordan har andelen medlemmer i Den norske kirke utviklet seg fra 2015 til 2025?",
           "answer": "Den har sunket, men er over halvparten",
           "distractors": [
             "Den har sunket til under en firedel",
             "Den har holdt seg helt stabil",
             "Den har økt etter skillet fra staten"
           ],
-          "explain": "Omtrent halvparten av de nyfødte blir døpt. Medlemskap sier ikke alt om tro: I 2020 svarte bare 47 prosent av de voksne at de tilhører en religion eller trosretning, langt færre enn dem som er medlem et sted.",
+          "explain": "Omtrent halvparten av de nyfødte ble døpt i 2025. Medlemskap sier ikke alt om tro: I 2020 svarte bare 47 prosent av de voksne at de tilhører en religion eller trosretning, langt færre enn dem som er medlem et sted.",
           "hint": "Tenk på både retningen og hvor stor gruppen fortsatt er."
         },
         {
@@ -2324,7 +2346,7 @@
             "Å kreve inn skatt til kongen",
             "Å dømme i saker på tinget"
           ],
-          "explain": "Noaiden ga råd, spådde og hjalp syke, og kunne i transe reise til andre verdener med trommen som redskap. Det var åndene som valgte ut noaiden, ikke omvendt. Folk flest ofret også selv, hjemme eller ved hellige steiner, kalt sieidier.",
+          "explain": "Noaiden ga råd, spådde og hjalp syke, og kunne ifølge samisk tradisjon reise til andre verdener i transe, med trommen som redskap. Man valgte ikke selv å bli noaide, men ble valgt ut av åndene. Folk flest ofret også selv, hjemme eller ved hellige steiner, kalt sieidier.",
           "hint": "Tenk på hva man gjorde når noen var syke, eller når man ville vite noe skjult."
         },
         {
@@ -2339,7 +2361,7 @@
             "Humanetisk Forbund",
             "Human-Etisk Forbund i Norge"
           ],
-          "explain": "Forbundet ble stiftet i 1956 av blant andre biologen Kristian Horn, som ville begrunne moralen i mennesket og ikke i Gud. Det har rundt 180 000 medlemmer og har siden 1981 fått statsstøtte på linje med trossamfunnene.",
+          "explain": "Forbundet ble stiftet i 1956 av blant andre biologen Kristian Horn, som ville begrunne moralen i mennesket og ikke i Gud. Det hadde rundt 180 000 medlemmer i 2026 ifølge Store norske leksikon, og det får statsstøtte på linje med trossamfunnene.",
           "hint": "Navnet sier at moralen bygger på mennesket."
         },
         {

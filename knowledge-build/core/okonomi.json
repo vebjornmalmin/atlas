@@ -1112,8 +1112,12 @@
           "url": "https://snl.no/container"
         },
         {
-          "title": "How American leaders failed to help workers survive the «China Shock» – NPR",
-          "url": "https://www.npr.org/sections/money/2021/11/02/1050999300/how-american-leaders-failed-to-help-workers-survive-the-china-shock"
+          "title": "The China Shock and Its Enduring Effects – Stanford University",
+          "url": "https://sccei.fsi.stanford.edu/china-briefs/china-shock-and-its-enduring-effects"
+        },
+        {
+          "title": "On the Persistence of the China Shock – Autor, Dorn og Hanson, IZA",
+          "url": "https://docs.iza.org/dp14804.pdf"
         }
       ],
       "cards": [
@@ -1237,7 +1241,7 @@
             "USA måtte slutte å selge varer til utlandet",
             "Dollaren ble byttet ut i handelen med Asia"
           ],
-          "explain": "Tre forskere anslo at handelen med Kina kostet rundt 1,5 million industrijobber fra 1990 til 2007. Mange økonomer hadde ventet at folk raskt fant nytt arbeid. Det gjorde de ofte ikke.",
+          "explain": "Tre forskere anslo at konkurransen fra Kina sto for rundt 60 prosent av nedgangen i andelen med industrijobb i USA fra 2001 til 2019. Mange økonomer hadde ventet at folk raskt fant nytt arbeid. Det gjorde de ofte ikke.",
           "hint": "Tenk på småbyer som levde av én fabrikk."
         },
         {
@@ -1305,7 +1309,7 @@
           "type": "year",
           "prompt": "Hvilket år begynte Verdens handelsorganisasjon (WTO) sitt arbeid?",
           "answer": "1995",
-          "explain": "GATT gjaldt bare varer. WTO omfatter også tjenester og rettigheter som patenter og varemerker. Kina ble medlem i 2001, midt i en periode da landets andel av verdens industrieksport økte fra 2 til 19 prosent (1991–2013).",
+          "explain": "GATT gjaldt bare varer. WTO omfatter også tjenester og rettigheter som patenter og varemerker. Kina ble medlem i 2001, midt i en periode da landets andel av verdens industrieksport økte fra 3 til nær 18 prosent (1991–2015).",
           "hint": "Året før hadde Norge stemt nei til EU i en folkeavstemning."
         }
       ]
@@ -1326,7 +1330,7 @@
       "summary": "De store krisene har lært økonomene mye om bobler, banker og statens rolle, men de er fortsatt uenige om hva staten bør gjøre.",
       "lesson": [
         "Finanskriser følger ofte et mønster. I gode tider låner folk mye, og prisen på aksjer eller boliger stiger langt over det inntektene fra dem tilsier. Det kalles en boble. Når tilliten forsvinner, faller prisene. Folk sitter igjen med gjeld, bankene taper, og selv friske bedrifter får ikke lån.",
-        "Etter børskrakket i New York i 1929 falt produksjonen i USA med rundt 30 prosent på fire år, og i 1933 sto omtrent hver fjerde arbeider uten jobb. Høy rente, stramme budsjetter og økt toll gjorde det verre. Franklin D. Roosevelt svarte med reformprogrammet New Deal. John Maynard Keynes mente at staten må øke utgiftene når folk og bedrifter bruker for lite.",
+        "Etter børskrakket i New York i 1929 falt produksjonen i USA med rundt 30 prosent på fire år, og i 1933 sto omtrent hver fjerde arbeider uten jobb. Høy rente, stramme budsjetter og økt toll gjorde det verre. Franklin D. Roosevelt svarte med reformprogrammet New Deal, med offentlige byggearbeider og strengere kontroll med bankene. John Maynard Keynes mente at staten må øke utgiftene når folk og bedrifter bruker for lite.",
         "I 1970-årene kritiserte Milton Friedman og andre monetarister troen på at staten kan finstyre økonomien. De ville heller la pengemengden vokse jevnt. I 2008 førte tap på boliglån i USA til en ny finanskrise. Da satte sentralbanker renten ned mot null, stater reddet banker, og utgiftene økte. Hvor aktiv staten bør være, er økonomene fortsatt uenige om."
       ],
       "keyPoints": [
@@ -1475,17 +1479,18 @@
           "hint": "Han var professor i Chicago og inspirerte Thatcher og Reagan."
         },
         {
-          "id": "oko-kriser-new-deal",
+          "id": "oko-kriser-new-deal-innhold",
           "step": 2,
-          "type": "text",
-          "prompt": "Hva heter reformprogrammet Franklin D. Roosevelt innførte for å få USA ut av krisen i 1930-årene?",
-          "answer": "New Deal",
-          "accept": [
-            "The New Deal",
-            "Ny giv"
+          "type": "choice",
+          "prompt": "Hva gikk Franklin D. Roosevelts New Deal ut på i 1930-årene?",
+          "answer": "Offentlige byggearbeider og kontroll med bankene",
+          "distractors": [
+            "Lavere offentlige utgifter og frie banker",
+            "Statlig overtakelse av fabrikker og gårder",
+            "Høyere rente for å forsvare dollaren"
           ],
-          "explain": "Staten satte i gang bygging av veier, broer og skoler og fikk strengere kontroll med bankene. Programmet ga den føderale staten en større rolle enn før.",
-          "hint": "Navnet betyr omtrent at kortene skal deles ut på nytt."
+          "explain": "Staten satte folk i arbeid med å bygge veier, broer og skoler. Navnet viser til at kortene skulle deles ut på nytt. Programmet ga den føderale staten en større rolle enn før.",
+          "hint": "Tenk på hva som måtte til for å skaffe arbeid og få tilbake tilliten til sparepengene."
         },
         {
           "id": "oko-kriser-verre",
@@ -1644,6 +1649,10 @@
         {
           "title": "Inntekt og formue for husholdninger – Statistisk sentralbyrå",
           "url": "https://www.ssb.no/inntekt-og-forbruk/inntekt-og-formue/statistikk/inntekts-og-formuesstatistikk-for-husholdninger"
+        },
+        {
+          "title": "Nasjonalbudsjettet 2027, kapittel 6: Velferd, fordeling og ulikhet – regjeringen.no",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-1-20262027/id3175768/?ch=6"
         }
       ],
       "cards": [
@@ -1776,7 +1785,7 @@
             "Tjenestene er omtrent like for alle",
             "De med lav inntekt får mer igjen enn de betaler"
           ],
-          "explain": "I Norge regnes samordnede lønnsforhandlinger og velferdsgoder ofte som enda viktigere for utjevningen enn at skatten er progressiv.",
+          "explain": "I Norge var Gini-koeffisienten 0,43 før skatt og overføringer i 2024 og 0,25 etterpå. Offentlige tjenester jevner ut enda mer. Store norske leksikon regner likevel samordnede lønnsforhandlinger og velferdsgoder som viktigere for utjevningen enn at skatten er progressiv.",
           "hint": "Tenk på hvem som betaler inn, og hvem som får noe tilbake."
         },
         {
@@ -1912,6 +1921,10 @@
         {
           "title": "Norges utenrikshandel – Store norske leksikon",
           "url": "https://snl.no/Norges_utenrikshandel"
+        },
+        {
+          "title": "Nasjonalbudsjettet 2027, kapittel 3: Budsjettpolitikken – regjeringen.no",
+          "url": "https://www.regjeringen.no/no/dokumenter/meld.-st.-1-20262027/id3175768/?ch=3"
         }
       ],
       "cards": [
@@ -1997,7 +2010,7 @@
             "Gjennom avgifter på bensin og diesel",
             "Gjennom salg av aksjene i Equinor"
           ],
-          "explain": "Oljeselskapene betaler vanlig selskapsskatt og særskatt, til sammen 78 prosent av overskuddet. Som medeier i mange felt betaler staten sin del av investeringene og får sin del av inntektene.",
+          "explain": "Oljeselskapene betaler vanlig selskapsskatt og særskatt, til sammen 78 prosent av overskuddet i 2026. Som medeier i mange felt betaler staten sin del av investeringene og får sin del av inntektene.",
           "hint": "Staten er både skatteinnkrever og deltaker."
         },
         {
@@ -2054,7 +2067,7 @@
             "Fondet kan ikke brukes i dårlige tider",
             "Avkastningen må deles med andre land"
           ],
-          "explain": "Uttaket fra fondet dekker om lag en fjerdedel av statsbudsjettet, og det skal følge verdien av fondet over tid. Derfor råder Finansdepartementet til å bruke mindre enn regelen tillater i vanlige år.",
+          "explain": "Uttaket fra fondet svarte til om lag en fjerdedel av utgiftene på statsbudsjettet i 2026, og det skal følge verdien av fondet over tid. Derfor råder Finansdepartementet til å bruke mindre enn regelen tillater i vanlige år.",
           "hint": "Tenk på hva fondet er investert i."
         },
         {
@@ -2083,7 +2096,7 @@
           "id": "oko-norge-skattesats",
           "step": 4,
           "type": "number",
-          "prompt": "Hvor mange prosent er den samlede skattesatsen på overskudd fra oljeutvinning i Norge?",
+          "prompt": "Hvor mange prosent var den samlede skattesatsen på overskudd fra oljeutvinning i Norge i 2026?",
           "answer": "78",
           "unit": "prosent",
           "tolerance": 3,

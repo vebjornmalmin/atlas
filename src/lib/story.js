@@ -108,7 +108,8 @@ export function chapterFor(unitIds, curriculum) {
 
 /**
  * «Samtidig i verden»: which came first, an event from one unit or one from a unit in another subject
- * that lies close in time? Built from the dated items in the curriculum's ordering cards.
+ * that lies close in time? Built from the dated items in the curriculum's ordering cards, except those
+ * marked `approx`: an estimated year cannot settle which of two close events came first.
  */
 export function simultaneityTargets(data) {
   const curriculum = data?.curriculum;
@@ -116,7 +117,7 @@ export function simultaneityTargets(data) {
   const domainTitle = id => curriculum.domains.find(d => d.id === id)?.title || '';
   const order = data.targets.filter(t => t.unitId && t.cardType === 'order' && t.timeline?.items?.length);
   const itemsOf = new Map();
-  for (const card of order) itemsOf.set(card.unitId, [...(itemsOf.get(card.unitId) || []), ...card.timeline.items.map(item => ({...item, card}))]);
+  for (const card of order) itemsOf.set(card.unitId, [...(itemsOf.get(card.unitId) || []), ...card.timeline.items.filter(item => !item.approx).map(item => ({...item, card}))]);
   const units = curriculum.units.filter(u => u.years && itemsOf.has(u.id)).sort((a, b) => a.years.from - b.years.from);
   const result = [];
   for (const [i, unit] of units.entries()) {
@@ -165,7 +166,10 @@ const LENS_FORMATS = {
   medisin: ['distance', 'scale'],
   romfart: ['scale', 'distance'],
   'verden-utenfor-europa': ['distance', 'news-map', 'perspective-switch'],
-  litteratur: ['emplotment', 'thinkers']
+  litteratur: ['emplotment', 'thinkers'],
+  okonomi: ['lens-question', 'thinkers', 'news-map'],
+  sprak: ['distance', 'lens-question'],
+  religion: ['distance', 'lens-question', 'perspective-switch']
 };
 export const PERSPECTIVE_REASON = 'Perspective';
 export const perspectiveLabel = target => target?.format === 'simultaneity' ? 'Samtidig i verden' : target?.mode === 'distance' ? 'Nærmest i tid' : target?.mode === 'theme' ? 'Lytt' : target?.mode === 'arrows' ? 'Historisk pil' : target?.mode === 'map' ? 'På kartet' : 'Et annet blikk';

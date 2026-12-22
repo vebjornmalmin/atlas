@@ -181,13 +181,13 @@ test('An open question gets a multiline field for 400 characters and never shows
   assert.deepEqual(revealInfo({id: 'core:gone', mode: 'open'}, byId), {answer: '', explanation: '', criteria: []});
 });
 
-test('Real knowledge pack: 120 open questions, and every subject area can have them', async () => {
+test('Real knowledge pack: 145 open questions, and every subject area can have them', async () => {
   const pack = JSON.parse(await readFile(new URL('../public/knowledge/foundation.json', import.meta.url), 'utf8'));
   const targets = pack.targets, byId = new Map(targets.map(t => [t.id, t])), index = buildRecognitionIndex(targets);
   const modes = ['recognition', 'recall', 'open'];
-  assert.equal(quizoffPool(targets, {modes: ['open']}).length, 120);
-  assert.equal(quizoffPool(targets, {modes}).length, 1279 + 120);
-  assert.equal(quizoffPool(targets).length, 1279, 'the other forms are unchanged');
+  assert.equal(quizoffPool(targets, {modes: ['open']}).length, 145);
+  assert.equal(quizoffPool(targets, {modes}).length, 1553 + 145);
+  assert.equal(quizoffPool(targets).length, 1553, 'the other forms are unchanged');
   for (const domain of quizoffDomains(pack, targets)) {
     const picked = pickQuestions(quizoffPool(targets, {domainId: domain.id, modes}), {count: 15, seed: domain.id});
     assert.equal(picked.length, 15);
