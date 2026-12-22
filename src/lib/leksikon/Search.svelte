@@ -59,7 +59,7 @@
         {#if item.results.length > count(item)}<button class="lx-show" onclick={() => { if (chosen) full = {...full, [item.id]: count(item) + 80}; else group = item.id; }}>Vis alle {item.results.length}</button>{/if}
       </section>
     {/each}
-    {#if found.hidden && (!chosen || chosen === 'sporsmal')}<p class="lx-note">{found.hidden === 1 ? 'Ett spørsmål til har dette i svaret.' : `${found.hidden} spørsmål til har dette i svaret.`} De vises når du kan svaret, så søket ikke røper det.</p>{/if}
+    {#if found.hidden && (!chosen || chosen === 'sporsmal')}<p class="lx-note">{found.hidden === 1 ? 'Ett spørsmål til har dette i svaret.' : `${found.hidden} spørsmål til har dette i svaret.`} {found.hidden === 1 ? 'Det' : 'De'} vises når du kan svaret, så søket ikke røper det.</p>{/if}
     {#if !found.total}
       <div class="lx-empty"><h2>Ingen treff på «{text}»</h2><p>Prøv færre eller andre ord, eller bare etternavnet. Atlas kan også mangle det du leter etter.</p><button class="secondary" onclick={() => onopen('liste:a-aa', '')}>Bla i A–Å</button></div>
     {/if}

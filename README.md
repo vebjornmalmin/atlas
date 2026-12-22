@@ -45,6 +45,8 @@ Ved gjennomgangen etterpå ble også «På denne dagen», lenken fra tidslinjen 
 
 Ikke kontrollert i simulatoren: quiz-off med oppslagene stengt, samlekort i søket, «Lest» som egen side, tilfeldig artikkel, faget som egen side, bilder i artiklene, lenkene fra kartet, Samlingen og Deg, artikler med kort du alt kan, uten nett, redusert bevegelse, VoiceOver i bruk og farten på en ekte telefon.
 
+Publisert 22. desember 2026: app 1.16.0, utgivelse `ac103cccabde`, kunnskapspakke 2.4.1, via Wrangler fra `main` (`527ebf5`), som alt var sendt til GitHub. `/version.json` viser den nye utgivelsen, `/` svarer med sikkerhetshodene, og `/api/*` som ikke finnes, svarer 404. Den installerte hjemmeskjermappen for den publiserte adressen i iPhone 17 Pro-simulatoren viste «En ny utgave er klar», oppdaterte seg fra 1.15.0, sa fra om et åpent spørsmål før søket, fant «norron mytologi» og åpnet artikkelen, og sto på den etter at appen var lukket helt og åpnet igjen.
+
 ## 1.15.0: Økonomi, Språk og skrift, Religion og myter
 
 Atlas har fått tre nye fagområder, med til sammen 25 emner og 325 kort.
