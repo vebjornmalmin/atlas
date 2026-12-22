@@ -6,7 +6,7 @@
 const KEY = 'atlas-ui';
 export const UI_FRESH_HOURS = 12;
 const VIEWS = ['today', 'atlas', 'quizoff', 'me'];
-const ATLAS_TABS = ['tid', 'kart', 'emner'];
+const ATLAS_TABS = ['tid', 'kart', 'emner', 'samlingen'];
 const ME_TABS = ['fremgang', 'okten', 'innstillinger'];
 const PROGRESS_TABS = ['overview', 'levels', 'topics', 'history'];
 
@@ -15,6 +15,7 @@ export const uiDefaults = () => ({
   query: '', collectionFilter: '', selectedUnit: '', detailId: '',
   quizSetup: false, quiz: {collection: '', level: 2, mode: 'mixed'},
   timeline: {zoom: '', domain: '', selectedId: ''},
+  album: {set: '', card: ''},
   scrollY: 0
 });
 
@@ -41,9 +42,10 @@ export function readUiState(storage, now = Date.now()) {
   state.quiz = {collection: text(quiz.collection, 80), level: Number.isInteger(quiz.level) && quiz.level >= 0 && quiz.level <= 5 ? quiz.level : state.quiz.level, mode: text(quiz.mode, 40) || state.quiz.mode};
   const timeline = saved.timeline || {};
   state.timeline = {zoom: text(timeline.zoom, 40), domain: text(timeline.domain, 80), selectedId: text(timeline.selectedId, 120)};
+  state.album = {set: text(saved.album?.set, 80), card: text(saved.album?.card, 200)};
   state.scrollY = Number.isFinite(saved.scrollY) && saved.scrollY > 0 ? Math.round(saved.scrollY) : 0;
   const fresh = Number.isFinite(saved.at) && now - saved.at >= 0 && now - saved.at < UI_FRESH_HOURS * 3600e3;
-  if (!fresh) Object.assign(state, {view: 'today', query: '', selectedUnit: '', detailId: '', quizSetup: false, scrollY: 0, timeline: {...state.timeline, selectedId: ''}});
+  if (!fresh) Object.assign(state, {view: 'today', query: '', selectedUnit: '', detailId: '', quizSetup: false, scrollY: 0, album: {set: '', card: ''}, timeline: {...state.timeline, selectedId: ''}});
   return state;
 }
 

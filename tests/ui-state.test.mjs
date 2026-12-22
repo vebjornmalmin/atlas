@@ -70,3 +70,14 @@ test('the Quiz-off tab is a place to return to, and the flag from before 1.11.0 
   older.setItem('atlas-ui', JSON.stringify({...uiDefaults(), view: 'atlas', quizoff: true, at: 1000}));
   assert.equal(readUiState(older, 1000 + HOUR).view, 'atlas');
 });
+
+test('the place in Samlingen is remembered, checked, and dropped after a long break', () => {
+  const storage = new Map(), store = {getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value)};
+  const now = Date.now();
+  saveUiState(store, {...uiDefaults(), view: 'atlas', atlasTab: 'samlingen', album: {set: 'land-asia', card: 'japan'}}, now);
+  assert.deepEqual(readUiState(store, now + 1000).album, {set: 'land-asia', card: 'japan'});
+  assert.equal(readUiState(store, now + 1000).atlasTab, 'samlingen');
+  assert.deepEqual(readUiState(store, now + UI_FRESH_HOURS * 3600e3 + 1).album, {set: '', card: ''});
+  saveUiState(store, {...uiDefaults(), album: 7}, now);
+  assert.deepEqual(readUiState(store, now + 1000).album, {set: '', card: ''});
+});

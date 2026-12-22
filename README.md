@@ -4,7 +4,39 @@ Offline kunnskapstrening på norsk, laget for iPhone 17 Pro.
 
 Live app: https://atlas-first-app.atlas-memory.workers.dev
 
-## Gjeldende utgave — 1.11.0: Quiz-off mot venner
+## Gjeldende utgave — 1.12.0: Skattkister og Samlingen
+
+Læring gir **kister**, og kistene gir **samlekort** laget av kunnskapen i Atlas. Kortene samles i **Samlingen**, en ny fane i Atlas.
+
+- **Slik får du en kiste.** Dagens økt gir en trekiste, sølvkiste eller gullkiste etter hvor lang den var. Et emne der grunnlaget sitter, gir en sølvkiste fra faget med emnets eget kort, og en gullkiste når emnet sitter godt. Hvert 25. riktige svar uten hjelp gir en trekiste. Etter 3, 7, 14, 30 og flere dager med øving kommer en stjernekiste. Dagene trenger ikke komme på rad, så en fridag koster ingenting.
+- **En velkomstgave.** Har du brukt Atlas fra før, får du én til fem kister for det du alt har lært.
+- **Åpningen.** Trykk, og kisten rykker mens det lyser under lokket. Lokket slår opp, kortene kommer ut i vifte, og du snur dem ett og ett med teksten under. De sjeldneste får sitt eget lys. «Snu alle» og «Hopp over» går rett til oversikten. Lyden er dempet, følger lydbryteren og kan slås av. Med redusert bevegelse på telefonen, og i Kjedelig, snus kortene rolig der de ligger.
+- **636 kort i 21 sett**: alle de 120 emnene, og mennesker, verk, land, begreper, hendelser og historiesyn som har et ordentlig sammendrag og en kilde. Hvert kort er tegnet av dataene: et motiv for faget eller emnet, omrisset av landet, initialer, årstall. De fem maleriene vises som de er.
+- **Sjeldenhet betyr noe.** Vanlig, Sjelden, Epos og Legende følger av hvor mange forbindelser kortet har i Atlas, sammenlignet med kort av samme slag. Regelen, sjansene i hver kiste og garantien står i appen, under «Slik virker kistene».
+- **Samlingen kan leses.** Et kort har sammendrag, det som skal sitte, forbindelser til andre kort og kilder, og knapper for å åpne emnet og teste deg på det. Kort du mangler, viser plassen sin og et hint, men ikke navnet.
+- **Støv.** Et kort du har fra før, blir til støv. Fem like gir nok til å bytte til deg et kort du velger selv.
+- **Kan slås av** under Deg → Innstillinger. Kortene beholdes, og det du fortjener i mellomtiden, kommer hvis du slår dem på igjen.
+
+Kister som venter, står som en liten rad på I dag, på skjermen etter en økt og øverst i Samlingen. Reglene, sjansene, lagringen og beslutningene står i `docs/skattkister.md`.
+
+Beslutninger som skal holde:
+
+- Belønninger fortjenes ved å lære. Ingen kjøp, ingen frist, ingenting som tapes.
+- Hva som er fortjent, regnes ut av historikken på telefonen. En protokoll med faste nøkler hindrer at noe gis to ganger, uansett omstart, oppdatering eller gjenoppretting.
+- Kortene er dine før noe beveger seg på skjermen. Lukkes appen midt i åpningen, ligger de i Samlingen, og I dag tilbyr å vise dem.
+- Kister leser svarene og repetisjonsplanen, men endrer dem aldri.
+- Samlingen ligger i Atlas fordi den er kunnskap å lese, ikke en innstilling eller et mål på fremgang.
+- Holocaust er et kort som de andre emnene, men med en dempet tegning og uten lys, lyd og gnister når det snus.
+
+Rettet underveis: tilbakemeldingen klarte ikke å lage skjermbilde i Morsom, fordi fargeblandinger i stilen ikke kunne leses, og uten skjermbilde kunne den ikke lagres. Tegninger og ikoner manglet også i skjermbildet på iPhone. Begge deler gjelder hele appen, ikke bare de nye skjermene.
+
+420 automatiske tester består (396 før 1.12.0), og produksjonsbygget lages uten feil. De nye testene dekker blant annet fordelingen av sjeldenhet mot tallene i appen, garantien, at ingenting gis to ganger, to kall samtidig, gjenoppretting av kopier med og uten kister, ukjente kort, skadde og nyere lagringsposter, og en økt fullført uten nett og en omstart før kisten er gitt.
+
+Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygget kjørt lokalt: siste spørsmål i dagens økt besvart og «Du fikk en sølvkiste» etterpå; trekiste, sølvkiste og stjernekiste åpnet i Morsom med kort snudd ett og ett; appen lukket helt midt i åpningen og åpnet igjen med kortene i behold; oppdateringsbanneret, med samme kort åpent i Samlingen etterpå; et sett, et kort, et manglende kort og et bytte med støv; «Test deg på kortet»; regelsiden; tilbakemelding fra Samlingen og fra oversikten over kortene; kister slått av, appen startet på nytt og kister slått på igjen. Morsom i lyst; Samlingen også i mørkt; Samlingen og en gullkiste i Normal; en gullkiste i Kjedelig. Økten nær slutten og den store samlingen ble lagt inn med et lokalt hjelpeskript som ikke er med i utgaven.
+
+Ikke kontrollert i simulatoren: at lyden høres riktig ut, redusert bevegelse på telefonen (den rolige åpningen er sett i Kjedelig), åpningen med mørk modus valgt, velkomstgaven, en økt helt uten nett og gjenoppretting fra en fil (dekket av tester), VoiceOver i bruk, og bildefrekvensen på en ekte telefon.
+
+## 1.11.0: Quiz-off mot venner
 
 **Quiz-off** er en direkte quiz for 2–8 spillere, hver på sin telefon. Den har sin egen fane, mellom Atlas og Deg.
 

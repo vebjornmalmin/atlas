@@ -87,7 +87,7 @@
   let scrollY = $state(0);
   let uiReady = $state(false);
   let restoreScroll = 0;
-  const uiSnapshot = () => ({view,atlasTab,meTab,progressTab,query,collectionFilter,selectedUnit,detailId,quizSetup,quiz:{collection:quizCollection,level:quizLevel,mode:quizMode},timeline:{...timelineState},scrollY});
+  const uiSnapshot = () => ({view,atlasTab,meTab,progressTab,query,collectionFilter,selectedUnit,detailId,quizSetup,quiz:{collection:quizCollection,level:quizLevel,mode:quizMode},timeline:{...timelineState},album:{...album},scrollY});
   function keepUiState(){try{saveUiState(localStorage,uiSnapshot());}catch{/* The app still works; it just opens at the start next time. */}}
   $effect(()=>{const state=uiSnapshot();if(uiReady && state)keepUiState();});
   let journalWarning = false;
@@ -423,6 +423,35 @@
   }
   // The look changes the moment it is picked, without waiting for the save.
   $effect(()=>{ const look=prefs.look; if (prefsReady) applyLook(look); });
+  // Chests and Samlingen (lib/chests). What has been earned is worked out from the stored history, so a chest is never lost or
+  // given twice; this only runs again whenever answers, sessions or the package change.
+  let chestKit = $state.raw(null), chestRecord = $state.raw(null), openChestId = $state(''), chestInfo = $state.raw(null);
+  let album = $state({set:'',card:''});
+  let chestsOn = $derived(prefs.chests !== false);
+  let chestCatalogue = $derived(chestKit && data ? chestKit.catalogueFor(basePackage) : null);
+  let openingChest = $derived(chestsOn && openChestId ? chestRecord?.chests.find(c=>c.id===openChestId) : null);
+  let chestsLeft = $derived(chestRecord ? chestRecord.chests.filter(c=>!c.openedAt && c.id!==openChestId) : []);
+  $effect(()=>{
+    if(loading || !data?.curriculum || !chestsOn)return;
+    const input={pack:basePackage,sessions:savedSessions,reviews,progress:coreProgress};
+    void (async()=>{chestKit ||= await import('../lib/chests/index.js');chestRecord=(await chestKit.syncChests(db,input)).record;})().catch(failure=>logEvent(db,'chests',failure?.message || String(failure),'error').catch(()=>{}));
+  });
+  // Switched off, the album's tab is gone; Atlas opens on one that exists.
+  $effect(()=>{if(!chestsOn && atlasTab==='samlingen')atlasTab='tid';});
+  async function changeChests(change) { const result=await change; if(result.record)chestRecord=result.record; return result; }
+  async function leaveChest(id,card='') {
+    openChestId='';chestInfo=null;
+    if(id)await changeChests(chestKit.finishChest(db,id));
+    if(card){album={set:'',card};atlasTab='samlingen';navigate('atlas');}
+  }
+  async function nextChest(id) { await changeChests(chestKit.finishChest(db,id)); openChestId=chestRecord.chests.find(c=>!c.openedAt)?.id || ''; }
+  // A card is tested with its own questions, or with those of the cards it is connected to.
+  const cardTargets = card => { const own=targets.filter(t=>t.entityId===card.id); if(own.length)return own; const near=new Set(card.related); return targets.filter(t=>t.unitId?near.has(`unit:${t.unitId}`):near.has(t.entityId)); };
+  const cardTest = card => card.unitId ? 'Test deg på emnet' : targets.some(t=>t.entityId===card.id) ? 'Test deg på kortet' : cardTargets(card).length ? 'Test deg på det kortet henger sammen med' : '';
+  function testCard(card) {
+    if(card.unitId)return beginSession(null,{unitId:card.unitId,unitMode:'learn',title:card.title});
+    return beginSession('mixed',{targetIds:cardTargets(card).map(t=>t.id),level:0,title:card.title});
+  }
   function flushPreferences() { clearTimeout(prefsTimer); if (prefsPending) void storePreferences(prefsPending); }
   $effect(()=>{
     const snapshot = JSON.stringify(prefs);
@@ -436,7 +465,8 @@
     if (next==='me' && tab) meTab = tab;
     return next;
   }
-  function navigate(route) { const next = resolveRoute(route); window.location.hash = next; view = next; sessionScreen = false; window.scrollTo(0,0); }
+  // Moving elsewhere (a quiz-off that starts, too) leaves an open chest; it waits on I dag as before.
+  function navigate(route) { openChestId = ''; const next = resolveRoute(route); window.location.hash = next; view = next; sessionScreen = false; window.scrollTo(0,0); }
   // The relevance weights live in one place, next to the map that shows what they do.
   async function openWeights() { atlasTab = 'kart'; navigate('atlas'); await tick(); requestAnimationFrame(()=>{ const panel=document.querySelector('#world-weights'); if (panel) { panel.open=true; panel.scrollIntoView({block:'start'}); } }); }
   function openUnit(id) { selectedUnit = id; detailId = ''; query = ''; collectionFilter = ''; atlasTab = 'emner'; navigate('atlas'); }
@@ -657,7 +687,7 @@
     try{ui=readUiState(localStorage);}catch{/* No saved place; start on I dag. */}
     if(ui){
       ({atlasTab,meTab,progressTab,query,collectionFilter,selectedUnit}=ui);
-      quizCollection=ui.quiz.collection;quizLevel=ui.quiz.level;quizMode=ui.quiz.mode;timelineState=ui.timeline;
+      quizCollection=ui.quiz.collection;quizLevel=ui.quiz.level;quizMode=ui.quiz.mode;timelineState=ui.timeline;album=ui.album;
       if(!window.location.hash.slice(1))history.replaceState(null,'',`#${ui.view}`);
     }
     // A quiz-off saved on the phone is the exact activity to return to, whatever else was open.
@@ -667,7 +697,7 @@
     // A join link (?quizoff=CODE) opens the Quiz-off tab on joining that game, once: the parameter is removed so a reload does not join again.
     if(new URLSearchParams(window.location.search).has(INVITE_PARAM)){quizoffInvite={code:codeFromUrl(window.location.search)};history.replaceState(null,'',`${window.location.pathname}${withoutInvite(window.location.search)}#quizoff`);}
     route(); window.addEventListener('hashchange',route);
-    const tabAgain=event=>{if(event.detail===view && !sessionScreen){quizSetup=false;detailId='';}};
+    const tabAgain=event=>{if(event.detail===view && !sessionScreen){quizSetup=false;detailId='';album={set:'',card:''};}};
     window.addEventListener('atlas-tab-again',tabAgain);
     if(ui && view===ui.view){detailId=ui.detailId;quizSetup=ui.quizSetup && view==='today';restoreScroll=quizoffInvite?0:ui.scrollY;}
     uiReady=true;
@@ -763,6 +793,7 @@
       <div class="session-view s-summary">
         <header class="s-summary-head"><p class="eyebrow">{session.title || 'Økt'}</p><h1>Økten er ferdig</h1><p class="s-sub">{new Set(answered.map(r=>r.id)).size} spørsmål · {answered.length} svar</p></header>
         <div class="s-results" role="group" aria-label="Resultat av økten"><span><strong>{outcome.independent}</strong>uten hjelp</span><span><strong>{outcome.supported}</strong>med støtte</span><span><strong>{outcome.retry}</strong>øv videre</span></div>
+        {#if chestsOn && chestKit}<chestKit.Notice record={chestRecord} sessionId={session.sessionId} onopen={id=>openChestId=id} />{/if}
         {#if touched.length && coreProgress}<section class="s-topics"><h2 class="s-label">Emnene dine</h2>{#each touched as id}{@const row=coreProgress.units.get(id)}{#if row}<button class="s-unit" data-status={row.status} onclick={()=>{selectedUnit=id;navigate('learn');}}><span class="s-dot" aria-hidden="true"></span><span class="s-unit-text"><strong>{unitTitle(id)}</strong><small>{UNIT_STATUS[row.status].label} · {row.correct} av {row.total} riktig sist</small><span class="s-bar-track"><span style={`width:${Math.round(100*row.correct/row.total)}%`}></span></span></span><svg class="s-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>{/if}{/each}</section>{/if}
         <div class="s-end-actions">{#if retryIds.length}<button class="primary" onclick={()=>run(()=>beginSession('mixed',{targetIds:retryIds,level:0,title:'Øv videre'}))}>Øv på {retryIds.length} kort igjen</button>{/if}
         {#if back}<button class={retryIds.length?'secondary':'primary'} onclick={()=>run(()=>continueSession(back))}>{isDaily(back)?'Tilbake til dagens kapittel':`Tilbake til ${back.title || 'quizen'}`}<small class="s-end-note">{isDaily(back) && back.chapter?.title?`${back.chapter.title} · `:''}{doneLabel(back)}</small></button>{/if}
@@ -863,6 +894,7 @@
       {/snippet}
       <div class="today">
       {#if !quizSetup}<header class="t-head"><p class="eyebrow">{new Date(clock).toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'})}{#if streak>1}{` · ${streak} dager på rad`}{/if}</p><div class="t-title-row"><h1>{dailyDone?'Dagens økt er gjort':reviewedToday?'Godt i gang':'I dag'}</h1>{#if reviewedToday}<span class="t-meta">{reviewedToday} svar i dag</span>{/if}</div>{#if dailyDone}<p class="t-lead">Du kan stoppe her. Det du har svart på, kommer tilbake når det er tid for repetisjon. Mer i dag er frivillig.</p>{/if}</header>
+      {#if !quizSetup && chestsOn && chestKit}<chestKit.Notice record={chestRecord} onopen={id=>openChestId=id} />{/if}
       {#if resumeFirst}{@render resumeCard(otherOpen[0])}{/if}
       {#if data.curriculum}
         {@const plan=dailyPlan}
@@ -961,12 +993,16 @@
       {#if matchingEntities.length < allMatchingEntities.length}<button class="secondary more-results" onclick={()=>exploreLimit+=60}>Vis flere</button>{/if}
       <div class="card stack source-tools"><button class="secondary" disabled={busy} onclick={()=>run(()=>loadMoreSources())}>Hent flere bilder og spørsmål</button><p class="muted detail">Henter opptil åtte nye kildeposter i valgt samling. Bilder og spørsmål lagres lokalt og kan brukes uten nett.</p><p class="muted" role="status">{sourceProgress || sourceStatus}</p></div>
       {:else}
-        <div class="ruled-tabs" role="tablist" aria-label="Velg visning">{#each [['tid','Tid'],['kart','Kart'],['emner','Emner']] as [id,label]}<button role="tab" aria-selected={atlasTab===id} onclick={()=>{atlasTab=id;if(id!=='emner')selectedUnit='';}}>{label}</button>{/each}</div>
+        <div class="ruled-tabs" role="tablist" aria-label="Velg visning">{#each [['tid','Tid'],['kart','Kart'],['emner','Emner'],...(chestsOn?[['samlingen','Samlingen']]:[])] as [id,label]}<button role="tab" aria-selected={atlasTab===id} onclick={()=>{atlasTab=id;if(id!=='emner')selectedUnit='';album={set:'',card:''};}}>{label}</button>{/each}</div>
         {#if atlasTab==='tid' && data.curriculum && coreProgress}
           <div class="atlas-tid"><StorySpine curriculum={data.curriculum} progress={coreProgress} highlight={selection.units || []} onOpen={openUnit} bind:zoom={timelineState.zoom} bind:domain={timelineState.domain} bind:selectedId={timelineState.selectedId} /></div>
         {:else if atlasTab==='kart'}
           {#if worldGraph && maps.some(m=>m.id==='world')}<WorldExplorer graph={worldGraph} dataset={maps.find(m=>m.id==='world')} bind:relevance={prefs.relevance} {typeLabel} {relationLabel} formatAvailable={id=>targets.some(t=>t.format===id)} onSave={()=>run(()=>put(db,'settings',JSON.parse(JSON.stringify(prefs))))} onOpen={id=>{detailId=id;view='atlas';window.location.hash='atlas';window.scrollTo(0,0);}} onQuiz={(objective,scope)=>run(()=>beginSession(objective,scope))} onUnit={openUnit} />
     {:else}<div class="card"><p>Verdensutforskeren trenger kunnskapspakke 2.1.0. Koble til nettet for å oppdatere.</p><button class="secondary" disabled={busy} onclick={()=>run(()=>checkUpdates(true))}>Se etter oppdatering</button></div>{/if}
+        {:else if atlasTab==='samlingen' && chestsOn}
+          {#if chestKit && chestCatalogue?.cards.length}<chestKit.Album record={chestRecord} catalogue={chestCatalogue} {maps} sources={data.sources} bind:place={album} testFor={cardTest} {busy} onopen={id=>openChestId=id} onsee={ids=>void changeChests(chestKit.seeCards(db,ids)).catch(()=>{})}
+            onexchange={id=>run(()=>changeChests(chestKit.exchangeCard(db,id,chestCatalogue)))} ontopic={openUnit} onentity={id=>{detailId=id;window.scrollTo(0,0);}} ontest={card=>run(()=>testCard(card))} />
+          {:else}<p class="muted" role="status">Henter kortene …</p>{/if}
         {:else}
           {#if data.curriculum && coreProgress}
       <div class="atlas-emner"><LearningPath curriculum={data.curriculum} progress={coreProgress} sources={data.sources} bind:selectedUnit {busy} focusUnitId={chosenUnit?.id || ''}
@@ -1032,6 +1068,10 @@
       <div class="settings-row"><div><label for="look">Stil</label><p>{LOOKS.find(l=>l.id===prefs.look)?.note}</p></div><select id="look" class="select" bind:value={prefs.look}>{#each LOOKS as l}<option value={l.id}>{l.label}</option>{/each}</select></div>
       <div class="settings-row"><label for="theme">Lyst eller mørkt</label><select id="theme" class="select" bind:value={prefs.theme}><option value="system">Følg enheten</option><option value="light">Lyst</option><option value="dark">Mørkt</option></select></div>
       </div></section>
+      <section class="set-group"><h2 class="group-title">Kister og kort</h2><div class="set-rows">
+      <div class="settings-row"><div><label for="chests">Kister når du lærer</label><p>Slått av ser du verken kister eller Samlingen. Kortene beholdes, og slår du på igjen, får du kistene du har fortjent i mellomtiden.</p></div><select id="chests" class="select" value={chestsOn?'on':'off'} onchange={e=>prefs.chests=e.currentTarget.value==='on'}><option value="on">På</option><option value="off">Av</option></select></div>
+      {#if chestsOn}<div class="settings-row"><div><label for="chest-sound">Lyd når du åpner</label><p>Følger lydbryteren på telefonen.</p></div><select id="chest-sound" class="select" value={prefs.chestSound!==false?'on':'off'} onchange={e=>prefs.chestSound=e.currentTarget.value==='on'}><option value="on">På</option><option value="off">Av</option></select></div>{/if}
+      </div></section>
       <section class="set-group"><h2 class="group-title">Påminnelse</h2><div class="set-rows">
       <div class="settings-row"><div><label for="reminder">Daglig påminnelse</label><p>Legges i kalenderen din</p></div><input id="reminder" class="input" type="time" bind:value={prefs.reminderTime} onchange={()=>run(()=>savePreferences(true))}></div>
       <div class="settings-row"><span>Legg påminnelsen i kalenderen</span><button class="secondary" onclick={()=>run(async()=>{await savePreferences(true);download(reminderCalendar(prefs.reminderTime),'atlas-daily-practice.ics','text/calendar');})}>Legg til</button></div>
@@ -1060,8 +1100,9 @@
     </div>
   {/if}
   {#if data && !loading && quizoffOpen}<div hidden={view!=='quizoff'}><QuizOff pack={data} {knownNames} index={recognitionIndex} appVersion={APP_VERSION} invite={quizoffInvite} active={view==='quizoff'} onstate={next=>quizoffInfo=next} /></div>{/if}
+  {#if openingChest}{#key openingChest.id}<chestKit.Opening chest={openingChest} catalogue={chestCatalogue} {maps} look={prefs.look} sound={prefs.chestSound!==false} waiting={chestsLeft.length} onopen={async id=>(await changeChests(chestKit.openChest(db,id,chestCatalogue))).chest} ondone={(id,card)=>run(()=>leaveChest(id,card))} onnext={id=>run(()=>nextChest(id))} onsound={on=>prefs.chestSound=on} onstate={next=>chestInfo=next} />{/key}{/if}
   {#if confirmRestore}<div class="card confirm" role="alert"><h2>Erstatte lokale data?</h2><p>Dette gjenoppretter sikkerhetskopien fra {displayDate(confirmRestore.exportedAt)} og erstatter {confirmRestore.version===1?'kunnskapsbiblioteket, læringshistorikken og innstillingene':'læringshistorikken og innstillingene'} på denne enheten. Last ned en kopi først hvis du vil beholde det som er her nå.</p><button class="primary" disabled={busy} onclick={()=>run(restore)}>Erstatt med denne sikkerhetskopien</button><button class="secondary" onclick={()=>confirmRestore=null}>Avbryt</button></div>{/if}
   {#if pendingDestruction==='logs'}<div class="card confirm" role="alert"><h2>Tømme diagnostikkloggen?</h2><p>Læringshistorikken beholdes. Den lokale diagnostikkloggen slettes.</p><button class="primary" onclick={()=>run(async()=>{await clearLogs(db);pendingDestruction='';await refresh();})}>Tøm diagnostikkloggen</button><button class="secondary" onclick={()=>pendingDestruction=''}>Avbryt</button></div>{/if}
 </main>
-<Feedback context={()=>({appVersion:APP_VERSION,view,packageId:data?.id,packageVersion:data?.version,target:current && view!=='quizoff'?{id:current.id,prompt:current.prompt,mode:current.mode,entityId:current.entityId}:null,session:sessionScreen && view!=='quizoff'?{index:session?.index,total:session?.queue.length,revealed,correct,usedHint}:null,focus:JSON.parse(JSON.stringify(prefs)),selfApproved:selfApprovals(targets,reviews),offlineTest,error,quizoff:view==='quizoff' && quizoffInfo?{code:quizoffInfo.code,phase:quizoffInfo.phase,question:quizoffInfo.question,total:quizoffInfo.total,status:quizoffInfo.status}:null})}/>
+<Feedback context={()=>({appVersion:APP_VERSION,view,packageId:data?.id,packageVersion:data?.version,target:current && view!=='quizoff'?{id:current.id,prompt:current.prompt,mode:current.mode,entityId:current.entityId}:null,session:sessionScreen && view!=='quizoff'?{index:session?.index,total:session?.queue.length,revealed,correct,usedHint}:null,focus:JSON.parse(JSON.stringify(prefs)),selfApproved:selfApprovals(targets,reviews),offlineTest,error,quizoff:view==='quizoff' && quizoffInfo?{code:quizoffInfo.code,phase:quizoffInfo.phase,question:quizoffInfo.question,total:quizoffInfo.total,status:quizoffInfo.status}:null,chest:openingChest?chestInfo:null,album:view==='atlas' && atlasTab==='samlingen'?{...album}:null})}/>
 {#if toast}<div id="toast" class="toast" role="status" aria-live="polite"><span>{toast}</span><button class="quiet" aria-label="Lukk melding" onclick={()=>toast=''}>×</button></div>{/if}
