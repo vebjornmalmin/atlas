@@ -36,6 +36,8 @@
     };
     const updateQuizoff = event => { quizoffLive = event.detail === true; };
     syncRoute();
+    // Tells public/start.js that the app is on the screen; from here faults are handled by the rescue screen below.
+    window.dispatchEvent(new Event('atlas-up'));
     window.addEventListener('hashchange', syncRoute);
     window.addEventListener('atlas-status', updateStatus);
     window.addEventListener('atlas-quizoff-live', updateQuizoff);
@@ -45,6 +47,9 @@
       window.removeEventListener('atlas-quizoff-live', updateQuizoff);
     };
   });
+
+  /** Not even the rescue screen can be loaded: the small one in public/start.js takes over. */
+  function noRescue() { window.dispatchEvent(new Event('atlas-down')); return ''; }
 
   function skipToContent(event) {
     event.preventDefault();
@@ -75,7 +80,13 @@
     </a>
     {#if status}<span id="connection" class="status" aria-live="polite">{status}</span>{/if}
   </header>
-  {@render children()}
+  <!-- A fault while the page is drawn, or a start that stops, shows the rescue screen instead of an empty app. -->
+  <svelte:boundary>
+    {@render children()}
+    {#snippet failed(error)}
+      {#await import('../lib/safety/Rescue.svelte') then {default: Rescue}}<Rescue {error} />{:catch}{noRescue()}{/await}
+    {/snippet}
+  </svelte:boundary>
 </div>
 <nav class="bottom-nav" aria-label="Hovedmeny">
   {#each navigation as item}

@@ -5,66 +5,83 @@ export const STORES = ['settings', 'packages', 'entities', 'relationships', 'tar
 // What belongs to the learner. The knowledge library is installed from the app and is not part of a backup.
 export const PERSONAL_STORES = ['settings', 'states', 'reviews', 'sessions', 'logs'];
 export const BACKUP_VERSION = 2;
-export function openDatabase(name = 'atlas-memory') {
+const OPEN_WAIT = 10000;
+const buildMain = db => {
+  for (const name of STORES) {
+    if (db.objectStoreNames.contains(name)) continue;
+    const store = db.createObjectStore(name, { keyPath: 'id' });
+    if (name === 'targets' || name === 'entities') store.createIndex('collections', 'collectionIds', { multiEntry: true });
+    if (name === 'states') store.createIndex('due', 'due');
+    if (name === 'reviews') { store.createIndex('targetId', 'targetId'); store.createIndex('timestamp', 'timestamp'); }
+    if (name === 'relationships') { store.createIndex('from', 'from'); store.createIndex('to', 'to'); }
+  }
+};
+/** Opens a database, or fails within ten seconds: on iPhone the request can stay unanswered for ever. */
+export function openDatabase(name = 'atlas-memory', { version = DB_VERSION, build = buildMain, wait = OPEN_WAIT } = {}) {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(name, DB_VERSION);
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      for (const name of STORES) {
-        if (db.objectStoreNames.contains(name)) continue;
-        const store = db.createObjectStore(name, { keyPath: 'id' });
-        if (name === 'targets' || name === 'entities') store.createIndex('collections', 'collectionIds', { multiEntry: true });
-        if (name === 'states') store.createIndex('due', 'due');
-        if (name === 'reviews') { store.createIndex('targetId', 'targetId'); store.createIndex('timestamp', 'timestamp'); }
-        if (name === 'relationships') { store.createIndex('from', 'from'); store.createIndex('to', 'to'); }
-      }
-    };
-    request.onerror = () => reject(request.error);
-    request.onblocked = () => reject(new Error('Lukk andre Atlas-faner for å fullføre oppgraderingen av databasen.'));
+    let settled = false;
+    const finish = (settle, value) => { if (settled) return false; settled = true; clearTimeout(timer); settle(value); return true; };
+    const timer = setTimeout(() => finish(reject, Object.assign(new Error('Lagringen på telefonen svarer ikke.'), { name: 'TimeoutError' })), wait);
+    const request = indexedDB.open(name, version);
+    request.onupgradeneeded = () => build(request.result);
+    request.onerror = () => finish(reject, request.error);
+    request.onblocked = () => finish(reject, new Error('Lukk andre Atlas-faner for å fullføre oppgraderingen av databasen.'));
     request.onsuccess = () => {
       const db = request.result;
       db.onversionchange = () => db.close();
-      resolve(db);
+      // An answer that comes after the wait is over must not leave a connection nobody knows about.
+      if (!finish(resolve, db)) db.close();
     };
   });
 }
 
-export function get(db, store, id) {
-  return new Promise((resolve, reject) => {
-    const request = db.transaction(store).objectStore(store).get(id);
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
+export const isQuotaError = error => error?.name === 'QuotaExceededError' || /quota/i.test(error?.message || '');
+/** The phone closed the connection, usually while the app was in the background. A new one has to be opened. */
+export const isConnectionError = error => error?.name === 'InvalidStateError' || /connection|database server/i.test(error?.message || '') && ['UnknownError', 'AbortError', 'TransactionInactiveError'].includes(error?.name);
+
+// Set by the safety copies: gives up old copies when there is no room for what the learner just did.
+let makeRoom = null;
+export const setRoomMaker = maker => { makeRoom = maker; };
+/** A write is all or nothing, so one that found no room can be tried once more after room has been made. */
+async function withRoom(write) {
+  try { return await write(); }
+  catch (error) {
+    if (!isQuotaError(error) || !makeRoom || !await makeRoom()) throw error;
+    return write();
+  }
 }
 
-export function all(db, store) {
-  return new Promise((resolve, reject) => {
-    const request = db.transaction(store).objectStore(store).getAll();
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
+/** The answer to a request. Reading `result` can itself fail when a stored value is damaged, and must then be told. */
+const answerOf = request => new Promise((resolve, reject) => {
+  request.onsuccess = () => { try { resolve(request.result); } catch (error) { reject(error); } };
+  request.onerror = () => reject(request.error);
+});
+const read = (db, store) => db.transaction(store).objectStore(store);
+export async function get(db, store, id) { return answerOf(read(db, store).get(id)); }
+export async function all(db, store) { return answerOf(read(db, store).getAll()); }
 
 export function transaction(db, stores, operations) {
-  return new Promise((resolve, reject) => {
+  return withRoom(() => new Promise((resolve, reject) => {
     const tx = db.transaction(stores, 'readwrite');
     tx.oncomplete = () => resolve();
     tx.onabort = () => reject(tx.error || new Error('Lagringen ble avbrutt. Ingenting ble endret.'));
     tx.onerror = () => {};
-    try { operations(tx); } catch (error) { tx.abort(); reject(error); }
-  });
+    try { operations(tx); } catch (error) { reject(error); tx.abort(); }
+  }));
 }
 
 export function put(db, store, record) {
   return transaction(db, [store], tx => tx.objectStore(store).put(record));
 }
 
-export async function installPackage(db, data, metadata = {}) {
+/** `fresh` installs without reading what is there, for a library that is damaged. Nothing personal is touched. */
+export async function installPackage(db, data, metadata = {}, { fresh = false } = {}) {
   const errors = validatePackage(data);
   if (errors.length) throw new Error(errors.slice(0, 3).join(' '));
-  const installed = await all(db, 'packages');
+  const installed = fresh ? [] : await all(db, 'packages');
   const packages = [...installed.filter(p => p.id !== data.id), { ...data, ...metadata, installedAt: new Date().toISOString() }];
   await transaction(db, ['packages', 'entities', 'relationships', 'targets'], tx => {
+    if (fresh) tx.objectStore('packages').clear();
     tx.objectStore('packages').put(packages.at(-1));
     for (const name of ['entities', 'relationships', 'targets']) {
       const store = tx.objectStore(name);
@@ -75,7 +92,7 @@ export async function installPackage(db, data, metadata = {}) {
 }
 
 export function recordReview(db, state, review, legacyState = null) {
-  return new Promise((resolve, reject) => {
+  return withRoom(() => new Promise((resolve, reject) => {
     let applied = false;
     const tx = db.transaction(['states', 'reviews'], 'readwrite');
     tx.oncomplete = () => resolve(applied);
@@ -91,7 +108,7 @@ export function recordReview(db, state, review, legacyState = null) {
       tx.objectStore('reviews').add(review);
       applied = true;
     };
-  });
+  }));
 }
 
 export async function logEvent(db, component, message, severity = 'info', context = {}) {
@@ -104,6 +121,33 @@ export async function logEvent(db, component, message, severity = 'info', contex
       for (const item of logs.slice(0, Math.max(0, logs.length - 100))) store.delete(item.id);
     };
   });
+}
+
+// Reading a whole store takes a fraction of a second. A damaged one can leave the request unanswered for ever.
+const READ_WAIT = 4000;
+const inTime = (promise, wait) => { let timer; return Promise.race([promise, new Promise((_, reject) => { timer = setTimeout(() => reject(Object.assign(new Error('Lagringen svarer ikke.'), { name: 'TimeoutError' })), wait); })]).finally(() => clearTimeout(timer)); };
+
+/**
+ * Everything personal that can be read. When a store cannot be read as a whole, its records are fetched one by one,
+ * so a damaged one does not take the others with it. `failed` names stores that gave nothing at all.
+ */
+export async function readPersonal(db, { wait = READ_WAIT } = {}) {
+  const stores = {}, unread = [], failed = [];
+  for (const name of PERSONAL_STORES) {
+    try {
+      stores[name] = await inTime(all(db, name), wait);
+      // A damaged value can also come back as nothing at all, without saying which record it was.
+      if (stores[name].every(Boolean)) continue;
+    } catch (error) { if (isConnectionError(error)) throw error; }
+    stores[name] = [];
+    try {
+      const keys = await inTime(answerOf(read(db, name).getAllKeys()), wait);
+      // No answer is not the same as damaged: then the store counts as failed, and nothing in it is touched.
+      const rows = await Promise.all(keys.map(key => inTime(get(db, name, key), wait).catch(error => { if (error.name === 'TimeoutError' || isConnectionError(error)) throw error; return null; })));
+      rows.forEach((row, index) => row ? stores[name].push(row) : unread.push({ store: name, id: keys[index] }));
+    } catch { failed.push(name); }
+  }
+  return { stores, unread, failed };
 }
 
 /**

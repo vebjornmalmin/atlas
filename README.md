@@ -4,7 +4,40 @@ Offline kunnskapstrening på norsk, laget for iPhone 17 Pro.
 
 Live app: https://atlas-first-app.atlas-memory.workers.dev
 
-## Gjeldende utgave — 1.12.0: Skattkister og Samlingen
+## Gjeldende utgave — 1.13.0: Trygg lagring
+
+Månedene med øving skal overleve det en telefon kan møte: en skadet database, en lagring som ble avbrutt, en dårlig utgave eller en ny telefon. Og du skal kunne se at det er trygt.
+
+- **Trygghet** under Deg → Innstillinger samler alt om kopier. Øverst står én setning: «Alt er trygt. Siste kopi i dag 14.05.»
+- **Kopier av seg selv.** Atlas tar en kopi hver dag du øver, etter hver økt, og før noe stort skjer. Sju dager, fire uker og de tre siste før en endring beholdes. De ligger to steder på telefonen, atskilt fra resten av appen.
+- **Kontroll ved oppstart.** Er enkelte oppføringer skadet, legges de til side og hentes tilbake der det går. Mangler historikken, spør Atlas før noe endres.
+- **En redningsskjerm** når Atlas ikke kommer i gang: prøv igjen, hent tilbake fra en datert kopi, lagre alt som kan leses, installer biblioteket på nytt, eller bruk forrige utgave. Den virker også når resten av appen ikke gjør det.
+- **Lagre en kopi i Filer** med delingsmenyen. Er det lenge siden sist og mye nytt, står det en liten rad på I dag, høyst én gang i måneden.
+- **Slå sammen eller erstatte.** En kopi fra en annen telefon eller et tidligere tidspunkt kan slås sammen med det du har, uten at svar går tapt. Du ser hva som er i kopien før du velger, og kan angre i sju dager.
+
+Alt som kan gå galt, med hva som skjedde før og hva som skjer nå, står i `docs/trygg-lagring.md`, sammen med reglene for kopier og sammenslåing.
+
+Rettet underveis:
+
+- Én uleselig verdi i databasen fikk appen til å bli stående på «Laster quiz…» for alltid.
+- Kunne ikke kartene leses ved oppstart, så historikken tom ut, og et svar kunne skrive over repetisjonsplanen.
+- En avbrutt nedlasting av en ny utgave kunne ta plassen til den forrige.
+
+Beslutninger som skal holde:
+
+- Ingenting erstattes uten at brukeren har valgt det, og det som er der, kopieres først.
+- Historikken leses før alt annet ved oppstart. En feil i kart, bilder eller bibliotek må aldri få den til å se tom ut.
+- Kopier på telefonen hjelper ikke når telefonen er borte. Appen sier det, i stedet for å love for mye.
+- Nye funksjoner med egen post i `settings` får kopi og redning uten mer arbeid, men må ta stilling til sammenslåing.
+- Hentede bilder og spørsmål er med i filen, men ikke i kopiene på telefonen.
+
+449 automatiske tester består (420 før 1.13.0), og produksjonsbygget lages uten feil. De nye testene dekker blant annet skadde oppføringer, avkortede kopier, feil kontrollsum, avbrudd mellom to skrivinger, full lagring, sammenslåing fra to telefoner, kister ved sammenslåing, angring, filer i versjon 1 og 2 og bytte til forrige utgave.
+
+Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygget kjørt lokalt, med 1273 svar og appen lukket helt mellom hvert forsøk: databasefilen overskrevet med støy og hentet tilbake fra redningsskjermen; databasen slettet; begge databasene slettet, med historikken tilbake fra det andre stedet; to svar, én plan og biblioteket gjort uleselige; en utgave med feil i siden og en som ikke startet i det hele tatt, begge med bytte til forrige utgave og videre til neste; tre oppstarter som ikke ble ferdige; kopi lagret i Filer; en fil med 1240 svar slått sammen med 25; erstatning og angring; påminnelsen; en hel quiz med ny kopi etterpå; tilbakemelding fra redningsskjermen. Morsom i lyst og mørkt; Trygghet og redningsskjermen også i Kjedelig.
+
+Ikke kontrollert i simulatoren: full lagring og en databaseforbindelse som lukkes i bakgrunnen (dekket av tester eller kode, ikke fremkalt), sammenslåing fra to ekte telefoner, om iPhone rydder bort data over tid, VoiceOver i bruk, stilen Normal, og hvor lang tid en kopi tar på en ekte telefon med flere års historikk.
+
+## 1.12.0: Skattkister og Samlingen
 
 Læring gir **kister**, og kistene gir **samlekort** laget av kunnskapen i Atlas. Kortene samles i **Samlingen**, en ny fane i Atlas.
 

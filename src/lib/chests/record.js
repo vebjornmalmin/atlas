@@ -37,7 +37,7 @@ export function readRecord(saved) {
   record.lost = !Array.isArray(value.ledger);
   for (const [id, item] of Object.entries(object(value.owned) || {})) {
     if (!object(item)) continue;
-    record.owned[id] = {n: Math.max(1, whole(item.n)), at: text(item.at, 40), title: text(item.title), ...(item.seen === false ? {seen: false} : {})};
+    record.owned[id] = {n: Math.max(1, whole(item.n)), at: text(item.at, 40), title: text(item.title), ...(item.seen === false ? {seen: false} : {}), ...(whole(item.paid) ? {paid: whole(item.paid)} : {})};
   }
   record.dust = whole(value.dust);
   const dry = object(value.dry) || {};
@@ -132,7 +132,45 @@ export function seeRecord(saved, ids) {
 export function exchangeRecord(saved, cardId, {catalogue, now}) {
   const record = readRecord(saved), card = catalogue.byId.get(cardId);
   if (!record || record.locked || !card || record.owned[cardId] || record.dust < priceOf(card.rarity)) return {record, changed: false};
-  return {record: write({...record, dust: record.dust - priceOf(card.rarity), owned: {...record.owned, [cardId]: {n: 1, at: now, title: card.title}}}), changed: true};
+  return {record: write({...record, dust: record.dust - priceOf(card.rarity), owned: {...record.owned, [cardId]: {n: 1, at: now, title: card.title, paid: priceOf(card.rarity)}}}), changed: true};
+}
+
+/**
+ * One record from two phones, or from now and an older copy. A chest given on both is one chest, opened if either
+ * opened it. No card disappears. Dust from chests only the other one opened is added, less what was paid there.
+ * `uncounted` says that one side has answers no record has counted: the ledger is then left out, and the next
+ * {@link grantEarned} writes off everything earned so far instead of giving it all at once.
+ */
+export function mergeRecords(mineSaved, theirsSaved, {uncounted = false} = {}) {
+  const newer = [mineSaved, theirsSaved].find(value => Number(value?.version) > RECORD_VERSION);
+  if (newer) return newer;
+  const mine = readRecord(mineSaved), theirs = readRecord(theirsSaved);
+  if (!mine || !theirs) { const one = mine || theirs; return one && write({...one, ledger: uncounted || one.lost ? null : one.ledger}); }
+  const chests = new Map(mine.chests.map(chest => [chest.id, chest]));
+  const here = new Set(mine.ledger), waitingHere = new Set(waitingChests(mine).map(chest => chest.id));
+  const owned = {...theirs.owned, ...mine.owned};
+  let dust = mine.dust;
+  for (const chest of theirs.chests) {
+    const known = chests.get(chest.id);
+    // Given here before and no longer listed: it was opened here long ago.
+    if (!known && here.has(chest.id.replace(/^chest:/, ''))) continue;
+    if (chest.openedAt && (!known || waitingHere.has(chest.id))) dust += (chest.results || []).reduce((sum, row) => sum + row.dust, 0);
+    if (!known || (!known.openedAt && chest.openedAt)) chests.set(chest.id, chest);
+  }
+  const theirLedger = new Set(theirs.ledger), listed = new Set(theirs.chests.map(chest => chest.id));
+  // The other way round: waiting here, but opened there so long ago that the chest is no longer listed.
+  for (const id of waitingHere) if (theirLedger.has(id.replace(/^chest:/, '')) && !listed.has(id)) chests.delete(id);
+  for (const [id, item] of Object.entries(theirs.owned)) {
+    const before = mine.owned[id];
+    if (before) owned[id] = {...before, n: Math.max(before.n, item.n)};
+    else dust -= item.paid || 0;
+  }
+  // One of them is the other at an earlier time: the later one has already counted everything.
+  const within = (old, later) => { const keys = new Set(later.ledger), opened = new Set(later.chests.filter(chest => chest.openedAt).map(chest => chest.id));
+    return old.ledger.every(key => keys.has(key)) && Object.keys(old.owned).every(id => later.owned[id]) && !old.chests.some(chest => chest.openedAt && !opened.has(chest.id) && later.chests.some(item => item.id === chest.id)); };
+  const total = within(theirs, mine) ? mine.dust : within(mine, theirs) ? theirs.dust : Math.max(0, dust);
+  return write({...mine, owned, dust: total, dry: {epos: Math.max(mine.dry.epos, theirs.dry.epos), legende: Math.max(mine.dry.legende, theirs.dry.legende)},
+    chests: [...chests.values()], ledger: uncounted || mine.lost || theirs.lost ? null : [...new Set([...mine.ledger, ...theirs.ledger])], showing: mine.showing});
 }
 
 /** How far the collection has come. Cards that have left Atlas are kept, but do not count. */

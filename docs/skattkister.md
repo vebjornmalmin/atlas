@@ -78,6 +78,7 @@ De 4 % med flest er **Legende**, de neste 11 % **Epos**, de neste 25 % **Sjelden
 - Kortene er lagret som brukerens før noe beveger seg på skjermen. `showing` husker en kiste som er åpnet, men ikke sett ferdig; etter en omstart ligger den på I dag som «Kortene fra sølvkisten».
 - Posten leses felt for felt. En skadet del droppes, resten beholdes. Mangler protokollen, skrives det som alt er fortjent av uten nye kister. En post fra en nyere utgave røres ikke.
 - De 30 sist åpnede kistene beholdes; protokollen husker resten.
+- Et kort som er byttet til seg med støv, har prisen i `paid`. Når to historikker slås sammen, trekkes støv brukt på den andre siden fra (`mergeRecords` i `record.js`, reglene i `docs/trygg-lagring.md`).
 - Gjenopprettes en kopi fra før 1.12.0, finnes ingen post, og velkomstgaven gis på nytt ut fra historikken i kopien.
 
 ## Åpningen

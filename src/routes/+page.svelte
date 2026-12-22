@@ -36,14 +36,21 @@
   import {STORAGE_KEY as QUIZOFF_KEY} from '../lib/quizoff/client.js';
   import {INVITE_PARAM,codeFromUrl,withoutInvite} from '../lib/quizoff/invite.js';
   import {answerPresentation,contextualExplanation,questionSupport} from '../lib/presentation.js';
-  import { openDatabase, all, get, put, installPackage, recordReview, logEvent, exportDatabase, restoreDatabase, validateBackup, clearLogs, transaction } from '../lib/storage.js';
+  import { openDatabase, all, get, put, installPackage, recordReview, logEvent, clearLogs, transaction, readPersonal, setRoomMaker, isQuotaError, isConnectionError } from '../lib/storage.js';
+  import { createSafety, reinstallLibrary, SafetyStop } from '../lib/safety/safety.js';
+  import { sortRecords, readPreferences } from '../lib/safety/records.js';
+  import { REMIND_ANSWERS } from '../lib/safety/wording.js';
+  import { startsInRow, startFinished, STARTS_LIMIT } from '../lib/safety/starts.js';
   import { validatePackage, contentHash, readiness } from '../lib/content.js';
   import { readUiState, saveUiState } from '../lib/ui-state.js';
   import { LOOKS, applyLook } from '../lib/look.js';
   import { DEFAULT_PREFERENCES, selectSession, selectPracticeSession, scheduleReview, stateForTarget, ratingIntervals, memorySummary, reminderCalendar, targetMatches } from '../lib/learning.js';
   import { checkAnswer, makeRecognitionOptions, buildRecognitionIndex, hasRecognitionOptions, buildTimelineExercise, gradeTimeline, createMapExercise, gradeMapSelection } from '../lib/exercises.js';
 
-  let db;
+  let db = $state.raw(null);
+  // The learner's history and its copies (lib/safety). A start that cannot go on throws `stopped`, and the layout shows the rescue screen.
+  let safety = $state.raw(null), stopped = $state.raw(null), missingAnswers = $state.raw(null), slowStart = $state(false);
+  $effect(() => { if (stopped) throw stopped; });
   let view = $state('today');
   let loading = $state(true);
   let error = $state('');
@@ -118,7 +125,6 @@
   let query = $state('');
   let collectionFilter = $state('');
   let detailId = $state('');
-  let restoreInput = $state();
   let storageInfo = $state.raw({});
   let offlineReady = $state(false);
   let updateReady = $state(false);
@@ -132,7 +138,6 @@
   let offlineTest = $state(false);
   let mapView = $state.raw(null);
   let quizMap = $state();
-  let confirmRestore = $state.raw(null);
   let pendingDestruction = $state('');
   let lastUpdate = $state.raw(null);
 
@@ -155,13 +160,20 @@
   function reportStatus(text) { window.dispatchEvent(new CustomEvent('atlas-status', {detail:text})); }
   async function recordError(component, failure) {
     const message = failure?.message || String(failure);
-    error = message;
+    error = isQuotaError(failure) ? 'Det er ikke plass til å lagre på telefonen. Slett noe du ikke trenger, og prøv igjen. Det du har skrevet, står her fortsatt.' : message;
     if (db) try { await logEvent(db, component, message, 'error'); } catch {}
   }
+  // The phone can close the database while the app is in the background. Then it is opened again.
+  async function connect() { const opened = await openDatabase(); opened.addEventListener('close', () => { if (db === opened) void reconnect(); }); db = opened; }
+  async function reconnect() { try { db?.close(); await connect(); return true; } catch { return false; } }
+  async function checkConnection() { try { await get(db,'settings','preferences'); } catch (failure) { if (isConnectionError(failure)) await reconnect(); } }
   async function run(task) {
     if (busy) return;
     busy = true; error = '';
-    try { await task(); } catch (failure) { await recordError('application', failure); }
+    try { await task(); } catch (failure) {
+      if (isConnectionError(failure) && await reconnect()) error = 'Telefonen hadde lukket lagringen. Den er åpnet igjen. Prøv en gang til.';
+      else await recordError('application', failure);
+    }
     finally { busy = false; }
   }
   const dayKey = d => `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
@@ -383,9 +395,9 @@
     sourceProgress='';
     sourceStatus=`${added} kildeposter hentet · ${pictures} nye bilder · ${data.targets.length-originalCount} nye spørsmål.${failed?' Noe innhold kunne ikke hentes. Prøv igjen på emnesiden.':''}`;
   }
-  async function refresh() {
-    [states,reviews,logs,savedSessions] = await Promise.all(['states','reviews','logs','sessions'].map(s=>all(db,s)));
-  }
+  // Damaged records are left out here and set aside at the next start, so one of them never stops the page.
+  function showHistory(stores) { ({states,reviews,logs,sessions:savedSessions} = stores); }
+  async function refresh() { showHistory(sortRecords((await readPersonal(db)).stores).good); }
   async function savePreferences(silent = false) {
     if (prefs.fromYear !== '' && prefs.toYear !== '' && Number(prefs.fromYear)>Number(prefs.toYear)) throw new Error('Startåret må være før sluttåret.');
     clearTimeout(prefsTimer); prefsPending = '';
@@ -574,7 +586,26 @@
       if(session.status==='completed') tx.objectStore('sessions').put({...session,id:session.sessionId,completedAt:now.toISOString()});
     });
     if(!applied || session.status==='completed') await refresh();
+    if(session.status==='completed') keepSafe(true);
     await prepareQuestion();
+  }
+  // A copy of the history, a little later, so it never competes with an answer or an animation.
+  let safeTimer;
+  function keepSafe(refreshed = false) {
+    clearTimeout(safeTimer);
+    safeTimer = setTimeout(async () => {
+      try {
+        await safety?.daily(db,{refresh:refreshed});
+        // Asked once there is something worth keeping; an app on the home screen is granted this without a question.
+        if (reviews.length >= 10 && !await navigator.storage?.persisted?.()) { const asked=await safety?.note('persist'); if(!asked || Date.now()-new Date(asked.at)>30*86400000) await safety?.setNote('persist',{at:new Date().toISOString(),granted:Boolean(await navigator.storage?.persist?.())}); }
+      } catch (failure) { if (db) await logEvent(db,'safety',failure?.message || String(failure),'error').catch(()=>{}); }
+    }, 4000);
+  }
+  // A copy was brought in: everything is read again from the start.
+  function copyBrought({mode,answers}) {
+    clearTimeout(prefsTimer); prefsPending='';
+    try{sessionStorage.setItem('atlas-brought',mode==='undo'?'Alt er som det var før.':`${mode==='merge'?'Kopien er slått sammen med det du hadde':'Kopien er hentet inn'}. Du har ${answers} svar.`);}catch{/* Only the message is lost. */}
+    window.location.reload();
   }
   async function checkStorage() {
     const estimate = await navigator.storage?.estimate?.() || {};
@@ -613,6 +644,7 @@
         if(await contentHash(text)!==entry.hash)throw new Error('Kontroll av kunnskapspakken mislyktes. Tidligere innhold er beholdt.');
         const pkg=JSON.parse(text);
         if(pkg.id!==entry.id || pkg.version!==entry.version)throw new Error('Kunnskapspakken stemmer ikke med oversikten.');
+        if(existing)await safety?.copy(db,{kind:'before',label:`Før nytt innhold ${pkg.version}`}).catch(()=>{/* The library is not personal; the status tells that the copy failed. */});
         await installPackage(db,pkg,{hash:entry.hash});
         bytes+=new TextEncoder().encode(text).length;changed++;
       }
@@ -633,30 +665,12 @@
     await logEvent(db,'validation',failures.length?'Validering av kunnskapen mislyktes.':'Kunnskapsnettverket er validert.',failures.length?'error':'info',{errors:failures});
     await refresh();notify(failures.length?failures.join(' '):'Alle kunnskapsreferanser og kilder er gyldige.');
   }
-  async function readBackup(event) {
-    const file=event.currentTarget.files[0]; if(!file)return;
-    const input=event.currentTarget;
-    // Backups from before 1.9.1 also carried the knowledge library and are over 30 MB.
-    if(file.size>100*1024*1024)throw new Error('Velg en sikkerhetskopi mindre enn 100 MB.');
-    let parsed;
-    try {parsed=JSON.parse(await file.text());} catch {throw new Error('Filen kunne ikke leses. Velg en sikkerhetskopi lastet ned fra Atlas.');}
-    finally {input.value='';}
-    confirmRestore=validateBackup(parsed);
-  }
-  async function restore() {
-    await restoreDatabase(db,confirmRestore);confirmRestore=null;
-    await restoreSourceContent();
-    prefs={...DEFAULT_PREFERENCES,...await get(db,'settings','preferences')};
-    session=dropRetired(await get(db,'sessions','active') || null,entryExists);
-    document.documentElement.dataset.theme=prefs.theme;
-    sessionScreen=false;
-    await refresh();await prepareQuestion(session?.draft);notify('Sikkerhetskopien er gjenopprettet.');
-  }
   async function applyUpdate() {
     if(sessionScreen && session?.status==='active')throw new Error('Fullfør eller sett økten på pause før du oppdaterer appen.');
     if(!registration?.waiting) {updateReady=false;return;}
     if(registration?.waiting) {
       if(session)await put(db,'sessions',{...session,draft:draftNow()});
+      await safety?.copy(db,{kind:'before',label:'Før oppdatering av appen'}).catch(()=>{/* The update does not touch the history; the status tells that the copy failed. */});
       const waiting=registration.waiting;let reloaded=false;
       const reload=()=>{if(!reloaded){reloaded=true;window.location.reload();}};
       // Safari does not always report the controller change; the worker's own state and a timeout are fallbacks.
@@ -709,30 +723,47 @@
     installed=window.matchMedia('(display-mode: standalone)').matches || Boolean(navigator.standalone);
     const prompt=event=>{event.preventDefault();installPrompt=event;};
     window.addEventListener('beforeinstallprompt',prompt);
-    const reconnect=()=>{if(db){void checkUpdates().catch(failure=>recordError('updates',failure));void checkAppUpdate();}};
+    const refreshContent=()=>{if(db){void checkUpdates().catch(failure=>recordError('updates',failure));void checkAppUpdate();}};
     const timer=setInterval(()=>{if(document.visibilityState==='visible')void checkAppUpdate();},APP_CHECK_INTERVAL);
     // The daily plan depends on the time of day; a home-screen app can stay open overnight.
     const tickClock=()=>{clock=Date.now();};const clockTimer=setInterval(tickClock,60000);
-    const visible=()=>{if(document.visibilityState==='visible'){tickClock();reconnect();}};
+    const visible=()=>{if(document.visibilityState==='visible'){tickClock();if(db && !loading)void checkConnection().then(refreshContent);}};
     const connectionChanged=()=>{if(db){void checkUpdates().catch(failure=>recordError('updates',failure));void checkAppUpdate(true);}};
     window.addEventListener('online',connectionChanged);window.addEventListener('offline',connectionChanged);document.addEventListener('visibilitychange',visible);
     const unhandled=event=>{if(db)void logEvent(db,'unhandled',String(event.reason?.message || event.reason),'error').catch(()=>{});};
     window.addEventListener('unhandledrejection',unhandled);
+    const slowTimer=setTimeout(()=>{slowStart=true;},12000);
     const boot=async()=>{
       try {
-        db=await openDatabase();
-        prefs={...DEFAULT_PREFERENCES,...await get(db,'settings','preferences')};
+        if(startsInRow()>=STARTS_LIMIT)throw new SafetyStop('crash','Oppstarten ble ikke ferdig de siste gangene.');
+        const [opened,made]=await Promise.allSettled([connect(),createSafety({app:APP_VERSION})]);
+        safety=made.value || null;
+        if(opened.status==='rejected')throw new SafetyStop('storage',opened.reason?.message || String(opened.reason));
+        setRoomMaker(()=>safety?.makeRoom());
+        // The history comes first and is checked. Nothing below may make it look empty.
+        const health=await safety.examine(db,{schedule:scheduleReview});
+        missingAnswers=health.missing;showHistory(health.stores);
+        await safety.mendPlace();
+        await safety.newRelease(db);
+        prefs=readPreferences(health.stores.settings.find(item=>item.id==='preferences'),DEFAULT_PREFERENCES);
         prefsReady=true;
         document.documentElement.dataset.theme=prefs.theme;
-        data=(await all(db,'packages'))[0] || null;
+        // A library that cannot be read is installed again; it holds nothing personal.
+        const library=async()=>(await all(db,'packages'))[0] || null;
+        try{data=await library();if(data && !Array.isArray(data.targets))throw new Error('Kunnskapsbiblioteket er skadet.');}catch{await reinstallLibrary(db);data=await library();}
         if(!data || data.language !== 'nb') {await checkUpdates(true);data=(await all(db,'packages'))[0] || null;}
         else if(['1.1.2','1.0.1','1.0.2','1.1.0','1.1.1','1.2.0','2.1.0'].includes(data.version) || !data.curriculum || !data.perspectives) {try{await checkUpdates(true);data=(await all(db,'packages'))[0] || data;}catch{/* Keep the installed package usable offline. */}}
         if(!data)throw new Error('Koble til nettet én gang for å installere kunnskapsbiblioteket.');
-        const mediaResponse=await fetch('/knowledge/media.json');if(mediaResponse.ok)baseMedia=await mediaResponse.json();
+        // Pictures and maps make some questions possible; without them the rest of the app works.
+        const file=async url=>{try{const response=await fetch(url);return response.ok?await response.json():null;}catch{return null;}};
+        baseMedia=await file('/knowledge/media.json') || [];
         await restoreSourceContent();
-        maps=await Promise.all(['world','norway'].map(async id=>{const r=await fetch(`/maps/${id}.json`);if(!r.ok)throw new Error('Kartpakken er utilgjengelig.');return r.json();}));
-        await refresh();session=await get(db,'sessions','active') || null;
-        const pruned=dropRetired(session,entryExists);if(pruned!==session){session=pruned;await put(db,'sessions',session);}
+        const mapFiles=await Promise.all(['world','norway'].map(id=>file(`/maps/${id}.json`)));
+        maps=mapFiles.filter(Boolean);
+        if(maps.length<mapFiles.length)error='Kartene kunne ikke hentes. Spørsmål med kart er borte til du åpner Atlas med nett.';
+        await refresh();session=savedSessions.find(item=>item.id==='active') || null;
+        // Without the maps their questions are only away for now, so a saved session is left as it is.
+        const pruned=maps.length===mapFiles.length?dropRetired(session,entryExists):session;if(pruned!==session){session=pruned;await put(db,'sessions',session);}
         const journal=readJournal(localStorage,session);
         await prepareQuestion(journal?.draft || session?.draft);
         if(journal?.view===view){sessionScreen=Boolean(journal.screen && ['active','completed'].includes(session?.status));detailId=journal.detailId || '';}
@@ -753,12 +784,22 @@
         void checkAppUpdate();
         lastUpdate=await get(db,'settings','updates');
         void checkUpdates().catch(failure=>recordError('updates',failure));
-      }catch(failure){await recordError('startup',failure);}
-      finally{if(!disposed)loading=false;}
+      }catch(failure){
+        // Without a library there is nothing to rescue from: the page asks for the network. Everything else goes to the rescue screen.
+        if(db && !data && !(failure instanceof SafetyStop) && !reviews.length && !states.length && !(await safety?.list())?.length)await recordError('startup',failure);
+        else{if(db)await logEvent(db,'startup',failure?.message || String(failure),'error').catch(()=>{});if(!disposed)stopped=failure instanceof Error?failure:new Error(String(failure));return;}
+      }
+      finally{clearTimeout(slowTimer);if(!disposed && !stopped)loading=false;}
+      if(disposed)return;
+      await tick();
+      // The first screen is drawn: this start counts as finished.
+      requestAnimationFrame(()=>setTimeout(()=>{if(!disposed && !stopped)startFinished();},300));
+      if(data)keepSafe();
+      try{const brought=sessionStorage.getItem('atlas-brought');if(brought){sessionStorage.removeItem('atlas-brought');notify(brought);}}catch{/* Only a message. */}
       if(!disposed && restoreScroll && !sessionScreen){await tick();requestAnimationFrame(()=>window.scrollTo(0,restoreScroll));}
     };
     void boot();
-    return ()=>{disposed=true;clearInterval(timer);clearInterval(clockTimer);window.removeEventListener('hashchange',route);window.removeEventListener('atlas-tab-again',tabAgain);window.removeEventListener('scroll',onScroll);document.removeEventListener('visibilitychange',onHide);window.removeEventListener('pagehide',onHide);window.removeEventListener('beforeinstallprompt',prompt);window.removeEventListener('online',connectionChanged);window.removeEventListener('offline',connectionChanged);document.removeEventListener('visibilitychange',visible);window.removeEventListener('unhandledrejection',unhandled);db?.close();};
+    return ()=>{disposed=true;clearTimeout(slowTimer);clearTimeout(safeTimer);setRoomMaker(null);safety?.close();clearInterval(timer);clearInterval(clockTimer);window.removeEventListener('hashchange',route);window.removeEventListener('atlas-tab-again',tabAgain);window.removeEventListener('scroll',onScroll);document.removeEventListener('visibilitychange',onHide);window.removeEventListener('pagehide',onHide);window.removeEventListener('beforeinstallprompt',prompt);window.removeEventListener('online',connectionChanged);window.removeEventListener('offline',connectionChanged);document.removeEventListener('visibilitychange',visible);window.removeEventListener('unhandledrejection',unhandled);db?.close();};
   });
 </script>
 
@@ -782,7 +823,7 @@
   {#if offlineTest}<div class="banner warm stacked" role="status"><div><p class="eyebrow">NETTVERKET ER AVSLÅTT FOR APPEN</p><p class="muted">Frakoblet test: innhold hentes bare fra det som er lagret på enheten.</p></div><button class="secondary sm" onclick={()=>run(()=>offlineMode(false))}>Avslutt frakoblet test</button></div>{/if}
   {#if updateReady && !sessionScreen && !quizoffInfo?.inGame}<div class="banner" role="status"><div><p><strong>En ny utgave er klar.</strong></p><p class="muted">Fremgangen beholdes.</p></div><button class="primary sm" disabled={busy} onclick={()=>run(applyUpdate)}>Oppdater appen</button></div>{/if}
   {#if loading}
-    <section class="hero"><h1>Laster quiz…</h1></section><div class="card skeleton" aria-busy="true"><span></span><span></span></div>
+    <section class="hero"><h1>Laster quiz…</h1></section><div class="card skeleton" aria-busy="true"><span></span><span></span></div>{#if slowStart}<p class="muted">Det tar lengre tid enn vanlig. Første gang hentes hele kunnskapsbiblioteket.</p><button class="secondary" onclick={()=>stopped=new SafetyStop('crash','Oppstarten tok for lang tid.')}>Få hjelp</button>{/if}
   {:else if !data}
     <section class="hero"><h1>Koble til nettet</h1><p class="lead">Last ned spørsmålene for å komme i gang.</p><button class="primary" onclick={()=>window.location.reload()}>Prøv igjen</button></section>
   {:else if view === 'today'}
@@ -895,6 +936,7 @@
       <div class="today">
       {#if !quizSetup}<header class="t-head"><p class="eyebrow">{new Date(clock).toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'})}{#if streak>1}{` · ${streak} dager på rad`}{/if}</p><div class="t-title-row"><h1>{dailyDone?'Dagens økt er gjort':reviewedToday?'Godt i gang':'I dag'}</h1>{#if reviewedToday}<span class="t-meta">{reviewedToday} svar i dag</span>{/if}</div>{#if dailyDone}<p class="t-lead">Du kan stoppe her. Det du har svart på, kommer tilbake når det er tid for repetisjon. Mer i dag er frivillig.</p>{/if}</header>
       {#if !quizSetup && chestsOn && chestKit}<chestKit.Notice record={chestRecord} onopen={id=>openChestId=id} />{/if}
+      {#if !quizSetup && safety && reviews.length>=REMIND_ANSWERS}{#await import('../lib/safety/Reminder.svelte') then {default: Reminder}}<Reminder {safety} {db} {reviews} />{:catch}{''}{/await}{/if}
       {#if resumeFirst}{@render resumeCard(otherOpen[0])}{/if}
       {#if data.curriculum}
         {@const plan=dailyPlan}
@@ -1081,14 +1123,11 @@
       {#if updateReady}<div class="settings-row"><span>Ny apputgave er klar</span><button class="primary" disabled={busy} onclick={()=>run(applyUpdate)}>Installer</button></div>{:else if appCheck.state==='pending'}<div class="settings-row"><span role="status">Ny utgave er publisert, men ennå ikke aktiv.</span><button class="secondary" onclick={()=>run(async()=>{if(session)await put(db,'sessions',{...session,draft:draftNow()});window.location.reload();})}>Last inn på nytt</button></div>{:else if appCheck.state==='failed'}<p class="settings-note" role="status">{appCheck.message}</p>{/if}
       {#if !installed}<div class="settings-row"><div><span>Installer Atlas</span><p>iPhone: Del → Legg til på Hjem-skjerm i Safari.</p></div>{#if installPrompt}<button class="secondary" onclick={()=>run(async()=>{await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;})}>Installer</button>{/if}</div>{/if}
       </div></section>
-      <section class="set-group"><h2 class="group-title">Data på enheten</h2><div class="set-rows">
-      <div class="settings-row"><div><span>Sikkerhetskopi</span><p>Fremgangen lagres bare på denne enheten. Kopien inneholder svarene, repetisjonsplanen og innstillingene dine.</p></div><button class="secondary" disabled={busy} onclick={()=>run(async()=>download(JSON.stringify(await exportDatabase(db)),`atlas-backup-${new Date().toISOString().slice(0,10)}.json`))}>Last ned</button></div>
-      <div class="settings-row"><span>Gjenopprett fra sikkerhetskopi</span><button class="secondary" disabled={busy} onclick={()=>restoreInput.click()}>Velg fil</button><input bind:this={restoreInput} type="file" accept=".json,application/json" hidden onchange={event=>run(()=>readBackup(event))}></div>
-      </div></section>
+      {#if safety}{#await import('../lib/safety/Trygghet.svelte') then {default: Trygghet}}<Trygghet {safety} {db} answers={reviews.length} missing={missingAnswers} onbrought={copyBrought} />{:catch}<p class="settings-note">Trygghet kunne ikke åpnes. Start Atlas på nytt.</p>{/await}{/if}
     </div>
     <details class="card diagnostics" ontoggle={event=>{if(event.currentTarget.open)run(async()=>{await checkStorage();await refresh();});}}><summary>Diagnostikk</summary>
       <h3>Lagring og frakoblet tilgang</h3><p>Nettleserbruk: {storageInfo.usage===undefined?'Utilgjengelig':`${Math.round(storageInfo.usage/1024)} KB`} av {storageInfo.quota===undefined?'ukjent kvote':`${Math.round(storageInfo.quota/1024/1024)} MB`}</p><p>Lagrede appdata: {Math.round((storageInfo.cacheBytes || 0)/1024)} KB · {storageInfo.cachedFiles || 0} filer</p><p>Varig lagring: {storageInfo.persistent?'Innvilget':'Ikke innvilget eller støttet'} · Frakoblet app: {offlineReady?'Installert':'Klargjøres eller er utilgjengelig'}</p>
-      <div class="chips"><button class="secondary" onclick={()=>run(async()=>{const granted=await navigator.storage?.persist?.();await checkStorage();notify(granted?'Varig lagring er innvilget.':'Nettleseren innvilget ikke varig lagring. Ta sikkerhetskopi jevnlig.');})}>Be om varig lagring</button><button class="secondary" onclick={()=>run(()=>offlineMode(true))}>Test uten nettverk</button></div>
+      <div class="chips"><button class="secondary" onclick={()=>run(()=>offlineMode(true))}>Test uten nettverk</button></div>
       <h3>Kunnskap</h3><p>{data.id} · {data.version} · skjema {data.schemaVersion}</p><p>{data.entities.length} kunnskapselementer · {data.relationships.length} forbindelser · {data.targets.length} øvelsesmål · {data.sources.length} kilder</p><p>Kunnskapsberedskap: {readiness(data).score}% <span class="muted">(40 % kildedekning + 30 % forklaringsdekning + 30 % forbindelsesdekning)</span></p><p class="muted">Siste innholdssjekk: {lastUpdate?new Date(lastUpdate.checkedAt).toLocaleString('nb-NO'):'Ikke kontrollert'} · {lastUpdate?.status === 'success' ? 'Vellykket' : lastUpdate?.status === 'failed' ? 'Mislyktes' : 'Ukjent'}{lastUpdate?.message?` · ${lastUpdate.message}`:''}</p>
       <div class="chips"><button class="secondary" onclick={()=>run(validateKnowledge)}>Valider</button><button class="secondary" onclick={()=>run(async()=>{await installPackage(db,data,{hash:data.hash});notify('Kunnskapsindeksene er gjenbygd; læringshistorikken er beholdt.');})}>Bygg indeksene på nytt</button></div>
       <h3>Innholdsdekning</h3><p class="muted">Hva biblioteket inneholder og mangler. Dette måler ikke kunnskapen din.</p>{#each contentCoverage as coverage}<details class="coverage"><summary>{coverage.title}</summary><p class="muted">{coverage.scope}</p><p>{coverage.facts} testede fakta · {coverage.introductions} introduksjoner · {coverage.connections} sammenhengsøvelser · {coverage.paths} læringsstier</p><p class="muted">{coverage.untestedEntities} registeroppføringer uten øvelser. {coverage.sourced} testede fakta har kilder.</p>{#if coverage.gaps.length}<h3>Videre utvikling</h3><ul>{#each coverage.gaps as gap}<li>{gap}</li>{/each}</ul>{/if}</details>{/each}
@@ -1101,8 +1140,7 @@
   {/if}
   {#if data && !loading && quizoffOpen}<div hidden={view!=='quizoff'}><QuizOff pack={data} {knownNames} index={recognitionIndex} appVersion={APP_VERSION} invite={quizoffInvite} active={view==='quizoff'} onstate={next=>quizoffInfo=next} /></div>{/if}
   {#if openingChest}{#key openingChest.id}<chestKit.Opening chest={openingChest} catalogue={chestCatalogue} {maps} look={prefs.look} sound={prefs.chestSound!==false} waiting={chestsLeft.length} onopen={async id=>(await changeChests(chestKit.openChest(db,id,chestCatalogue))).chest} ondone={(id,card)=>run(()=>leaveChest(id,card))} onnext={id=>run(()=>nextChest(id))} onsound={on=>prefs.chestSound=on} onstate={next=>chestInfo=next} />{/key}{/if}
-  {#if confirmRestore}<div class="card confirm" role="alert"><h2>Erstatte lokale data?</h2><p>Dette gjenoppretter sikkerhetskopien fra {displayDate(confirmRestore.exportedAt)} og erstatter {confirmRestore.version===1?'kunnskapsbiblioteket, læringshistorikken og innstillingene':'læringshistorikken og innstillingene'} på denne enheten. Last ned en kopi først hvis du vil beholde det som er her nå.</p><button class="primary" disabled={busy} onclick={()=>run(restore)}>Erstatt med denne sikkerhetskopien</button><button class="secondary" onclick={()=>confirmRestore=null}>Avbryt</button></div>{/if}
-  {#if pendingDestruction==='logs'}<div class="card confirm" role="alert"><h2>Tømme diagnostikkloggen?</h2><p>Læringshistorikken beholdes. Den lokale diagnostikkloggen slettes.</p><button class="primary" onclick={()=>run(async()=>{await clearLogs(db);pendingDestruction='';await refresh();})}>Tøm diagnostikkloggen</button><button class="secondary" onclick={()=>pendingDestruction=''}>Avbryt</button></div>{/if}
+  {#if pendingDestruction==='logs'}<div class="card confirm" role="alert"><h2>Tømme diagnostikkloggen?</h2><p>Læringshistorikken beholdes. Den lokale diagnostikkloggen slettes.</p><button class="primary" onclick={()=>run(async()=>{await safety?.copy(db,{kind:'before',label:'Før loggen ble tømt',force:true}).catch(()=>{});await clearLogs(db);pendingDestruction='';await refresh();})}>Tøm diagnostikkloggen</button><button class="secondary" onclick={()=>pendingDestruction=''}>Avbryt</button></div>{/if}
 </main>
 <Feedback context={()=>({appVersion:APP_VERSION,view,packageId:data?.id,packageVersion:data?.version,target:current && view!=='quizoff'?{id:current.id,prompt:current.prompt,mode:current.mode,entityId:current.entityId}:null,session:sessionScreen && view!=='quizoff'?{index:session?.index,total:session?.queue.length,revealed,correct,usedHint}:null,focus:JSON.parse(JSON.stringify(prefs)),selfApproved:selfApprovals(targets,reviews),offlineTest,error,quizoff:view==='quizoff' && quizoffInfo?{code:quizoffInfo.code,phase:quizoffInfo.phase,question:quizoffInfo.question,total:quizoffInfo.total,status:quizoffInfo.status}:null,chest:openingChest?chestInfo:null,album:view==='atlas' && atlasTab==='samlingen'?{...album}:null})}/>
 {#if toast}<div id="toast" class="toast" role="status" aria-live="polite"><span>{toast}</span><button class="quiet" aria-label="Lukk melding" onclick={()=>toast=''}>×</button></div>{/if}
