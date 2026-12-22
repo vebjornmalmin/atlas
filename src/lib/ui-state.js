@@ -10,7 +10,7 @@ export const UI_FRESH_HOURS = 12;
 const VIEWS = ['today', 'atlas', 'spill', 'quizoff', 'me'];
 const ATLAS_TABS = ['tid', 'kart', 'emner', 'samlingen'];
 const ME_TABS = ['fremgang', 'okten', 'innstillinger'];
-const PROGRESS_TABS = ['overview', 'levels', 'topics', 'history'];
+const PROGRESS_TABS = ['overview', 'memory', 'levels', 'topics', 'history'];
 
 export const uiDefaults = () => ({
   view: 'today', atlasTab: 'tid', meTab: 'fremgang', progressTab: 'overview',
@@ -22,6 +22,8 @@ export const uiDefaults = () => ({
   album: {set: '', card: ''},
   // The game that is open on the Spill tab. The game itself is saved with its record in the database.
   game: '',
+  // The memory trainer: whether its exercise is on the screen, and the question it left open.
+  training: false, trainingCard: null,
   scrollY: 0
 });
 
@@ -55,9 +57,12 @@ export function readUiState(storage, now = Date.now()) {
   state.timeline = {zoom: text(timeline.zoom, 40), domain: text(timeline.domain, 80), selectedId: text(timeline.selectedId, 120)};
   state.album = {set: text(saved.album?.set, 80), card: text(saved.album?.card, 200)};
   state.game = text(saved.game, 40);
+  state.training = saved.training === true;
+  const asked = saved.trainingCard;
+  state.trainingCard = asked && typeof asked === 'object' && text(asked.key, 120) && text(asked.card?.id, 200) ? {key: text(asked.key, 120), answered: asked.answered === true, card: {id: text(asked.card.id, 200)}} : null;
   state.scrollY = Number.isFinite(saved.scrollY) && saved.scrollY > 0 ? Math.round(saved.scrollY) : 0;
   const fresh = Number.isFinite(saved.at) && now - saved.at >= 0 && now - saved.at < UI_FRESH_HOURS * 3600e3;
-  if (!fresh) Object.assign(state, {view: 'today', query: '', trail: emptyTrail(), quizSetup: false, scrollY: 0, album: {set: '', card: ''}, game: '', timeline: {...state.timeline, selectedId: ''}});
+  if (!fresh) Object.assign(state, {view: 'today', query: '', trail: emptyTrail(), quizSetup: false, scrollY: 0, album: {set: '', card: ''}, game: '', training: false, timeline: {...state.timeline, selectedId: ''}});
   return state;
 }
 

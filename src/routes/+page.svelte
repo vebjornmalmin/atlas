@@ -31,6 +31,7 @@
   import {foundationTargets} from '../lib/foundations.js';
   import {factKey,learningStage,quizProgress,overviewBounds,effectiveRating} from '../lib/journey.js';
   import {saveJournal,readJournal,questionDraft,restoreDraft,dropRetired,openSessions,isDaily,sameDay,lastActivity,doneLabel,dailyDoneToday,sessionMix,DAILY_TITLE} from '../lib/session-journal.js';
+  import {RECORD_ID as MEMORY_ID,countsAsReview,givenAnswer,hooksFor,seenLately} from '../lib/hukommelse/rule.js';
   import {hintSteps,removesOption,removedOption} from '../lib/hints.js';
   import Feedback from '../lib/Feedback.svelte';
   import QuizOff from '../lib/quizoff/QuizOff.svelte';
@@ -93,13 +94,16 @@
   let gameOpen = $state('');
   let gameInfo = $state.raw(null), gameWins = $state(0);
   let playing = $derived(view==='spill' && Boolean(gameInfo?.playing));
+  // The memory trainer (lib/hukommelse): its stored record as read at the start, the loaded module, and an exercise on the screen.
+  let memorySaved = $state.raw(null), mem = $state.raw(null), memFailed = $state(false), memoryLine = $state.raw(null);
+  let training = $state(false), trainingInfo = $state.raw(null), trainingFrom = 0;
   let progressTab = $state('overview');
   // Where the learner was (tabs, open page, search, timeline, quiz choices, scroll), kept between visits.
   let timelineState = $state({zoom:'',domain:'',selectedId:''});
   let scrollY = $state(0);
   let uiReady = $state(false);
   let restoreScroll = 0;
-  const uiSnapshot = () => ({view,atlasTab,meTab,progressTab,query,trail,lexicon:{...lexicon},passed,gameCard:lastGame?.card?{game:lastGame.game,step:lastGame.step,answered:lastGame.answered,card:{id:lastGame.card.id}}:null,quizSetup,quiz:{collection:quizCollection,level:quizLevel,mode:quizMode},timeline:{...timelineState},album:{...album},game:gameOpen,scrollY});
+  const uiSnapshot = () => ({view,atlasTab,meTab,progressTab,query,trail,lexicon:{...lexicon},passed,gameCard:lastGame?.card?{game:lastGame.game,step:lastGame.step,answered:lastGame.answered,card:{id:lastGame.card.id}}:null,quizSetup,quiz:{collection:quizCollection,level:quizLevel,mode:quizMode},timeline:{...timelineState},album:{...album},game:gameOpen,training,trainingCard:trainingInfo?.card?{key:trainingInfo.key,answered:trainingInfo.answered,card:{id:trainingInfo.card.id}}:null,scrollY});
   function keepUiState(){try{saveUiState(localStorage,uiSnapshot());}catch{/* The app still works; it just opens at the start next time. */}}
   $effect(()=>{const state=uiSnapshot();if(uiReady && state)keepUiState();});
   let journalWarning = false;
@@ -114,7 +118,7 @@
   let revealed = $state(false);
   let answer = $state('');
   let formatDraft = $state.raw({});
-  $effect(()=>{document.documentElement.classList.toggle('quiz-active',playing || (view==='quizoff'?['question','vote','reveal'].includes(quizoffInfo?.phase):view==='today' && sessionScreen && session?.status==='active'));});
+  $effect(()=>{document.documentElement.classList.toggle('quiz-active',playing || view==='me' && training || (view==='quizoff'?['question','vote','reveal'].includes(quizoffInfo?.phase):view==='today' && sessionScreen && session?.status==='active'));});
   $effect(()=>{if(view==='quizoff')quizoffOpen=true;});
   // The tab bar marks the Quiz-off tab while a game is going on and another tab is open.
   $effect(()=>{window.dispatchEvent(new CustomEvent('atlas-quizoff-live',{detail:Boolean(quizoffInfo?.inGame)}));});
@@ -133,7 +137,7 @@
   let lex = $state.raw(null), lexFailed = $state(false), lastGame = $state.raw(null);
   let entry = $derived(topPage(trail));
   // A game that is paused still has its question open, so what it last reported counts.
-  let openNow = $derived(openQuestions({session,current,revealed,introduction,quizoff:quizoffInfo,game:gameInfo || lastGame}));
+  let openNow = $derived(openQuestions({session,current,revealed,introduction,quizoff:quizoffInfo,game:gameInfo || lastGame,training:trainingInfo}));
   let lookup = $derived(waitingQuestion(openNow,passed));
   let storageInfo = $state.raw({});
   let offlineReady = $state(false);
@@ -337,6 +341,8 @@
   let currentObjective = $derived(data?.learningObjectives?.find(o=>o.id===session?.queue[session.index]?.objectiveId));
   let currentState = $derived(current ? stateForTarget(current,targets,states,reviews) : null);
   let intervals = $derived(current ? ratingIntervals(currentState) : {});
+  // Whether this answer moves the plan (hukommelse/rule.js). The first answer to a card always does.
+  const movesPlan = now => countsAsReview({rescue:Boolean(session?.scope?.rescue),state:currentState,seen:seenLately(memorySaved,current,now),usedHint,learnedFirst,now});
   const retryNote = rating => nextActionNote(session,{correct,usedHint,learnedFirst,rating:effectiveRating(rating,{correct,usedHint,learnedFirst,mode:current?.mode})});
   let reviewedToday = $derived(reviews.filter(r => dayKey(new Date(r.timestamp)) === dayKey(new Date(clock))).length);
   let currentDataset = $derived(current ? maps.find(m=>m.id===current.datasetId) : null);
@@ -476,6 +482,19 @@
   function navigate(route) { openChestId = ''; const next = resolveRoute(route); setHash(next); pushed = 0; if (next === 'atlas') trail = emptyTrail(); view = next; sessionScreen = false; window.scrollTo(0,0); }
   // The relevance weights live in one place, next to the map that shows what they do.
   async function openWeights() { atlasTab = 'kart'; navigate('atlas'); await tick(); requestAnimationFrame(()=>{ const panel=document.querySelector('#world-weights'); if (panel) { panel.open=true; panel.scrollIntoView({block:'start'}); } }); }
+  // Deg → Fremgang → Hukommelse. The module is fetched when it is opened, or a little after the start for the line on I dag.
+  function openMemory() { meTab='fremgang'; progressTab='memory'; navigate('me'); }
+  let loadingMemory;
+  const loadMemory = () => loadingMemory ||= import('../lib/hukommelse/index.js').then(module=>{mem={...module,store:module.createMemory(()=>db,{onchange:record=>{memorySaved=record;},onfail:failure=>{if(isConnectionError(failure))void reconnect();else void logEvent(db,'hukommelse',failure?.message || String(failure),'error').catch(()=>{});}})};},()=>{loadingMemory=null;memFailed=true;});
+  $effect(()=>{if(data && db && !loading && view==='me' && (training || meTab==='fremgang' && progressTab==='memory')){memFailed=false;void loadMemory();}});
+  // Looked up when nothing else is going on, and shown last on I dag, where it pushes nothing down.
+  $effect(()=>{
+    if(loading || !data || view!=='today' || sessionScreen || quizSetup || reviews.length<20)return;
+    const input={targets,states,reviews,curriculum:data.curriculum,knownNames},done=dailyDone;
+    const timer=setTimeout(()=>void loadMemory().then(()=>{if(mem)memoryLine=mem.todayLine(mem.store.analysis(input),{done,trained:new Set(mem.store.record.trained.map(item=>item.key))});}).catch(()=>{memoryLine=null;}),2500);
+    return ()=>clearTimeout(timer);
+  });
+  function leaveTraining(){training=false;scrollBack(trainingFrom);}
   // Every link to a topic, person, place, work or idea opens its page in the encyclopedia, and «Tilbake» returns to where it was opened from.
   $effect(()=>{if(!data || !db || lex || lexFailed || view!=='atlas')return;import('../lib/leksikon/index.js').then(module=>{lex={...module,shelf:module.createShelf(()=>db,failure=>void recordError('leksikon',failure))};},()=>{lexFailed=true;});});
   let lexKit = $derived(lex && data ? lex.kitFor(data,artworkMedia) : null);
@@ -498,7 +517,7 @@
   }
   // Swiping back and the button do the same: the button uses the phone's own history while this visit has any.
   function leaveEntry(){if(pushed>0){history.back();return;}stepTo(trail.pages.length-1);history.replaceState(history.state,'',`#${view==='atlas' && trail.pages.length?`atlas/${trail.pages.length}`:view}`);}
-  function returnToQuestion(kind){if(kind==='quiz')void run(()=>resumeSession());else{if(kind==='spill')gameOpen=lastGame?.game || '';navigate(kind);}}
+  function returnToQuestion(kind){if(kind==='trening'){training=true;openMemory();}else if(kind==='quiz')void run(()=>resumeSession());else{if(kind==='spill')gameOpen=lastGame?.game || '';navigate(kind);}}
   async function prepareQuestion(draft = null) {
     const saved=restoreDraft(current,draft);
     answer = saved?.answer || ''; formatDraft = saved?.formatDraft || {}; correct = saved?.correct ?? null; revealed = saved?.revealed || false;
@@ -515,8 +534,11 @@
     const pool = scope?.targetIds ? rankedTargets.filter(t=>scope.targetIds.includes(t.id)) : scope?.entityIds ? rankedTargets.filter(t=>scope.entityIds.includes(t.entityId)) : scope?.entityId ? rankedTargets.filter(t=>t.entityId===scope.entityId) : rankedTargets;
     const level = scope?.level ?? (scope?.depth ? levelFromDepth(scope.depth) : scope?.targetIds ? 0 : quizLevel);
     const focus = scope ? {...prefs,collectionIds:scope.collectionId?[scope.collectionId]:[],subject:'all',fromYear:'',toYear:'',level} : prefs;
+    // A rescue round is an ordinary session with chosen cards; what counts is decided when each one is answered.
+    const rescued = scope?.rescue ? scope.targetIds.map(id=>pool.find(t=>t.id===id)).filter(Boolean) : null;
     let selected, planned=false, practice=Boolean(practiceObjective && !scope?.learningPathId);
-    if (scope?.unitId) {
+    if (rescued) { selected = {queue:rescued.map(target=>({target,reason:'Due review',unitId:target.unitId}))}; planned = true; }
+    else if (scope?.unitId) {
       const learn = scope.unitMode!=='review' ? buildDailySession({data,targets,states,reviews,preferences:prefs,unitIds:[scope.unitId]}) : {queue:[]};
       selected = learn.queue.length ? learn : buildUnitReview({data,targets,states,reviews,unitId:scope.unitId,preferences:prefs});
       planned = true; practice = !learn.queue.length;
@@ -583,6 +605,8 @@
     return correct===true?3:1;
   }
   function answerChoice(option) { if (revealed) return; answer=option.label; correct=option.correct; revealed=true; }
+  // The map file has English names for most countries; the register has the Norwegian ones.
+  const regionName = id => data.entities.find(e=>currentDataset?.id==='world' && e.iso3?.toLowerCase()===id)?.label || currentDataset?.regions.find(r=>r.id===id)?.label || id;
   function chooseRegion(id) { if (revealed || !id) return; selectedRegion = selectedRegion===id ? '' : id; }
   async function rate(rating) {
     const target=current, now=new Date();
@@ -590,9 +614,10 @@
     const entry=session.queue[session.index];
     const result=scheduleReview(schedulingKey(target),currentState,rating,now);
     const event={id:`${session.sessionId}:${session.index}`,targetId:target.id,entityId:target.entityId || null,timestamp:now.toISOString(),rating,mode:target.mode,correct,usedHint,...(hintLevel?{hintLevel}:{}),learnedFirst,
-      factId:factKey(target),claimIds:target.claimIds,evidenceKind:evidenceKind(target),answerFormat:target.answerFormat,assessment:target.answerFormat==='explanation' || selfApproved?'self':'answer',...(selfApproved?{selfApproved:true,typedAnswer:answer.trim()}:{}),reason:entry.reason,schedulerId:schedulingKey(target),sessionRetry:Boolean(entry.sessionRetry),nextDue:result.card.due,log:result.log};
+      factId:factKey(target),claimIds:target.claimIds,evidenceKind:evidenceKind(target),answerFormat:target.answerFormat,assessment:target.answerFormat==='explanation' || selfApproved?'self':'answer',...(selfApproved?{selfApproved:true,typedAnswer:answer.trim()}:{}),reason:entry.reason,schedulerId:schedulingKey(target),sessionRetry:Boolean(entry.sessionRetry),nextDue:result.card.due,log:result.log,
+      ...givenAnswer(target,{correct,answer,region:selectedRegion?{id:selectedRegion,label:regionName(selectedRegion)}:null,draft:formatDraft}),...(seenLately(memorySaved,target,now)?{nearAnswer:true}:{})};
     // A first answer always starts the long-term schedule, even in free practice; otherwise the card would never return.
-    const practice=(session.practice || entry.sessionRetry) && Boolean(currentState);
+    const practice=(session.practice || entry.sessionRetry || !movesPlan(now)) && Boolean(currentState);
     const saved=practice?{...event,practice:true,nextDue:null,log:null}:event, mirror={...result.card,id:legacyFactKey(target)};
     const applied=practice?await recordReview(db,null,saved):await recordReview(db,result.card,event,mirror);
     // Update memory directly; reading every store back after each answer made phones lag.
@@ -726,7 +751,7 @@
     let ui=null;
     try{ui=readUiState(localStorage);}catch{/* No saved place; start on I dag. */}
     if(ui){
-      ({atlasTab,meTab,progressTab,query,trail,lexicon,passed}=ui);lastGame=ui.gameCard;
+      ({atlasTab,meTab,progressTab,query,trail,lexicon,passed}=ui);lastGame=ui.gameCard;training=ui.training;trainingInfo=ui.trainingCard;
       quizCollection=ui.quiz.collection;quizLevel=ui.quiz.level;quizMode=ui.quiz.mode;timelineState=ui.timeline;album=ui.album;gameOpen=ui.game;
       if(!window.location.hash.slice(1))history.replaceState(null,'',`#${ui.view}`);
     }
@@ -771,7 +796,7 @@
         setRoomMaker(()=>safety?.makeRoom());
         // The history comes first and is checked. Nothing below may make it look empty.
         const health=await safety.examine(db,{schedule:scheduleReview});
-        missingAnswers=health.missing;showHistory(health.stores);
+        missingAnswers=health.missing;showHistory(health.stores);memorySaved=health.stores.settings.find(item=>item.id===MEMORY_ID) || null;
         await safety.mendPlace();
         await safety.newRelease(db);
         prefs=readPreferences(health.stores.settings.find(item=>item.id==='preferences'),DEFAULT_PREFERENCES);
@@ -850,7 +875,7 @@
 <main id="main-view" tabindex="-1">
   {#if error}<div class="banner error" role="alert"><p>{error}</p><button class="quiet" onclick={()=>error=''}>Lukk</button></div>{/if}
   {#if offlineTest}<div class="banner warm stacked" role="status"><div><p class="eyebrow">NETTVERKET ER AVSLÅTT FOR APPEN</p><p class="muted">Frakoblet test: innhold hentes bare fra det som er lagret på enheten.</p></div><button class="secondary sm" onclick={()=>run(()=>offlineMode(false))}>Avslutt frakoblet test</button></div>{/if}
-  {#if updateReady && !sessionScreen && !quizoffInfo?.inGame && !playing && !(view==='atlas' && entry)}<div class="banner" role="status"><div><p><strong>En ny utgave er klar.</strong></p><p class="muted">Fremgangen beholdes.</p></div><button class="primary sm" disabled={busy} onclick={()=>run(applyUpdate)}>Oppdater appen</button></div>{/if}
+  {#if updateReady && !sessionScreen && !quizoffInfo?.inGame && !playing && !(view==='atlas' && entry) && !(view==='me' && training)}<div class="banner" role="status"><div><p><strong>En ny utgave er klar.</strong></p><p class="muted">Fremgangen beholdes.</p></div><button class="primary sm" disabled={busy} onclick={()=>run(applyUpdate)}>Oppdater appen</button></div>{/if}
   {#if loading}
     <section class="hero"><h1>Laster quiz…</h1></section><div class="card skeleton" aria-busy="true"><span></span><span></span></div>{#if slowStart}<p class="muted">Det tar lengre tid enn vanlig. Første gang hentes hele kunnskapsbiblioteket.</p><button class="secondary" onclick={()=>stopped=new SafetyStop('crash','Oppstarten tok for lang tid.')}>Få hjelp</button>{/if}
   {:else if !data}
@@ -933,6 +958,7 @@
             <h2 id="answer-heading" class="s-answer" class:is-long={String(current.answer ?? '').length>48} tabindex="-1"><span class="sr-only">{selfApproved?'Godkjent av deg. Svaret er: ':correct===true?'Riktig. ':correct===false?'Ikke helt. Riktig svar: ':'Svaret: '}</span>{current.mode==='matching'?'De riktige parene':current.answer}</h2>
             {#if gradeNote}<p class="s-meta s-grade-note">{gradeNote}</p>{/if}
             {#if correct===false && answer.trim() && current.mode!=='timeline' && !STRUCTURED_MODES.includes(current.mode) && current.answerFormat!=='explanation'}<div class="s-yours"><p>Du {current.mode==='recognition'?'valgte':'skrev'}: <strong>{answer}</strong></p>{#if current.mode==='recall'}<button class="quiet override" onclick={()=>{correct=true;selfApproved=true;gradeNote='Du godkjente svaret ditt selv. Det lagres som egenvurdering.';}}>Godkjenn svaret mitt</button>{/if}</div>{#if current.mode==='recall'}<p class="s-meta s-override-hint">Mente du det samme med andre ord? Da kan du godkjenne svaret selv.</p>{/if}{/if}
+            {#each hooksFor(memorySaved,current) as hook}<div class="s-yours"><p>Huskeregelen din: <strong>{hook}</strong></p></div>{/each}
             {#if selfApproved}<div class="s-yours"><p>Du skrev: <strong>{answer}</strong></p><button class="quiet override" onclick={()=>{correct=false;selfApproved=false;gradeNote='';}}>Angre godkjenningen</button></div>{/if}
             {#if current.mode==='matching'}<ul class="pair-answers">{#each current.pairs as pair}<li>{pair.label} <strong>{pair.answer}</strong></li>{/each}</ul>{/if}
             {#if current.mode==='border-walk'}{@const result=gradeStructured(current,formatDraft,worldGraph.neighbours)}<p class="s-meta">{result.arrived && result.valid?`Du krysset ${result.crossings} grenser. Korteste rute krysser ${result.shortest}.`:'Ruten nådde ikke målet.'}</p>{/if}
@@ -947,8 +973,8 @@
           {#if !current.unitId && (current.snapshot || current.followUp || currentArtwork || connections.length)}<details class="s-disclosure s-context-details"><summary>Fordypning og forbindelser</summary>{#if current.snapshot}<p>{current.snapshot}</p>{/if}{#if current.followUp}<p>{current.followUp}</p>{/if}{#if currentArtwork}<details class="s-disclosure"><summary>Om bildet og bildekilden</summary><p>{currentArtwork.context}</p><p class="s-meta">{currentArtwork.credit} · <a href={currentArtwork.sourceUrl} target="_blank" rel="noreferrer">Bildekilde</a> · <a href={currentArtwork.licenseUrl} target="_blank" rel="noreferrer">Lisens og bruk</a></p></details>{/if}{#if connections.length}<details class="s-disclosure"><summary>Les videre ({connections.length})</summary>{#each connections as relation}<p>{relation.context}</p><small class="s-meta">{relation.practiced?'Du har øvd på':'Et nytt holdepunkt:'} {relation.label}</small>{#if relation.evidenceStatus!=='documented'}<p class="s-meta">{relation.evidenceStatus==='disputed'?'Forbindelsen er omstridt.':'Forbindelsen er usikker.'}</p>{/if}{#each relation.sourceIds as sourceId}{@const source=sourceFor(sourceId)}{#if source}<a class="source-link" href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a>{/if}{/each}{/each}</details>{/if}</details>{/if}
           <details class="s-disclosure"><summary>Kilder</summary>{#each (current.sources || []) as source}<a class="source-link" href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a>{/each}{#each current.sourceIds as sourceId}{@const source=sourceFor(sourceId)}{#if source}<a class="source-link" href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a>{/if}{/each}</details>
           </div>
-          {#if usedHint || learnedFirst || selfApproved || correct!==true || session.practice || session.queue[session.index]?.sessionRetry}
-            <p class="s-next-note">{selfApproved?'Lagres som riktig etter egenvurdering':retryNote(fallbackRating()) || (session.queue[session.index]?.sessionRetry?'Lagret som øving i denne quizen':'Svar uten hjelp lagres som riktig')}</p>
+          {#if usedHint || learnedFirst || selfApproved || correct!==true || session.practice || session.queue[session.index]?.sessionRetry || !movesPlan(new Date())}
+            <p class="s-next-note">{selfApproved?'Lagres som riktig etter egenvurdering':retryNote(fallbackRating()) || (session.queue[session.index]?.sessionRetry?'Lagret som øving i denne quizen':!session.practice && !movesPlan(new Date())?'Lagres som øving. Kortet er nylig svart på eller vist, så neste repetisjon flyttes ikke':'Svar uten hjelp lagres som riktig')}</p>
             <div class="s-bar"><button class="primary" disabled={busy} onclick={()=>run(()=>rate(fallbackRating()))}>Neste</button></div>
           {:else}
             <p class="s-next-note">Neste repetisjon {whenLabel(intervals[3])}</p>
@@ -1038,6 +1064,7 @@
         </div>
       {/if}
       {#if otherOpen.length>1 && !quizSetup}<section class="t-open"><h2 class="s-label">Også påbegynt</h2><div class="t-rows">{#each otherOpen.slice(1) as item (item.sessionId)}<div class="t-open-row"><button class="t-row" disabled={busy} onclick={()=>run(()=>continueSession(item))}><span class="t-row-text"><strong>{item.title || 'Quiz'}</strong><small>{doneLabel(item)} · {displayDate(lastActivity(item))}</small></span><svg class="s-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button><button class="quiet t-remove" disabled={busy} aria-label={`Avslutt ${item.title || 'quizen'}`} onclick={()=>run(()=>closeSession(item))}>Avslutt</button></div>{/each}</div></section>{/if}
+      {#if memoryLine && !quizSetup}<div class="t-practice"><p>{memoryLine.text}</p><button class="secondary" onclick={openMemory}>{memoryLine.action}</button></div>{/if}
       </div>
     {/if}
   {:else if view === 'atlas'}
@@ -1082,12 +1109,16 @@
       <Spill {db} {data} {maps} {reviews} {knownNames} index={recognitionIndex} look={prefs.look} sound={prefs.gameSound!==false} bind:open={gameOpen} {chestsOn} reward={gameChest} onsound={on=>prefs.gameSound=on} onstate={next=>{gameInfo=next;if(next)lastGame=next;}}
         onwin={()=>{gameWins++;keepSafe(true);}} onpractise={(ids,title)=>run(()=>beginSession('mixed',{targetIds:ids,level:0,title:`Fra ${title}`}))} onunit={openUnit} onfail={failure=>{if(isConnectionError(failure))void reconnect();else void logEvent(db,'games',failure?.message || String(failure),'error').catch(()=>{});}} />
     {:catch}<h1>Spill</h1><p>Spillene kunne ikke hentes. Åpne Atlas med nett én gang, og prøv igjen.</p>{/await}
+  {:else if view === 'me' && training}
+    {#if mem}<mem.Training memory={mem.store} workshop={mem.store.workshop({data,targets,maps,knownNames})} {data} {maps} due={target=>stateForTarget(target,targets,states,reviews)?.due || null} onstate={info=>trainingInfo=info} onclose={leaveTraining} ondone={leaveTraining} />
+    {:else if memFailed}<h1>Øvingen kunne ikke åpnes</h1><p>Åpne Atlas med nett én gang, og prøv igjen.</p><button class="secondary" onclick={leaveTraining}>Tilbake</button>
+    {:else}<p class="muted" aria-busy="true">Åpner øvingen …</p>{/if}
   {:else if view === 'me'}
     <div class="me-page">
     <h1 class="me-title">Deg</h1>
     <div class="ruled-tabs" role="tablist" aria-label="Velg visning">{#each [['fremgang','Fremgang'],['okten','Økten'],['innstillinger','Innstillinger']] as [id,label]}<button role="tab" aria-selected={meTab===id} onclick={()=>meTab=id}>{label}</button>{/each}</div>
     {#if meTab==='fremgang'}
-<div class="sub-nav" role="group" aria-label="Velg fremgangsvisning">{#each [{id:'overview',label:'Oversikt'},{id:'levels',label:'Nivåer og akser'},{id:'topics',label:'Quiztemaer'},{id:'history',label:'Siste svar'}] as tab}<button aria-pressed={progressTab===tab.id} onclick={event=>{progressTab=tab.id;event.currentTarget.scrollIntoView?.({inline:'center',block:'nearest'});window.scrollTo(0,0);}}>{tab.label}</button>{/each}</div>
+<div class="sub-nav" role="group" aria-label="Velg fremgangsvisning">{#each [{id:'overview',label:'Oversikt'},{id:'memory',label:'Hukommelse'},{id:'levels',label:'Nivåer og akser'},{id:'topics',label:'Quiztemaer'},{id:'history',label:'Siste svar'}] as tab}<button aria-pressed={progressTab===tab.id} onclick={event=>{progressTab=tab.id;event.currentTarget.scrollIntoView?.({inline:'center',block:'nearest'});window.scrollTo(0,0);}}>{tab.label}</button>{/each}</div>
     {#if progressTab==='overview'}
     <section class="ledger-stats"><div class="stat-row"><div class="stat"><strong>{summary.answered}</strong><span>Ulike spørsmål besvart</span></div><div class="stat"><strong>{summary.correct}</strong><span>Riktige uten hjelp sist</span></div></div><p class="muted">Dagens økt, emner og fri quiz teller med.</p></section>
     {/if}
@@ -1098,6 +1129,10 @@
     {/if}
     
     {#if progressTab==='overview'}<div class="card"><h2>Hva slags øving?</h2><p class="muted">Siste svar uten hjelp, fordelt på ferdighet. Egenvurderte forklaringer er ikke en måling av full mestring.</p><div class="result-grid"><span><strong>{abilities.recognized}</strong>gjenkjent</span><span><strong>{abilities.recalled}</strong>hentet fram</span><span><strong>{abilities.explained}</strong>forklart med egenvurdering</span></div>{#if selfApprovedCount}<p class="muted">{selfApprovedCount} tekstsvar er godkjent av deg selv. De teller som riktige, men aldri som «Satt lett».</p>{/if}</div>{/if}
+    {#if progressTab==='memory'}
+      {#if mem}<mem.Memory memory={mem.store} {targets} {states} {reviews} {data} {maps} {knownNames} {busy} onrescue={ids=>run(()=>beginSession(null,{rescue:true,targetIds:ids,level:0,title:'Redningsrunde'}))} ontrain={()=>{trainingFrom=window.scrollY;training=true;}} onend={()=>trainingInfo=null} />
+      {:else if memFailed}<p>Siden kunne ikke hentes. Åpne Atlas med nett én gang, og prøv igjen.</p>{:else}<p class="muted" aria-busy="true">Åpner hukommelsen …</p>{/if}
+    {/if}
     {#if progressTab==='levels'}
       {@const insight=axisInsights(targets,reviews)}
       <div class="card"><h2>Hva gjør det vanskelig for deg?</h2>
@@ -1167,5 +1202,5 @@
   {#if openingChest}{#key openingChest.id}<chestKit.Opening chest={openingChest} catalogue={chestCatalogue} {maps} look={prefs.look} sound={prefs.chestSound!==false} waiting={chestsLeft.length} onopen={async id=>(await changeChests(chestKit.openChest(db,id,chestCatalogue))).chest} ondone={(id,card)=>run(()=>leaveChest(id,card))} onnext={id=>run(()=>nextChest(id))} onsound={on=>prefs.chestSound=on} onstate={next=>chestInfo=next} />{/key}{/if}
   {#if pendingDestruction==='logs'}<div class="card confirm" role="alert"><h2>Tømme diagnostikkloggen?</h2><p>Læringshistorikken beholdes. Den lokale diagnostikkloggen slettes.</p><button class="primary" onclick={()=>run(async()=>{await safety?.copy(db,{kind:'before',label:'Før loggen ble tømt',force:true}).catch(()=>{});await clearLogs(db);pendingDestruction='';await refresh();})}>Tøm diagnostikkloggen</button><button class="secondary" onclick={()=>pendingDestruction=''}>Avbryt</button></div>{/if}
 </main>
-<Feedback context={()=>({appVersion:APP_VERSION,view,packageId:data?.id,packageVersion:data?.version,target:view==='spill'?gameInfo?.card || null:current && view!=='quizoff'?{id:current.id,prompt:current.prompt,mode:current.mode,entityId:current.entityId}:null,session:sessionScreen && view==='today'?{index:session?.index,total:session?.queue.length,revealed,correct,usedHint}:null,focus:JSON.parse(JSON.stringify(prefs)),selfApproved:selfApprovals(targets,reviews),offlineTest,error,quizoff:view==='quizoff' && quizoffInfo?{code:quizoffInfo.code,phase:quizoffInfo.phase,question:quizoffInfo.question,total:quizoffInfo.total,status:quizoffInfo.status}:null,game:view==='spill'?gameInfo:null,entry:view==='atlas'?entry?.id || (query.trim()?`søk: ${query.trim()}`:null):null,chest:openingChest?chestInfo:null,album:view==='atlas' && atlasTab==='samlingen'?{...album}:null})}/>
+<Feedback context={()=>({appVersion:APP_VERSION,view,packageId:data?.id,packageVersion:data?.version,target:view==='spill'?gameInfo?.card || null:view==='me' && training?trainingInfo?.card || null:current && view!=='quizoff'?{id:current.id,prompt:current.prompt,mode:current.mode,entityId:current.entityId}:null,session:sessionScreen && view==='today'?{index:session?.index,total:session?.queue.length,revealed,correct,usedHint}:null,focus:JSON.parse(JSON.stringify(prefs)),selfApproved:selfApprovals(targets,reviews),offlineTest,error,quizoff:view==='quizoff' && quizoffInfo?{code:quizoffInfo.code,phase:quizoffInfo.phase,question:quizoffInfo.question,total:quizoffInfo.total,status:quizoffInfo.status}:null,game:view==='spill'?gameInfo:null,training:view==='me' && training?trainingInfo:null,entry:view==='atlas'?entry?.id || (query.trim()?`søk: ${query.trim()}`:null):null,chest:openingChest?chestInfo:null,album:view==='atlas' && atlasTab==='samlingen'?{...album}:null})}/>
 {#if toast}<div id="toast" class="toast" role="status" aria-live="polite"><span>{toast}</span><button class="quiet" aria-label="Lukk melding" onclick={()=>toast=''}>×</button></div>{/if}

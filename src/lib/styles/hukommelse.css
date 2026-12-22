@@ -1,0 +1,73 @@
+/* Hukommelse: the page under Deg → Fremgang and the exercises. One colour for what is remembered, ink for what is met. */
+.mem section{margin:0 0 26px}
+.mem p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.mem .muted{font-size:13.5px}
+.mem .mem-lead{margin:14px 0 0;color:var(--muted)}
+.mem .mem-number{margin:0 0 4px;font-family:var(--serif);font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
+.mem .mem-number strong{font-size:52px;font-weight:500;letter-spacing:-.02em;line-height:1}
+.mem .primary{width:100%;min-height:50px;margin:6px 0 16px}
+.mem .mem-acts .primary{margin:0}
+.mem-train .s-field-label{display:block;margin-bottom:8px}
+.mem-acts{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
+.mem-acts .primary{flex:1;width:auto}
+.mem-acts .quiet{min-height:44px;padding-left:0;padding-right:0}
+.mem-list{margin:0 0 10px;padding:0;list-style:none}
+.mem-list>li{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mem-tight>li{min-height:44px}
+.mem-list .secondary{flex:none;min-height:44px}
+.mem-words{flex:1;min-width:0}
+.mem-words strong,.mem-words small{display:block}
+.mem-words strong{font-size:16px;line-height:1.35}
+.mem-words span{font-size:15px;line-height:1.4}
+.mem-words small{margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.mem-words .bar{margin-top:7px}
+.mem-share{flex:none;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.mem-list>.mem-hook{display:block}
+.mem-hook p{margin:2px 0 0;font-size:16px}
+.mem-hook small{color:var(--muted);font-size:13.5px}
+.mem-hook textarea{width:100%;margin:8px 0}
+
+.mem-curve{margin:14px 0 6px}
+.mem .mem-read{margin:0 0 4px;font-variant-numeric:tabular-nums}
+.mem-curve svg{width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.mem-curve text{fill:var(--muted);font-family:var(--sans);font-size:11.5px;font-variant-numeric:tabular-nums}
+.mem-curve .grid{stroke:var(--line);stroke-width:1}
+.mem-curve path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.mem-curve .area{fill:var(--accent);opacity:.12}
+.mem-curve .met{stroke:var(--muted);stroke-width:1.5}
+.mem-curve path.held{stroke:var(--accent);stroke-width:2.5}
+.mem-curve path.ahead{stroke-dasharray:3 5}
+.mem-curve .mark{stroke:var(--line-strong);stroke-width:1}
+.mem-curve .dot{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+.mem-legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 8px;font-size:13px;color:var(--muted)}
+.mem-legend span{display:inline-flex;align-items:center;gap:6px}
+.mem-legend i{width:16px;height:0;border-top:3px solid var(--accent)}
+.mem-legend i.met{border-top:2px solid var(--muted)}
+.mem-legend i.ahead{border-top-style:dashed}
+.mem-legend i.first,.mem-legend i.second{width:14px;height:14px;border:1px solid var(--ink);background:var(--accent)}
+.mem-legend i.second{background:var(--warm)}
+.mem-table{width:100%;margin:4px 0 12px;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.mem-table th,.mem-table td{padding:8px 0;border-bottom:1px solid var(--line);text-align:right;font-weight:400}
+.mem-table th:first-child{text-align:left}
+.mem-table thead th{font-size:12.5px;color:var(--muted)}
+
+.mem-map{margin:0 0 14px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface-2);overflow:hidden}
+.mem-map svg{width:100%;height:auto;max-height:300px}
+.mem-map path{fill:var(--surface);stroke:var(--line-strong);stroke-width:.8;vector-effect:non-scaling-stroke}
+.mem-map path.first{fill:var(--accent);stroke:var(--ink)}
+.mem-map path.second{fill:var(--warm);stroke:var(--ink)}
+.mem-train h1:focus{outline:none}
+.mem-beside{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mem-train .mem-beside .s-choice,.mem-train .s-choices .s-choice:not(:has(.s-choice-key)){grid-template-columns:1fr;text-align:center}
+.mem-beside .s-choice{min-height:84px;padding:12px 8px}
+.mem-side{margin:0 0 18px;padding:0 0 4px;border-bottom:1px solid var(--line)}
+.mem-side h2{margin:0 0 8px;font-size:18px}
+.mem-side p{font-size:16px;line-height:1.5}
+.mem-side .s-meta{margin:0 0 4px;font-size:13.5px}
+.mem-side p+.s-meta{margin-bottom:12px}
+.mem-write{margin:0 0 18px}
+.mem-write .s-meta{margin:2px 0 8px}
+.mem-train .s-input{min-height:96px}
+
+:where([data-look="fun"]) .mem-map{border:2px solid var(--edge)}
+:where([data-look="fun"]) .mem .mem-number strong{font-weight:800}

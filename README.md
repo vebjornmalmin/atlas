@@ -4,7 +4,51 @@ Offline kunnskapstrening på norsk, laget for iPhone 17 Pro.
 
 Live app: https://atlas-first-app.atlas-memory.workers.dev
 
-## Gjeldende utgave — 1.17.0: Erobringen
+## Gjeldende utgave — 1.18.0: Hukommelsestreneren
+
+Atlas finner det du blander sammen, det du holder på å glemme og det som ikke vil sitte, og gir deg øving på akkurat det.
+
+- **Hukommelse** er en ny side under Deg → Fremgang. Øverst står hvor mange av kortene dine Atlas tror du husker akkurat nå, med hvor usikkert tallet er, og en kurve over de siste ukene og ukene som kommer hvis du ikke repeterer. Lenger nede står det samme fag for fag.
+- **Holder på å glippe.** Kort som er til repetisjon og har kommet under 80 %, samles i en redningsrunde med inntil åtte kort.
+- **Blandes sammen.** Har du byttet om de samme to tingene mer enn én gang, kan du øve på forskjellen: tenk først selv, sorter spørsmål til den ene eller den andre, og se dem side om side med forklaringene. Det virker for navn, begreper, årstall, koblinger og steder på kartet.
+- **Vil ikke sitte.** Kort du bommer på igjen og igjen, får en annen vei inn: forklaringen først, så kortet fra en annen kant.
+- **Huskeregler.** Du kan skrive din egen huskeregel til et kort. Den vises etter svaret neste gang, og kan endres og slettes.
+- **Treffer anslaget?** Når du har repetert 50 ganger, sammenligner Atlas det den trodde, med det du faktisk svarte, og viser resultatet.
+- **Én linje på I dag**, nederst, og bare når dagens økt er gjort og noe er verdt å ta tak i, eller når mye har hopet seg opp.
+
+**Siden finner ikke på noe.** Med få svar sier den at det er for lite å bygge på. Det som har skjedd én gang, står for seg selv og kalles ikke et mønster. Tallet på det du husker er et anslag, og siden sier hva det ikke fanger opp.
+
+**Repetisjonsplanen.** Av øvingene er det bare redningsrunden som kan flytte neste repetisjon, og bare når du svarer uten hjelp på et kort som er til repetisjon. Sammenligninger og «Annen vei» lagrer ingen svar.
+
+Endret i alle økter:
+
+- Et kort telles høyst én gang i løpet av tolv timer. Før kunne samme kort telle to ganger hvis det lå i to økter samme dag.
+- Har du nettopp sett svaret i en øving, lagres det neste svaret på kortet som øving, også når det kommer i dagens økt.
+- Et galt svar lagres nå med det du svarte. Historikken fra før har ikke dette, så forvekslinger finnes bare i svar fra denne utgaven og senere.
+
+Ingenting er skrevet nytt om fagene. Øvingene er satt sammen av spørsmål, forklaringer og innføringer som alt lå i kunnskapspakken med kilder. Reglene står i `docs/hukommelsestreneren.md`.
+
+Beslutninger som skal holde:
+
+- Hukommelsestreneren får ingen ny fane, og høyst én linje på I dag.
+- Siden sier bare det som kan telles i svarene. Én gang er ikke et mønster.
+- Et svar flytter planen én gang, og bare når det er hentet fram fra hukommelsen.
+- Huskeregler vises aldri før svaret. De blir på telefonen, følger med i kopien og kan slettes uten å etterlate ord.
+- Sjekken av anslaget endrer ikke repetisjonsplanen.
+
+Rettet underveis: skjermbildet i tilbakemeldinger kunne mangle kart og ikoner på iPhone, fordi bildet ble satt sammen før tegningene var lastet.
+
+621 automatiske tester består, og produksjonsbygget lages uten feil. De nye testene dekker blant annet at sjansene er de samme som i repetisjonsplanen, forvekslinger, kort som ikke sitter og kort som glipper i historikker der svaret er kjent på forhånd, at ett svar aldri telles to ganger, at øvingene ikke endrer svar eller plan, at alle kjernekort har en annen vei inn med ett riktig svar, skadde og nyere lagringsposter, og sammenslåing fra to telefoner.
+
+Målt i simulatoren: 20 000 svar regnes ut på 67 millisekunder, og det skjer først etter at siden er tegnet. En ekte telefon kan være tregere. Det første som lastes av appen, er blitt drøyt 1 kB større.
+
+Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygget kjørt lokalt: siden med 540 svar, 20 000 svar, ett svar og ingen svar; linjen på I dag; forskjellen på Platon og Aristoteles og på Italia og Spania i kartet fra start til slutt, med galt og riktig svar; et galt alternativ som frister; en annen vei inn til et kort; en huskeregel skrevet, vist etter svaret og ikke før, endret og slettet; en redningsrunde der et svar uten hjelp flyttet repetisjonen og et svar med hint ikke gjorde det; et galt svar som dukket opp blant det som har skjedd én gang; beskjeden i leksikonet om et åpent spørsmål i øvingen; appen lukket helt midt i en tekst og midt i et spørsmål, og åpnet igjen på samme sted; oppdateringsbanneret; tilbakemelding med skjermbilde av kartet. Morsom i lyst, øvingen og listen i Morsom mørk, siden i Kjedelig lyst. Historikken ble lagt inn med et lokalt hjelpeskript som ikke er med i utgaven, så tallene er ikke fra en ekte bruker.
+
+Ved gjennomgangen etterpå ble siden også sett på med 1273 eldre svar, etter en oppdatering fra 1.17.0. Der ble det rettet at avlesingen i kurven forsvant når fingeren ble løftet, og at siden sa at ingen par var byttet om når den ikke kunne vite det.
+
+Ikke kontrollert i simulatoren: et kort i dagens økt der svaret nettopp er vist i en øving (dekket av tester), øving på koblinger, rekkefølger og årstall, sammenslåing fra to telefoner, Normal stil, redusert bevegelse, VoiceOver i bruk, og farten på en ekte telefon. Sjekken av anslaget er ikke prøvd mot en ekte historikk.
+
+## 1.17.0: Erobringen
 
 Et strategispill på verdenskartet, der riktige svar gir land.
 

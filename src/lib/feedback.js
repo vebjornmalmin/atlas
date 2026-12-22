@@ -82,6 +82,8 @@ export async function captureFeedbackScreen() {
         // On iPhone html2canvas leaves drawings out unless they are ordinary pictures. Only what is on the screen is worth the time.
         const seen=bounds.width && bounds.height && bounds.bottom>0 && bounds.top<innerHeight && bounds.right>0 && bounds.left<innerWidth;
         image.src=seen?await pictureOf(source,bounds,scale).catch(()=>source):source;
+        // A picture that has not loaded yet when html2canvas measures the page is left out, so each one is waited for.
+        if(seen)await image.decode().catch(()=>{});
         image.width=bounds.width;image.height=bounds.height;image.style.cssText=`display:block;width:${bounds.width}px;height:${bounds.height}px;`; 
         svg.replaceWith(image);
       }
