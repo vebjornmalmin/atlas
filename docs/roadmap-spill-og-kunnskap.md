@@ -8,8 +8,8 @@ Planen for 1.12.0 til 1.21.0. Hver utgave bygges, kontrolleres, sendes til `main
 | 1.13.0 | Trygg lagring | Automatiske kopier på telefonen, helsesjekk og en redningsskjerm når noe er skadet. |
 | 1.14.0 | Spill-fanen og Ekspedisjonen | Et sted for spill, og en reise med veivalg, liv, gjenstander og voktere. |
 | 1.15.0 | Nye fagområder | Religion og myter, økonomi, og språk og skrift, med samme krav til kilder som før. |
-| 1.16.0 | Erobringen | Et strategispill på verdenskartet der riktige svar tar land. |
-| 1.17.0 | Søk og leksikon | Ett søk i alt, og emnene som lesbare oppslag. |
+| 1.16.0 | Søk og leksikon | Ett søk i alt, og emnene som lesbare oppslag. |
+| 1.17.0 | Erobringen | Et strategispill på verdenskartet der riktige svar tar land. |
 | 1.18.0 | Go | Brettspillet på 9×9 og 13×13, med innføring og motspiller på telefonen. |
 | 1.19.0 | Dagens gåte | Én gåte om dagen, lik for alle, med ledetråder og et resultat som kan deles. |
 | 1.20.0 | Hukommelsestreneren | Finner det du blander sammen og det du holder på å glemme, og øver på akkurat det. |

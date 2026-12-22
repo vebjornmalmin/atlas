@@ -14,6 +14,38 @@
     "Kuwait City": "Kuwait by"
   },
   "accept": {
-    "București": ["Bucuresti", "Bukarest"]
+    "București": [
+      "Bucuresti",
+      "Bukarest"
+    ]
+  },
+  "namesNote": "Fødesteder som er feil i de norske feltene i Nobelprisregisteret, rettet etter de engelske og svenske feltene i samme register.",
+  "names": {
+    "hvitting, inn, USA": "Whiting, IN, USA",
+    "ormer, Tyskland": "Worms, Tyskland",
+    "Windsor, på, Canada": "Windsor, ON, Canada",
+    "Walkerton, inn, USA": "Walkerton, IN, USA",
+    "Ridgeville, inn, USA": "Ridgeville, IN, USA",
+    "Possum trav, KY": "Possum Trot, KY",
+    "Medicine hat, Alberta": "Medicine Hat, Alberta",
+    "Kickow, Tyskland": "Lagow, Tyskland",
+    "Sorin, Japan": "Chiran, Japan",
+    "Surbiton, Skottland": "Kilmaurs, Skottland",
+    "Sentral, Tyskland (nå Katowice": "Kattowitz, Tyskland (nå Katowice",
+    "vik, Sverige": "Vik, Sverige",
+    "todmorden, Storbritannia": "Todmorden, Storbritannia",
+    "stainforth, Storbritannia": "Stainforth, Storbritannia",
+    "bad Salzbrunn": "Bad Salzbrunn",
+    "den Helder, Nederland": "Den Helder, Nederland",
+    "MIT Abu Al-Kawm": "Mit Abu al-Kawm",
+    "Langford grove": "Langford Grove",
+    "' s Graveland": "'s Graveland",
+    "Nam ha provinsen": "Nam Ha-provinsen",
+    "British i Palestina": "Palestinamandatet",
+    "Sør-Norwalk, CT": "South Norwalk, CT",
+    "Newton-Le-Willows": "Newton-le-Willows",
+    "Ainay-Le-Château": "Ainay-le-Château",
+    "East Friesland": "Øst-Friesland",
+    "Tunis, N/A (nå Tunisia)": "Tunis, det franske protektoratet Tunisia (nå Tunisia)"
   }
 }

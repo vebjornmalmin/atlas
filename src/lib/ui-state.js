@@ -3,6 +3,8 @@
 // IndexedDB and the session journal. After a long break the app opens on I dag again, but keeps
 // the tabs, timeline view and quiz choices the learner had picked. A quiz-off saved on the phone
 // (client.js) reopens its tab on its own, however long the break.
+import {emptyTrail, readTrail} from './leksikon/place.js';
+
 const KEY = 'atlas-ui';
 export const UI_FRESH_HOURS = 12;
 const VIEWS = ['today', 'atlas', 'spill', 'quizoff', 'me'];
@@ -12,7 +14,9 @@ const PROGRESS_TABS = ['overview', 'levels', 'topics', 'history'];
 
 export const uiDefaults = () => ({
   view: 'today', atlasTab: 'tid', meTab: 'fremgang', progressTab: 'overview',
-  query: '', collectionFilter: '', selectedUnit: '', detailId: '',
+  query: '',
+  // The encyclopedia: the pages opened one after another, what its lists show, and the open question the learner chose to look past.
+  trail: emptyTrail(), lexicon: {letter: 'A', group: '', filter: '', domain: ''}, passed: [], gameCard: null,
   quizSetup: false, quiz: {collection: '', level: 2, mode: 'mixed'},
   timeline: {zoom: '', domain: '', selectedId: ''},
   album: {set: '', card: ''},
@@ -36,9 +40,14 @@ export function readUiState(storage, now = Date.now()) {
   state.meTab = oneOf(saved.meTab, ME_TABS, state.meTab);
   state.progressTab = oneOf(saved.progressTab, PROGRESS_TABS, state.progressTab);
   state.query = text(saved.query);
-  state.collectionFilter = text(saved.collectionFilter, 80);
-  state.selectedUnit = text(saved.selectedUnit, 120);
-  state.detailId = text(saved.detailId, 200);
+  // Before 1.16.0 one topic or one entity could be open.
+  const older = text(saved.detailId, 200) || (text(saved.selectedUnit, 120) && `unit:${text(saved.selectedUnit, 120)}`);
+  state.trail = readTrail(saved.trail || (older ? {pages: [{id: older}]} : null));
+  const lexicon = saved.lexicon || {};
+  state.lexicon = {letter: text(lexicon.letter, 2) || 'A', group: text(lexicon.group, 40), filter: text(lexicon.filter, 40), domain: text(lexicon.domain, 80)};
+  state.passed = (Array.isArray(saved.passed) ? saved.passed : []).filter(key => typeof key === 'string').slice(-10);
+  const card = saved.gameCard;
+  state.gameCard = card && typeof card === 'object' && text(card.card?.id, 200) ? {game: text(card.game, 40), step: Number.isFinite(card.step) ? card.step : 0, answered: card.answered === true, card: {id: text(card.card.id, 200)}} : null;
   state.quizSetup = saved.quizSetup === true;
   const quiz = saved.quiz || {};
   state.quiz = {collection: text(quiz.collection, 80), level: Number.isInteger(quiz.level) && quiz.level >= 0 && quiz.level <= 5 ? quiz.level : state.quiz.level, mode: text(quiz.mode, 40) || state.quiz.mode};
@@ -48,7 +57,7 @@ export function readUiState(storage, now = Date.now()) {
   state.game = text(saved.game, 40);
   state.scrollY = Number.isFinite(saved.scrollY) && saved.scrollY > 0 ? Math.round(saved.scrollY) : 0;
   const fresh = Number.isFinite(saved.at) && now - saved.at >= 0 && now - saved.at < UI_FRESH_HOURS * 3600e3;
-  if (!fresh) Object.assign(state, {view: 'today', query: '', selectedUnit: '', detailId: '', quizSetup: false, scrollY: 0, album: {set: '', card: ''}, game: '', timeline: {...state.timeline, selectedId: ''}});
+  if (!fresh) Object.assign(state, {view: 'today', query: '', trail: emptyTrail(), quizSetup: false, scrollY: 0, album: {set: '', card: ''}, game: '', timeline: {...state.timeline, selectedId: ''}});
   return state;
 }
 

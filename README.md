@@ -4,7 +4,48 @@ Offline kunnskapstrening på norsk, laget for iPhone 17 Pro.
 
 Live app: https://atlas-first-app.atlas-memory.workers.dev
 
-## Gjeldende utgave — 1.15.0: Økonomi, Språk og skrift, Religion og myter
+## Gjeldende utgave — 1.16.0: Søk og leksikon
+
+Alt Atlas vet, kan nå finnes og leses.
+
+- **Ett søk i alt.** Søkefeltet i Atlas finner emner, fag, personer, steder, verk, begreper, hendelser, historiesyn, spørsmål og samlekortene du har funnet. Treffene kommer mens du skriver, er samlet i grupper og viser setningen som passer, med ordene markert. Det virker uten nett.
+- **Skrivefeil går bra.** «Haakon Haakonsson», «Einstien», «oekonomi» og «400 fkr» finner det du mente. Du kan også søke på bøyde ord, andre navn og årstall.
+- **Hvert emne er en artikkel.** Innføring, hovedpunkter, tidslinje, fordypning, kart, personer, verk og steder, sammenhenger og kilder på én side, med lenker til andre oppslag, innholdsliste og hvor du står. Øv på emnet med ett trykk. Personer, steder, verk, begreper og historiesyn har sine egne sider, med det emnene sier om dem.
+- **Lag for lesing.** Rolig skrift, god linjeavstand og en tynn linje som viser hvor langt du er kommet. Atlas husker stedet, og «Fortsett der du slapp» tar deg tilbake.
+- **Flere veier inn** under Emner: A–Å, Leseliste for det du vil spare, Lest, en tilfeldig artikkel og På denne dagen.
+- **Tilbake er tilbake.** Alle lenker til et emne eller en person, fra I dag, tidslinjen, kartet, Samlingen, spillene og Deg, åpner artikkelen. «Tilbake» eller sveip fra kanten fører til akkurat det stedet du kom fra.
+
+**Søket røper ikke svar.** Et spørsmål som bare har treff i svaret, vises ikke; søket sier hvor mange det er. I artiklene er svarene på spørsmålskortene skjult til du ber om dem, unntatt de du kan og som ikke er til repetisjon. Har du et åpent spørsmål i en økt eller et spill, sier Atlas fra før du slår opp noe. Under et spørsmål i quiz-off er oppslagene stengt.
+
+Ingenting er skrevet nytt om fagene. Artiklene er satt sammen av tekster og opplysninger som alt lå i kunnskapspakken med kilder. Reglene står i `docs/leksikon.md`.
+
+Rettet underveis:
+
+- **Fødesteder.** 27 prisvinnere hadde feil eller feilskrevet fødested, som «ormer, Tyskland» for Worms, fordi de norske feltene i Nobelprisregisteret har feil. De er rettet etter de engelske og svenske feltene i samme register (kunnskapspakke 2.4.1).
+- Etter at appen ble lukket og åpnet igjen, kom ikke rulleposisjonen tilbake i Atlas når et spill var åpent.
+
+Beslutninger som skal holde:
+
+- Leksikonet får ingen ny fane. Det ligger i Atlas, bak søkefeltet og Emner.
+- Artikler er lesestoff og viser alt. Svar på kort er ikke lesestoff og er skjult til de er lært.
+- Beskjeden om et åpent spørsmål er lik for alle oppslag, så den aldri er et hint.
+- Leksikonet skriver ingen fakta selv. En lenke lages bare når navnet står i teksten.
+- Leseliste, lesehistorikk og søk blir på telefonen, følger med i kopien og kan slettes. Et slettet søk etterlater ingen ord.
+- Oppslag påvirker ikke repetisjonene.
+
+Endret: valget av nivå på siden om en person eller et sted er borte. «Øv på …» bruker alle spørsmålene. Nivå og samling velger du fortsatt i «Lag en quiz».
+
+558 automatiske tester består, og produksjonsbygget lages uten feil. De nye testene dekker blant annet 102 virkelige søk med siden som skal komme først, også med skrivefeil, at indeksen er liten nok og bygges raskt nok, at alle 3537 oppslag og 18 fag gir en artikkel uten brutte lenker, at emneartiklene gjengir pakken ordrett, at søket ikke viser svar du ikke kan, skadde og nyere lagringsposter, og sammenslåing fra to telefoner. Det første som lastes av appen, er blitt 23 kB mindre.
+
+Målt i simulatoren: søket er klart 152 millisekunder etter at det åpnes første gang, og hvert søk tar 1–5 millisekunder. En ekte telefon kan være tregere.
+
+Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygget kjørt lokalt: søk med annen skrivemåte og med skrivefeil, siste søk, en emneartikkel fra topp til sammenhenger med innholdsliste, tidslinje, svar og kart, sidene om Sverige og Albert Einstein, A–Å, leselisten, veien fra I dag til en artikkel og tilbake til samme sted, sveip tilbake, appen lukket helt i A–Å, i et søk og midt i en artikkel og åpnet igjen, beskjeden om åpent spørsmål for en økt og for Ekspedisjonen, øving startet fra artikkelen, oppdateringsbanneret og tilbakemelding med skjermbilde. Morsom i lyst og mørkt, Normal og Kjedelig i lyst.
+
+Ved gjennomgangen etterpå ble også «På denne dagen», lenken fra tidslinjen og tilbake til samme sted, rettede fødesteder i søket og omtrentlige årstall i artiklenes tidslinjer sett på. Der ble det funnet og rettet at «Fortsett der du slapp» dukket opp mens man leste og flyttet teksten under fingeren.
+
+Ikke kontrollert i simulatoren: quiz-off med oppslagene stengt, samlekort i søket, «Lest» som egen side, tilfeldig artikkel, faget som egen side, bilder i artiklene, lenkene fra kartet, Samlingen og Deg, artikler med kort du alt kan, uten nett, redusert bevegelse, VoiceOver i bruk og farten på en ekte telefon.
+
+## 1.15.0: Økonomi, Språk og skrift, Religion og myter
 
 Atlas har fått tre nye fagområder, med til sammen 25 emner og 325 kort.
 

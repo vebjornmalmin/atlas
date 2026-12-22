@@ -1,0 +1,25 @@
+// A question that is open right now, in a quiz, a game or a quiz-off. Looking something up can give its answer away, so
+// the encyclopedia asks first. The notice is the same for every page and every search: one that only came up for the
+// right answer would be the worst hint of all.
+
+/**
+ * Every question that is open: [{key, kind, card, locked}]. There can be one in a quiz put on pause and another in a
+ * paused game. `key` changes with every question, so the choice to look something up anyway holds for one at a time.
+ */
+export function openQuestions({session = null, current = null, revealed = false, introduction = false, game = null, quizoff = null} = {}) {
+  const open = [];
+  if (quizoff?.inGame && ['question', 'vote'].includes(quizoff.phase)) open.push({key: `quizoff:${quizoff.code}:${quizoff.question}`, kind: 'quizoff', card: '', locked: true});
+  if (session?.status === 'active' && current && !revealed && !introduction) open.push({key: `quiz:${session.sessionId}:${session.index}`, kind: 'quiz', card: current.baseId || current.id, locked: false});
+  // Games report the card on the screen as `card`, and `answered` once the answer has been given.
+  if (game?.card?.id && !game.answered) open.push({key: `spill:${game.game}:${game.card.id}:${game.step ?? ''}`, kind: 'spill', card: game.card.id, locked: false});
+  return open;
+}
+
+/** The first one the learner has not chosen to look past, or null. A quiz-off can never be looked past. */
+export const waitingQuestion = (open, passed) => open.find(question => question.locked || !passed.includes(question.key)) || null;
+
+export const GUARD_TEXT = {
+  quiz: {title: 'Du har et åpent spørsmål', text: 'Det du slår opp nå, kan røpe svaret.', back: 'Tilbake til spørsmålet'},
+  spill: {title: 'Du har et åpent spørsmål i spillet', text: 'Det du slår opp nå, kan røpe svaret.', back: 'Tilbake til spillet'},
+  quizoff: {title: 'Quiz-off pågår', text: 'Oppslagene åpner igjen når alle har svart.', back: 'Tilbake til Quiz-off'}
+};

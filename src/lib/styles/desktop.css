@@ -176,7 +176,6 @@ html[data-look="fun"] .feedback-dialog.feedback-dialog{border:2px solid var(--ed
 :where([data-look="fun"]) .atlas-kart .lens-option[aria-pressed="true"],:where([data-look="fun"]) .atlas-tid .unit-row.picked strong{color:var(--ink)}
 
 /* Status panels and headline numbers sit in their own small windows. */
-:where([data-look="fun"]) .atlas-emner .unit-status{border:2px solid var(--edge);border-radius:var(--r-l);background:var(--surface);box-shadow:var(--shadow-l)}
 :where([data-look="fun"]) .ledger-stats .stat-row{border:2px solid var(--edge);border-radius:var(--r-m);background:var(--surface);overflow:hidden}
 :where([data-look="fun"]) .ledger-stats .stat,:where([data-look="fun"]) .ledger-stats .stat:first-child{padding:12px 12px 10px;border-left:2px solid var(--edge)}
 :where([data-look="fun"]) .ledger-stats .stat:first-child{border-left:0}
@@ -287,7 +286,6 @@ html[data-look="fun"] .feedback-dialog.feedback-dialog{border:2px solid var(--ed
 
 /* Artwork in a picture frame. */
 :where([data-look="fun"]) .artwork-figure img,:where([data-look="fun"]) .session-view .artwork-figure img{padding:6px;border:2px solid var(--edge);border-radius:var(--r-m);background:var(--surface);box-shadow:var(--shadow)}
-:where([data-look="fun"]) .atlas-entity .artwork-figure img{border-radius:var(--r-m)}
 
 /* Loading. */
 :where([data-look="fun"]) .skeleton span{background:var(--surface-2);border-radius:6px}

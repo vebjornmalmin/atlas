@@ -1,8 +1,8 @@
 {
   "id": "atlas-foundation",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T15:00:00Z",
+  "generatedAt": "2026-12-22T19:00:00Z",
   "collections": [
     {
       "id": "us-presidents",
@@ -18660,7 +18660,7 @@
       "id": "nobel-laureate-779",
       "label": "Aaron Ciechanover",
       "type": "person",
-      "summary": "Prisvinner: Kjemi 2004. Født i Haifa, British i Palestina (nå Israel) i 1947.",
+      "summary": "Prisvinner: Kjemi 2004. Født i Haifa, Palestinamandatet (nå Israel) i 1947.",
       "collectionIds": [
         "nobel",
         "nobel-chemistry",
@@ -18673,7 +18673,7 @@
       "wikidataId": "Q233205",
       "metadata": {
         "birthDate": "1947-10-01",
-        "birthPlaceHistorical": "Haifa, British i Palestina (nå Israel)",
+        "birthPlaceHistorical": "Haifa, Palestinamandatet (nå Israel)",
         "awardStatus": [
           {
             "year": 2004,
@@ -21073,7 +21073,7 @@
       "id": "nobel-laureate-381",
       "label": "André Lwoff",
       "type": "person",
-      "summary": "Prisvinner: Fysiologi eller medisin 1965. Født i Ainay-Le-Château, Frankrike i 1902.",
+      "summary": "Prisvinner: Fysiologi eller medisin 1965. Født i Ainay-le-Château, Frankrike i 1902.",
       "collectionIds": [
         "nobel",
         "nobel-medicine",
@@ -21086,7 +21086,7 @@
       "wikidataId": "Q223309",
       "metadata": {
         "birthDate": "1902-05-08",
-        "birthPlaceHistorical": "Ainay-Le-Château, Frankrike",
+        "birthPlaceHistorical": "Ainay-le-Château, Frankrike",
         "awardStatus": [
           {
             "year": 1965,
@@ -21561,7 +21561,7 @@
       "id": "nobel-laureate-538",
       "label": "Anwar al-Sadat",
       "type": "person",
-      "summary": "Prisvinner: Fred 1978. Født i MIT Abu Al-Kawm, Egypt i 1918.",
+      "summary": "Prisvinner: Fred 1978. Født i Mit Abu al-Kawm, Egypt i 1918.",
       "collectionIds": [
         "nobel",
         "nobel-peace",
@@ -21574,7 +21574,7 @@
       "wikidataId": "Q42013",
       "metadata": {
         "birthDate": "1918-12-25",
-        "birthPlaceHistorical": "MIT Abu Al-Kawm, Egypt",
+        "birthPlaceHistorical": "Mit Abu al-Kawm, Egypt",
         "awardStatus": [
           {
             "year": 1978,
@@ -24702,7 +24702,7 @@
       "wikidataId": "Q109582",
       "metadata": {
         "birthDate": "1948-02-20",
-        "birthPlaceHistorical": "Nicosia, Kypros",
+        "birthPlaceHistorical": "Nikosia, Kypros",
         "awardStatus": [
           {
             "year": 2010,
@@ -25562,7 +25562,7 @@
       "id": "nobel-laureate-423",
       "label": "David H. Hubel",
       "type": "person",
-      "summary": "Prisvinner: Fysiologi eller medisin 1981. Født i Windsor, på, Canada i 1926.",
+      "summary": "Prisvinner: Fysiologi eller medisin 1981. Født i Windsor, ON, Canada i 1926.",
       "collectionIds": [
         "nobel",
         "nobel-medicine",
@@ -25575,7 +25575,7 @@
       "wikidataId": "Q295644",
       "metadata": {
         "birthDate": "1926-02-27",
-        "birthPlaceHistorical": "Windsor, på, Canada",
+        "birthPlaceHistorical": "Windsor, ON, Canada",
         "awardStatus": [
           {
             "year": 1981,
@@ -26899,7 +26899,7 @@
       "id": "nobel-laureate-349",
       "label": "Edward C. Kendall",
       "type": "person",
-      "summary": "Prisvinner: Fysiologi eller medisin 1950. Født i Sør-Norwalk, CT, USA i 1886.",
+      "summary": "Prisvinner: Fysiologi eller medisin 1950. Født i South Norwalk, CT, USA i 1886.",
       "collectionIds": [
         "nobel",
         "nobel-medicine",
@@ -26912,7 +26912,7 @@
       "wikidataId": "Q110101",
       "metadata": {
         "birthDate": "1886-03-08",
-        "birthPlaceHistorical": "Sør-Norwalk, CT, USA",
+        "birthPlaceHistorical": "South Norwalk, CT, USA",
         "awardStatus": [
           {
             "year": 1950,
@@ -28733,7 +28733,7 @@
       "id": "nobel-laureate-460",
       "label": "Ferid Murad",
       "type": "person",
-      "summary": "Prisvinner: Fysiologi eller medisin 1998. Født i hvitting, inn, USA i 1936.",
+      "summary": "Prisvinner: Fysiologi eller medisin 1998. Født i Whiting, IN, USA i 1936.",
       "collectionIds": [
         "nobel",
         "nobel-medicine",
@@ -28746,7 +28746,7 @@
       "wikidataId": "Q295999",
       "metadata": {
         "birthDate": "1936-09-14",
-        "birthPlaceHistorical": "hvitting, inn, USA",
+        "birthPlaceHistorical": "Whiting, IN, USA",
         "awardStatus": [
           {
             "year": 1998,
@@ -30001,7 +30001,7 @@
       "id": "nobel-laureate-245",
       "label": "Geoffrey Wilkinson",
       "type": "person",
-      "summary": "Prisvinner: Kjemi 1973. Født i todmorden, Storbritannia i 1921.",
+      "summary": "Prisvinner: Kjemi 1973. Født i Todmorden, Storbritannia i 1921.",
       "collectionIds": [
         "nobel",
         "nobel-chemistry",
@@ -30014,7 +30014,7 @@
       "wikidataId": "Q274128",
       "metadata": {
         "birthDate": "1921-07-14",
-        "birthPlaceHistorical": "todmorden, Storbritannia",
+        "birthPlaceHistorical": "Todmorden, Storbritannia",
         "awardStatus": [
           {
             "year": 1973,
@@ -30592,7 +30592,7 @@
       "id": "nobel-laureate-235",
       "label": "George Porter",
       "type": "person",
-      "summary": "Prisvinner: Kjemi 1967. Født i stainforth, Storbritannia i 1920.",
+      "summary": "Prisvinner: Kjemi 1967. Født i Stainforth, Storbritannia i 1920.",
       "collectionIds": [
         "nobel",
         "nobel-chemistry",
@@ -30605,7 +30605,7 @@
       "wikidataId": "Q106762",
       "metadata": {
         "birthDate": "1920-12-06",
-        "birthPlaceHistorical": "stainforth, Storbritannia",
+        "birthPlaceHistorical": "Stainforth, Storbritannia",
         "awardStatus": [
           {
             "year": 1967,
@@ -30904,7 +30904,7 @@
       "id": "nobel-laureate-158",
       "label": "Gerardus 't Hooft",
       "type": "person",
-      "summary": "Prisvinner: Fysikk 1999. Født i den Helder, Nederland i 1946.",
+      "summary": "Prisvinner: Fysikk 1999. Født i Den Helder, Nederland i 1946.",
       "collectionIds": [
         "nobel",
         "nobel-physics",
@@ -30917,7 +30917,7 @@
       "wikidataId": "Q184592",
       "metadata": {
         "birthDate": "1946-07-05",
-        "birthPlaceHistorical": "den Helder, Nederland",
+        "birthPlaceHistorical": "Den Helder, Nederland",
         "awardStatus": [
           {
             "year": 1999,
@@ -30978,7 +30978,7 @@
       "id": "nobel-laureate-334",
       "label": "Gerhard Domagk",
       "type": "person",
-      "summary": "Prisvinner: Fysiologi eller medisin 1939. Født i Kickow, Tyskland (nå Polen) i 1895.",
+      "summary": "Prisvinner: Fysiologi eller medisin 1939. Født i Lagow, Tyskland (nå Polen) i 1895.",
       "collectionIds": [
         "nobel",
         "nobel-medicine",
@@ -30991,7 +30991,7 @@
       "wikidataId": "Q57192",
       "metadata": {
         "birthDate": "1895-10-30",
-        "birthPlaceHistorical": "Kickow, Tyskland (nå Polen)",
+        "birthPlaceHistorical": "Lagow, Tyskland (nå Polen)",
         "awardStatus": [
           {
             "year": 1939,
@@ -31090,7 +31090,7 @@
       "id": "nobel-laureate-582",
       "label": "Gerhart Hauptmann",
       "type": "person",
-      "summary": "Prisvinner: Litteratur 1912. Født i bad Salzbrunn, Preussen (nå Polen) i 1862.",
+      "summary": "Prisvinner: Litteratur 1912. Født i Bad Salzbrunn, Preussen (nå Polen) i 1862.",
       "collectionIds": [
         "nobel",
         "nobel-literature",
@@ -31103,7 +31103,7 @@
       "wikidataId": "Q43523",
       "metadata": {
         "birthDate": "1862-11-15",
-        "birthPlaceHistorical": "bad Salzbrunn, Preussen (nå Polen)",
+        "birthPlaceHistorical": "Bad Salzbrunn, Preussen (nå Polen)",
         "awardStatus": [
           {
             "year": 1912,
@@ -32213,7 +32213,7 @@
       "id": "nobel-laureate-192",
       "label": "Harold C. Urey",
       "type": "person",
-      "summary": "Prisvinner: Kjemi 1934. Født i Walkerton, inn, USA i 1893.",
+      "summary": "Prisvinner: Kjemi 1934. Født i Walkerton, IN, USA i 1893.",
       "collectionIds": [
         "nobel",
         "nobel-chemistry",
@@ -32226,7 +32226,7 @@
       "wikidataId": "Q179777",
       "metadata": {
         "birthDate": "1893-04-29",
-        "birthPlaceHistorical": "Walkerton, inn, USA",
+        "birthPlaceHistorical": "Walkerton, IN, USA",
         "awardStatus": [
           {
             "year": 1934,
@@ -33142,7 +33142,7 @@
       "id": "nobel-laureate-216",
       "label": "Hermann Staudinger",
       "type": "person",
-      "summary": "Prisvinner: Kjemi 1953. Født i ormer, Tyskland i 1881.",
+      "summary": "Prisvinner: Kjemi 1953. Født i Worms, Tyskland i 1881.",
       "collectionIds": [
         "nobel",
         "nobel-chemistry",
@@ -33155,7 +33155,7 @@
       "wikidataId": "Q48956",
       "metadata": {
         "birthDate": "1881-03-23",
-        "birthPlaceHistorical": "ormer, Tyskland",
+        "birthPlaceHistorical": "Worms, Tyskland",
         "awardStatus": [
           {
             "year": 1953,
@@ -34018,7 +34018,7 @@
       "id": "nobel-laureate-906",
       "label": "Isamu Akasaki",
       "type": "person",
-      "summary": "Prisvinner: Fysikk 2014. Født i Sorin, Japan i 1929.",
+      "summary": "Prisvinner: Fysikk 2014. Født i Chiran, Japan i 1929.",
       "collectionIds": [
         "nobel",
         "nobel-physics",
@@ -34031,7 +34031,7 @@
       "wikidataId": "Q1673706",
       "metadata": {
         "birthDate": "1929-01-30",
-        "birthPlaceHistorical": "Sorin, Japan",
+        "birthPlaceHistorical": "Chiran, Japan",
         "awardStatus": [
           {
             "year": 2014,
@@ -36256,7 +36256,7 @@
       "id": "nobel-laureate-56",
       "label": "John Cockcroft",
       "type": "person",
-      "summary": "Prisvinner: Fysikk 1951. Født i todmorden, Storbritannia i 1897.",
+      "summary": "Prisvinner: Fysikk 1951. Født i Todmorden, Storbritannia i 1897.",
       "collectionIds": [
         "nobel",
         "nobel-physics",
@@ -36269,7 +36269,7 @@
       "wikidataId": "Q62897",
       "metadata": {
         "birthDate": "1897-05-27",
-        "birthPlaceHistorical": "todmorden, Storbritannia",
+        "birthPlaceHistorical": "Todmorden, Storbritannia",
         "awardStatus": [
           {
             "year": 1951,
@@ -38589,7 +38589,7 @@
       "id": "nobel-laureate-531",
       "label": "Le Duc Tho",
       "type": "person",
-      "summary": "Prisvinner: Fred 1973. Født i Nam ha provinsen, Vietnam i 1911.",
+      "summary": "Prisvinner: Fred 1973. Født i Nam Ha-provinsen, Vietnam i 1911.",
       "collectionIds": [
         "nobel",
         "nobel-peace",
@@ -38602,7 +38602,7 @@
       "wikidataId": "Q233969",
       "metadata": {
         "birthDate": "1911-10-14",
-        "birthPlaceHistorical": "Nam ha provinsen, Vietnam",
+        "birthPlaceHistorical": "Nam Ha-provinsen, Vietnam",
         "awardStatus": [
           {
             "year": 1973,
@@ -39183,7 +39183,7 @@
       "id": "nobel-laureate-510",
       "label": "Lord Boyd Orr",
       "type": "person",
-      "summary": "Prisvinner: Fred 1949. Født i Surbiton, Skottland i 1880.",
+      "summary": "Prisvinner: Fred 1949. Født i Kilmaurs, Skottland i 1880.",
       "collectionIds": [
         "nobel",
         "nobel-peace",
@@ -39196,7 +39196,7 @@
       "wikidataId": "Q315143",
       "metadata": {
         "birthDate": "1880-09-23",
-        "birthPlaceHistorical": "Surbiton, Skottland",
+        "birthPlaceHistorical": "Kilmaurs, Skottland",
         "awardStatus": [
           {
             "year": 1949,
@@ -39211,7 +39211,7 @@
       "id": "nobel-laureate-8",
       "label": "Lord Rayleigh",
       "type": "person",
-      "summary": "Prisvinner: Fysikk 1904. Født i Langford grove, Maldon, Essex, Storbritannia i 1842.",
+      "summary": "Prisvinner: Fysikk 1904. Født i Langford Grove, Maldon, Essex, Storbritannia i 1842.",
       "collectionIds": [
         "nobel",
         "nobel-physics",
@@ -39224,7 +39224,7 @@
       "wikidataId": "Q83297",
       "metadata": {
         "birthDate": "1842-11-12",
-        "birthPlaceHistorical": "Langford grove, Maldon, Essex, Storbritannia",
+        "birthPlaceHistorical": "Langford Grove, Maldon, Essex, Storbritannia",
         "awardStatus": [
           {
             "year": 1904,
@@ -39869,7 +39869,7 @@
       "id": "nobel-laureate-79",
       "label": "Maria Goeppert Mayer",
       "type": "person",
-      "summary": "Prisvinner: Fysikk 1963. Født i Sentral, Tyskland (nå Katowice, Polen) i 1906.",
+      "summary": "Prisvinner: Fysikk 1963. Født i Kattowitz, Tyskland (nå Katowice, Polen) i 1906.",
       "collectionIds": [
         "nobel",
         "nobel-physics",
@@ -39882,7 +39882,7 @@
       "wikidataId": "Q57100",
       "metadata": {
         "birthDate": "1906-06-28",
-        "birthPlaceHistorical": "Sentral, Tyskland (nå Katowice, Polen)",
+        "birthPlaceHistorical": "Kattowitz, Tyskland (nå Katowice, Polen)",
         "awardStatus": [
           {
             "year": 1963,
@@ -44267,7 +44267,7 @@
       "id": "nobel-laureate-1026",
       "label": "Pierre Agostini",
       "type": "person",
-      "summary": "Prisvinner: Fysikk 2023. Født i Tunis, N/A (nå Tunisia) i 1941.",
+      "summary": "Prisvinner: Fysikk 2023. Født i Tunis, det franske protektoratet Tunisia (nå Tunisia) i 1941.",
       "collectionIds": [
         "nobel",
         "nobel-physics",
@@ -44280,7 +44280,7 @@
       "wikidataId": "Q122921025",
       "metadata": {
         "birthDate": "1941-07-23",
-        "birthPlaceHistorical": "Tunis, N/A (nå Tunisia)",
+        "birthPlaceHistorical": "Tunis, det franske protektoratet Tunisia (nå Tunisia)",
         "awardStatus": [
           {
             "year": 2023,
@@ -45007,7 +45007,7 @@
       "id": "nobel-laureate-140",
       "label": "Richard E. Taylor",
       "type": "person",
-      "summary": "Prisvinner: Fysikk 1990. Født i Medicine hat, Alberta, Canada i 1929.",
+      "summary": "Prisvinner: Fysikk 1990. Født i Medicine Hat, Alberta, Canada i 1929.",
       "collectionIds": [
         "nobel",
         "nobel-physics",
@@ -45020,7 +45020,7 @@
       "wikidataId": "Q201470",
       "metadata": {
         "birthDate": "1929-11-02",
-        "birthPlaceHistorical": "Medicine hat, Alberta, Canada",
+        "birthPlaceHistorical": "Medicine Hat, Alberta, Canada",
         "awardStatus": [
           {
             "year": 1990,
@@ -45969,7 +45969,7 @@
       "id": "nobel-laureate-795",
       "label": "Robert H. Grubbs",
       "type": "person",
-      "summary": "Prisvinner: Kjemi 2005. Født i Possum trav, KY, USA i 1942.",
+      "summary": "Prisvinner: Kjemi 2005. Født i Possum Trot, KY, USA i 1942.",
       "collectionIds": [
         "nobel",
         "nobel-chemistry",
@@ -45982,7 +45982,7 @@
       "wikidataId": "Q202140",
       "metadata": {
         "birthDate": "1942-02-27",
-        "birthPlaceHistorical": "Possum trav, KY, USA",
+        "birthPlaceHistorical": "Possum Trot, KY, USA",
         "awardStatus": [
           {
             "year": 2005,
@@ -46440,7 +46440,7 @@
       "id": "nobel-laureate-399",
       "label": "Rodney R. Porter",
       "type": "person",
-      "summary": "Prisvinner: Fysiologi eller medisin 1972. Født i Newton-Le-Willows, Storbritannia i 1917.",
+      "summary": "Prisvinner: Fysiologi eller medisin 1972. Født i Newton-le-Willows, Storbritannia i 1917.",
       "collectionIds": [
         "nobel",
         "nobel-medicine",
@@ -46453,7 +46453,7 @@
       "wikidataId": "Q295700",
       "metadata": {
         "birthDate": "1917-10-08",
-        "birthPlaceHistorical": "Newton-Le-Willows, Storbritannia",
+        "birthPlaceHistorical": "Newton-le-Willows, Storbritannia",
         "awardStatus": [
           {
             "year": 1972,
@@ -46900,7 +46900,7 @@
       "id": "nobel-laureate-578",
       "label": "Rudolf Eucken",
       "type": "person",
-      "summary": "Prisvinner: Litteratur 1908. Født i Aurich, East Friesland (nå Tyskland) i 1846.",
+      "summary": "Prisvinner: Litteratur 1908. Født i Aurich, Øst-Friesland (nå Tyskland) i 1846.",
       "collectionIds": [
         "nobel",
         "nobel-literature",
@@ -46913,7 +46913,7 @@
       "wikidataId": "Q47695",
       "metadata": {
         "birthDate": "1846-01-05",
-        "birthPlaceHistorical": "Aurich, East Friesland (nå Tyskland)",
+        "birthPlaceHistorical": "Aurich, Øst-Friesland (nå Tyskland)",
         "awardStatus": [
           {
             "year": 1908,
@@ -49129,7 +49129,7 @@
       "id": "nobel-laureate-162",
       "label": "Svante Arrhenius",
       "type": "person",
-      "summary": "Prisvinner: Kjemi 1903. Født i vik, Sverige i 1859.",
+      "summary": "Prisvinner: Kjemi 1903. Født i Vik, Sverige i 1859.",
       "collectionIds": [
         "nobel",
         "nobel-chemistry",
@@ -49142,7 +49142,7 @@
       "wikidataId": "Q80956",
       "metadata": {
         "birthDate": "1859-02-19",
-        "birthPlaceHistorical": "vik, Sverige",
+        "birthPlaceHistorical": "Vik, Sverige",
         "awardStatus": [
           {
             "year": 1903,
@@ -49958,7 +49958,7 @@
       "id": "nobel-laureate-687",
       "label": "Tjalling C. Koopmans",
       "type": "person",
-      "summary": "Prisvinner: Økonomi 1975. Født i ' s Graveland, Nederland i 1910.",
+      "summary": "Prisvinner: Økonomi 1975. Født i 's Graveland, Nederland i 1910.",
       "collectionIds": [
         "nobel",
         "nobel-economics"
@@ -49970,7 +49970,7 @@
       "wikidataId": "Q110968",
       "metadata": {
         "birthDate": "1910-08-28",
-        "birthPlaceHistorical": "' s Graveland, Nederland",
+        "birthPlaceHistorical": "'s Graveland, Nederland",
         "awardStatus": [
           {
             "year": 1975,
@@ -51029,7 +51029,7 @@
       "id": "nobel-laureate-206",
       "label": "Wendell M. Stanley",
       "type": "person",
-      "summary": "Prisvinner: Kjemi 1946. Født i Ridgeville, inn, USA i 1904.",
+      "summary": "Prisvinner: Kjemi 1946. Født i Ridgeville, IN, USA i 1904.",
       "collectionIds": [
         "nobel",
         "nobel-chemistry",
@@ -51042,7 +51042,7 @@
       "wikidataId": "Q105937",
       "metadata": {
         "birthDate": "1904-08-16",
-        "birthPlaceHistorical": "Ridgeville, inn, USA",
+        "birthPlaceHistorical": "Ridgeville, IN, USA",
         "awardStatus": [
           {
             "year": 1946,
@@ -89737,7 +89737,7 @@
         "nobel-laureate-source-779"
       ],
       "confidence": 1,
-      "historicalCountry": "British i Palestina",
+      "historicalCountry": "Palestinamandatet",
       "birthYear": 1947,
       "evidenceStatus": "documented"
     },
@@ -140393,7 +140393,7 @@
         "nobel-laureate-source-578"
       ],
       "confidence": 1,
-      "historicalCountry": "East Friesland",
+      "historicalCountry": "Øst-Friesland",
       "birthYear": 1846,
       "evidenceStatus": "documented"
     },

@@ -65,6 +65,7 @@ Historikken ligger bare på telefonen. Derfor lager Atlas kopier av den, ser ove
 | Innstillinger | Telefonens egne. En telefon uten historikk får dem fra kopien. |
 | Kister | Samme nøkkel er samme kiste, åpnet hvis den er åpnet ett av stedene. Ingen kort forsvinner. Støv fra kister som bare er åpnet på den andre, legges til; støv brukt der, trekkes fra. |
 | Spill (`game:…`) | Alle seire og resultater fra begge, det beste per bane, og spillet som ble spilt sist. |
+| Leksikonet (`leksikon`) | Det siste valget på leselisten, alt som er lest, og søk fra begge. Det som er slettet, forblir slettet. |
 | Hentede bilder og spørsmål | Alle, opp til 8 MB. |
 | Andre poster i `settings` | Høyest `version`, ellers telefonens egen. |
 

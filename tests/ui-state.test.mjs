@@ -4,8 +4,9 @@ import {readUiState,saveUiState,uiDefaults,UI_FRESH_HOURS} from '../src/lib/ui-s
 
 const memory = () => { const data = new Map(); return {getItem: k => data.has(k) ? data.get(k) : null, setItem: (k, v) => data.set(k, String(v))}; };
 const HOUR = 3600e3;
-const visit = {...uiDefaults(), view: 'atlas', atlasTab: 'emner', meTab: 'innstillinger', progressTab: 'levels', query: 'Ibsen', selectedUnit: 'nh-1814',
-  detailId: 'person:ibsen', quizSetup: true, quiz: {collection: 'world-geography', level: 3, mode: 'map'}, timeline: {zoom: 'nineteenth', domain: 'verdenshistorie', selectedId: 'vh-napoleon'}, scrollY: 640};
+const visit = {...uiDefaults(), view: 'atlas', atlasTab: 'emner', meTab: 'innstillinger', progressTab: 'levels', query: 'Ibsen',
+  trail: {pages: [{id: 'unit:nh-1814', y: 40, card: ''}, {id: 'henrik-ibsen', y: 0, card: ''}], from: {view: 'today', tab: '', y: 12, session: false}}, lexicon: {letter: 'I', group: 'person', filter: '', domain: 'norgeshistorie'}, passed: ['quiz:s:1'],
+  gameCard: {game: 'ekspedisjonen', step: 4, answered: false, card: {id: 'core:x'}}, quizSetup: true, quiz: {collection: 'world-geography', level: 3, mode: 'map'}, timeline: {zoom: 'nineteenth', domain: 'verdenshistorie', selectedId: 'vh-napoleon'}, scrollY: 640};
 
 test('reopening the app soon after returns to the same place with the same choices', () => {
   const storage = memory();
@@ -18,7 +19,7 @@ test('after a long break the app opens on I dag but keeps tabs, timeline view an
   saveUiState(storage, visit, 1000);
   const state = readUiState(storage, 1000 + (UI_FRESH_HOURS + 1) * HOUR);
   assert.equal(state.view, 'today');
-  assert.equal(state.detailId, '');
+  assert.deepEqual(state.trail, {pages: [], from: null});
   assert.equal(state.query, '');
   assert.equal(state.quizSetup, false);
   assert.equal(state.scrollY, 0);
@@ -80,4 +81,15 @@ test('the place in Samlingen is remembered, checked, and dropped after a long br
   assert.deepEqual(readUiState(store, now + UI_FRESH_HOURS * 3600e3 + 1).album, {set: '', card: ''});
   saveUiState(store, {...uiDefaults(), album: 7}, now);
   assert.deepEqual(readUiState(store, now + 1000).album, {set: '', card: ''});
+});
+
+test('a topic or a person left open before 1.16.0 opens as a page in the encyclopedia', () => {
+  const storage = memory();
+  storage.setItem('atlas-ui', JSON.stringify({at: 1000, view: 'atlas', selectedUnit: 'nh-1814'}));
+  assert.deepEqual(readUiState(storage, 2000).trail.pages, [{id: 'unit:nh-1814', y: 0, card: ''}]);
+  storage.setItem('atlas-ui', JSON.stringify({at: 1000, view: 'atlas', selectedUnit: 'nh-1814', detailId: 'norway', gameCard: 'x', lexicon: 4}));
+  const state = readUiState(storage, 2000);
+  assert.deepEqual(state.trail.pages.map(page => page.id), ['norway']);
+  assert.equal(state.gameCard, null);
+  assert.equal(state.lexicon.letter, 'A');
 });

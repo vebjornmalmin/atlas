@@ -70,3 +70,16 @@ test('each kind of line can be switched off on its own', () => {
   const countries = new Set([...sourcedOnly.links, ...topicsOnly.links].map(l => l.country));
   assert.equal(both.total, countries.size);
 });
+
+test('birthplaces from the Nobel register are names, not mistranslated words', () => {
+  const pack = data;
+  const born = pack.entities.filter(entity => entity.metadata?.birthPlaceHistorical);
+  assert.ok(born.length > 900);
+  for (const {label, summary, metadata: {birthPlaceHistorical: place}} of born) {
+    // «'s Graveland» is the one name that begins with a small letter.
+    assert.ok(/^\p{Lu}|^'s /u.test(place), `${label}: ${place}`);
+    assert.doesNotMatch(place, /, (inn|på|eller|N\/A)\b/, label);
+    if (summary.includes('Født i ')) assert.ok(summary.includes(`Født i ${place} i `), `${label}: ${summary}`);
+  }
+  assert.ok(born.some(entity => entity.metadata.birthPlaceHistorical === 'Worms, Tyskland'));
+});
