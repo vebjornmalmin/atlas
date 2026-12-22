@@ -169,23 +169,28 @@
           "items": [
             {
               "label": "Gotikken",
-              "year": 1140
+              "year": 1140,
+              "approx": true
             },
             {
               "label": "Renessansen",
-              "year": 1400
+              "year": 1400,
+              "approx": true
             },
             {
               "label": "Barokken",
-              "year": 1600
+              "year": 1600,
+              "approx": true
             },
             {
               "label": "Romantikken",
-              "year": 1780
+              "year": 1780,
+              "approx": true
             },
             {
               "label": "Ekspresjonismen",
-              "year": 1905
+              "year": 1905,
+              "approx": true
             }
           ],
           "explain": "Mange epoker kan leses som reaksjoner på den forrige: romantikken mot nyklassisismens fornuft, impresjonismen mot salongmaleriet og ekspresjonismen mot impresjonismens vekt på den ytre verden.",
@@ -1217,7 +1222,8 @@
             },
             {
               "label": "Urnes stavkirke bygges",
-              "year": 1130
+              "year": 1130,
+              "approx": true
             },
             {
               "label": "Notre-Dame i Paris påbegynnes",

@@ -187,7 +187,8 @@
           "items": [
             {
               "label": "Hippokrates virker på Kos",
-              "year": -400
+              "year": -400,
+              "approx": true
             },
             {
               "label": "Galen blir livlege for Marcus Aurelius",
@@ -195,7 +196,8 @@
             },
             {
               "label": "Ibn Sina skriver «Medisinens kanon»",
-              "year": 1025
+              "year": 1025,
+              "approx": true
             },
             {
               "label": "Vesalius gir ut anatomiboken sin",

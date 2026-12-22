@@ -610,11 +610,13 @@
           "items": [
             {
               "label": "Slaget i Hafrsfjord (tradisjonell datering)",
-              "year": 872
+              "year": 872,
+              "approx": true
             },
             {
               "label": "Slaget ved Svolder",
-              "year": 1000
+              "year": 1000,
+              "approx": true
             },
             {
               "label": "Kirke- og riksmøtet på Moster",

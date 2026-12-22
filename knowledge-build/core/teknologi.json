@@ -156,19 +156,23 @@
           "items": [
             {
               "label": "De første hjulene og vognene",
-              "year": -3500
+              "year": -3500,
+              "approx": true
             },
             {
               "label": "Kileskriften oppstår i Uruk",
-              "year": -3200
+              "year": -3200,
+              "approx": true
             },
             {
               "label": "Hammurabi lar lovene sine hogge inn i stein",
-              "year": -1750
+              "year": -1750,
+              "approx": true
             },
             {
               "label": "Bronsealderen i Midtøsten tar slutt",
-              "year": -1200
+              "year": -1200,
+              "approx": true
             }
           ],
           "explain": "Årstallene er omtrentlige og bygger på funn, men rekkefølgen er sikrere enn tallene. Skriften var allerede over tusen år gammel da Hammurabi brukte den til lover.",
@@ -359,7 +363,8 @@
           "items": [
             {
               "label": "Kina tar i bruk løse typer av brent leire",
-              "year": 1041
+              "year": 1041,
+              "approx": true
             },
             {
               "label": "Korea trykker en bok med løse metalltyper",
@@ -367,7 +372,8 @@
             },
             {
               "label": "Gutenbergbibelen trykkes",
-              "year": 1455
+              "year": 1455,
+              "approx": true
             },
             {
               "label": "Luther setter fram 95 teser",

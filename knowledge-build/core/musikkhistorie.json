@@ -161,11 +161,13 @@
           "items": [
             {
               "label": "Gregoriansk sang samles og spres",
-              "year": 800
+              "year": 800,
+              "approx": true
             },
             {
               "label": "Notre-Dame-skolen blomstrer i Paris",
-              "year": 1200
+              "year": 1200,
+              "approx": true
             },
             {
               "label": "Palestrinas «Missa Papae Marcelli» utgis",
@@ -1289,7 +1291,8 @@
             },
             {
               "label": "Bebop oppstår i New York",
-              "year": 1940
+              "year": 1940,
+              "approx": true
             },
             {
               "label": "Elvis Presley slår gjennom med «Heartbreak Hotel»",

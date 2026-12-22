@@ -165,15 +165,18 @@
           "items": [
             {
               "label": "Babylonerne har identifisert et stort antall stjernebilder",
-              "year": -700
+              "year": -700,
+              "approx": true
             },
             {
               "label": "Aristarkhos foreslår at Jorda går rundt Sola",
-              "year": -270
+              "year": -270,
+              "approx": true
             },
             {
               "label": "Ptolemaios skriver Almagest",
-              "year": 150
+              "year": 150,
+              "approx": true
             },
             {
               "label": "Kopernikus gir ut boken om et heliosentrisk verdensbilde",

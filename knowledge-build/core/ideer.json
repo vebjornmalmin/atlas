@@ -148,7 +148,8 @@
             },
             {
               "label": "Akademiet grunnlegges",
-              "year": -387
+              "year": -387,
+              "approx": true
             },
             {
               "label": "Aleksander den store dør",
@@ -368,7 +369,8 @@
             },
             {
               "label": "Zenon begynner å undervise i stoaen",
-              "year": -300
+              "year": -300,
+              "approx": true
             },
             {
               "label": "Egypt blir romersk",

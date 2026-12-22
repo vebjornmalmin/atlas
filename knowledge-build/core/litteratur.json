@@ -399,7 +399,8 @@
           "items": [
             {
               "label": "Wergeland bringer romantikken til Norge",
-              "year": 1830
+              "year": 1830,
+              "approx": true
             },
             {
               "label": "Asbjørnsen og Moe gir ut de første eventyrene",
@@ -1289,15 +1290,18 @@
           "items": [
             {
               "label": "Homers «Odysseen» blir til",
-              "year": -700
+              "year": -700,
+              "approx": true
             },
             {
               "label": "Dante begynner på «Den guddommelige komedie»",
-              "year": 1307
+              "year": 1307,
+              "approx": true
             },
             {
               "label": "Shakespeare skriver «Hamlet»",
-              "year": 1600
+              "year": 1600,
+              "approx": true
             },
             {
               "label": "Første del av «Don Quijote» kommer ut",

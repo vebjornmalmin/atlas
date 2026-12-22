@@ -1158,6 +1158,10 @@
         {
           "title": "Found the world's oldest rune stone – Kulturhistorisk museum, Universitetet i Oslo",
           "url": "https://www.khm.uio.no/english/news/found-the-world-s-oldest-rune-stone.html"
+        },
+        {
+          "title": "færøysk – Store norske leksikon",
+          "url": "https://snl.no/f%C3%A6r%C3%B8ysk"
         }
       ],
       "cards": [
@@ -1256,7 +1260,7 @@
             "Islansk",
             "Íslenska"
           ],
-          "explain": "Substantivene har fortsatt fire kasus. I skrift lager språket helst egne ord i stedet for å låne: Elektrisitet heter «rafmagn», «ravkraft». Færøysk ligger også nær norrønt, men har mistet mer.",
+          "explain": "Substantivene har fortsatt fire kasus. I skrift lager språket helst egne ord i stedet for å låne: Elektrisitet heter «rafmagn», «ravkraft». Færøysk har også fire kasus, men i tale er genitiv som regel erstattet av andre uttrykk.",
           "hint": "De som først snakket det, var utvandrere fra Norge."
         },
         {

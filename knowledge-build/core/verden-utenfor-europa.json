@@ -596,7 +596,8 @@
           "items": [
             {
               "label": "Sundjata Keita grunnlegger Mali",
-              "year": 1235
+              "year": 1235,
+              "approx": true
             },
             {
               "label": "Mansa Musa reiser til Mekka",
@@ -850,7 +851,8 @@
           "items": [
             {
               "label": "Mange mayabyer i Petén blir forlatt",
-              "year": 800
+              "year": 800,
+              "approx": true
             },
             {
               "label": "Tenochtitlán grunnlegges",
