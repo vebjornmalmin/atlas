@@ -3,9 +3,9 @@
   "packages": [
     {
       "id": "atlas-foundation",
-      "version": "2.4.1",
+      "version": "2.4.2",
       "url": "/knowledge/foundation.json",
-      "hash": "ec8847ab0b40aeb46df8735e4a5983c28606b61f5f1936dce2a5d18d13a86948"
+      "hash": "45f6d8e9c0929dbfcdedf8be268e2c02a78b44983a553d30d6fa3fe261836cb5"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "id": "atlas-foundation",
-  "version": "2.4.1",
+  "version": "2.4.2",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T19:00:00Z",
+  "generatedAt": "2026-12-22T21:00:00Z",
   "collections": [
     {
       "id": "us-presidents",
@@ -237214,7 +237214,7 @@
       "prompt": "Hvilket år begynte byggingen av Berlinmuren?",
       "answer": "1961",
       "acceptedAnswers": [],
-      "explanation": "Byggingen startet 13. august 1961 med bevoktede piggtrådsperringer, og to dager senere kom de første betongblokkene. Muren ble rundt 45 kilometer lang.",
+      "explanation": "Byggingen startet 13. august 1961 med bevoktede piggtrådsperringer, og to dager senere kom de første betongblokkene. Gjennom byen ble muren rundt 45 kilometer lang.",
       "sourceIds": [
         "core-source:snl-no-den-kalde-krigen",
         "core-source:snl-no-berlinmuren",
@@ -258622,7 +258622,7 @@
       "prompt": "Hvorfor regnes sopp som et eget rike og ikke som planter?",
       "answer": "De driver ikke fotosyntese, men lever av organisk stoff",
       "acceptedAnswers": [],
-      "explanation": "Sporer skiller ikke sopp fra planter, for bregner og moser formerer seg også med sporer. Soppene skiller ut enzymer og tar opp næringen utenfra, og de lagrer glykogen, slik dyr gjør. Soppriket ble foreslått av nordmannen Olav Johan Sopp i 1887.",
+      "explanation": "Sporer skiller ikke sopp fra planter, for bregner og moser formerer seg også med sporer. Soppene skiller ut enzymer og tar opp næringen utenfra, og de lagrer glykogen, slik dyr gjør. Nordmannen Olav Johan Sopp foreslo soppriket som et eget rike mot slutten av 1800-tallet.",
       "sourceIds": [
         "core-source:snl-no-art",
         "core-source:snl-no-liv-systematisk-inndeling",
@@ -495454,7 +495454,7 @@
         "unit:mh-kalde-krigen"
       ],
       "relationshipIds": [],
-      "statement": "Byggingen startet 13. august 1961 med bevoktede piggtrådsperringer, og to dager senere kom de første betongblokkene. Muren ble rundt 45 kilometer lang.",
+      "statement": "Byggingen startet 13. august 1961 med bevoktede piggtrådsperringer, og to dager senere kom de første betongblokkene. Gjennom byen ble muren rundt 45 kilometer lang.",
       "sourceIds": [
         "core-source:snl-no-den-kalde-krigen",
         "core-source:snl-no-berlinmuren",
@@ -501171,7 +501171,7 @@
         "unit:bio-livets-mangfold"
       ],
       "relationshipIds": [],
-      "statement": "Sporer skiller ikke sopp fra planter, for bregner og moser formerer seg også med sporer. Soppene skiller ut enzymer og tar opp næringen utenfra, og de lagrer glykogen, slik dyr gjør. Soppriket ble foreslått av nordmannen Olav Johan Sopp i 1887.",
+      "statement": "Sporer skiller ikke sopp fra planter, for bregner og moser formerer seg også med sporer. Soppene skiller ut enzymer og tar opp næringen utenfra, og de lagrer glykogen, slik dyr gjør. Nordmannen Olav Johan Sopp foreslo soppriket som et eget rike mot slutten av 1800-tallet.",
       "sourceIds": [
         "core-source:snl-no-art",
         "core-source:snl-no-liv-systematisk-inndeling",

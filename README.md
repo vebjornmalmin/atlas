@@ -4,7 +4,44 @@ Offline kunnskapstrening på norsk, laget for iPhone 17 Pro.
 
 Live app: https://atlas-first-app.atlas-memory.workers.dev
 
-## Gjeldende utgave — 1.19.0: Go
+## Gjeldende utgave — 1.20.0: Dagens gåte
+
+Én gåte om dagen, den samme for alle. Et svar er skjult, og seks ledetråder kommer én om gangen, fra vag til tydelig. Den tar to–tre minutter og er laget for å snakke om etterpå.
+
+- **Svaret snakker selv.** «Jeg fikk navnet mitt av en som syntes jeg var halvferdig.» De første ledetrådene er gåter, de siste gir navn, år og sted. Svaret kan være en person, et sted, et verk, en hendelse, en ting, en organisasjon eller en skikkelse fra myter og diktning.
+- **Skriv det du tror.** Atlas foreslår navn mens du skriver, og skrivefeil går bra. Et navn Atlas ikke kjenner, koster ingenting.
+- **Et galt svar hjelper deg videre.** Du får vite om faget stemmer, om svaret er tidligere eller senere, og hvor langt unna og i hvilken retning det ligger.
+- **Etterpå** får du en kort forklaring, kildene og siden i Atlas.
+- **Del resultatet** med delingsarket på telefonen. Teksten viser hvor mange ledetråder du brukte, og røper ikke svaret.
+- **410 gåter** fra alle 18 fag, nok til 14. januar 2028. De tidligere gåtene ligger i et arkiv og kan spilles når som helst.
+- **Ingen rekke som ryker.** Statistikken viser hvor mange du har løst og med hvor mange ledetråder. En fridag betyr ingenting.
+
+Gåten ligger i Spill. På I dag står det en liten linje om den til den er ferdig. Løser du gåten på dagen, får du en trekiste. Alle spillene til sammen gir fortsatt høyst én om dagen, og gåter fra arkivet gir ingen.
+
+Så lenge en gåte er åpen, spør Atlas før du slår opp noe.
+
+Beslutninger som skal holde:
+
+- Datoen på telefonen bestemmer gåten, ved midnatt der du er. Rekkefølgen ligger fast i appen, og en dag som har vært, flyttes aldri, heller ikke når kunnskapspakken oppdateres.
+- En gåte bygger bare på det som står i kunnskapspakken, med kildene. Svaret, ledetrådene og forklaringen ligger i appen, så gåten virker også om oppslaget forsvinner fra pakken.
+- Rutene i teksten som deles, er det eneste stedet Atlas bruker emoji. De viser med ett blikk hvordan det gikk, og ren tekst har ingen annen måte å vise det på. Linjen over sier det samme med ord.
+- Gåten rører ikke repetisjonene eller svarhistorikken.
+
+Reglene for hvordan en gåte skrives, og hva som skal gjøres før listen tar slutt, står i `docs/dagens-gate.md`.
+
+Kontrollen fant også to kort som var for bastante: Berlinmuren var rundt 45 kilometer gjennom byen, ikke i alt, og kildene er uenige om året for forslaget om et eget rike for sopp (kunnskapspakke 2.4.2).
+
+Rettet underveis: Gikk man tilbake fra en artikkel etter at appen var lukket og åpnet igjen, sto feil fane markert.
+
+25 nye automatiske tester (729 i alt), og produksjonsbygget lages uten feil. De nye testene kontrollerer hver av de 410 gåtene: seks ledetråder, tall og navn som står i kunnskapspakken, ingen navn eller årstall i de to første, svaret som aldri nevnes, og ledetråder som blir smalere. De dekker også at hvert svar forstås med andre navn og med en skrivefeil, spredningen over fag, tid og verdensdeler, den faste rekkefølgen, midnatt og sommertid, en klokke som stilles, skadde poster, to telefoner, teksten som deles, og beskjeden i leksikonet. Det første som lastes av appen, er blitt under 1 kB større.
+
+Alle gåtene er kontrollert i en egen runde etter at de var skrevet, mot emnene og kortene de bygger på, og mot andre kilder der noe virket usikkert. 156 av de 410 ble endret. Noen få var feil, for eksempel at Cubakrisen handlet om to presidenter, og mange røpet svaret for tidlig. At hver ledetråd er sann om svaret, er altså lest og vurdert, ikke bevist av en test.
+
+Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygget kjørt lokalt: linjen på I dag før, under og etter gåten, et galt svar med fag, tid og avstand, en ledetråd hoppet over, forslag mens man skriver, en skrivefeil som ga «Mente du …?», appen lukket helt med et halvskrevet svar og åpnet på samme sted, beskjeden i søket mens gåten var åpen, svaret med trekiste, delingsarket (ingenting ble sendt), statistikken, arkivet, en gåte fra arkivet til siste ledetråd og «Vis svaret», artikkelen og tilbake til samme gåte, oppdateringsbanneret midt i en gåte og tilbakemelding med skjermbilde. Morsom i lyst og mørkt, og Kjedelig i lyst. Der ble det funnet og rettet at tastaturet dekket forslagene.
+
+Ikke kontrollert i simulatoren: overgangen ved midnatt og en klokke som stilles (bare i testene), Normal, Kjedelig i mørkt, å bringe inn en kopi med gåter i, «På denne dagen» mens en gåte er åpen, uten nett, redusert bevegelse, VoiceOver i bruk, selve åpningen av kisten, lydene og en ekte telefon.
+
+## 1.19.0: Go
 
 Brettspillet go er kommet til Spill-fanen, på 9×9 og 13×13. Du kan lære det fra bunnen av, løse oppgaver og spille mot telefonen. Alt virker uten nett.
 
@@ -39,6 +76,8 @@ Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygge
 I tillegg er hele innføringen, alle 30 oppgavene, Kjedelig i lyst og mørkt, og en omstart mens motspilleren tenkte, kjørt gjennom i WebKit på Mac-en med et skript.
 
 Ikke kontrollert: et helt parti spilt for hånd, å åpne trekisten, partier som Hvit, VoiceOver i bruk (navnene på punktene er lest i tilgjengelighetstreet), redusert bevegelse, at lydene høres riktig ut, og tenketid og batteribruk på en ekte telefon. To telefoner og skadde partier er dekket av tester.
+
+Publisert 22. desember 2026: app 1.19.0, utgivelse `deabbec4f7ee`, kunnskapspakke 2.4.1, via Wrangler fra `main` (`daf774a`), som alt var sendt til GitHub. `/version.json` viser den nye utgivelsen, `/` svarer med sikkerhetshodene, og `/api/*` som ikke finnes, svarer 404. Den installerte hjemmeskjermappen for den publiserte adressen i iPhone 17 Pro-simulatoren viste «En ny utgave er klar», oppdaterte seg fra 1.18.0, viste Go i Spill, og sto på startsiden for Go etter at den var lukket helt og åpnet igjen. Partier er bare spilt lokalt.
 
 ## 1.18.0: Hukommelsestreneren
 

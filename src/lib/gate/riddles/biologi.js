@@ -173,7 +173,7 @@ export default [
 export const names = [
   {name: 'Alfred Russel Wallace', kind: 'person', fields: ['biologi'], from: ['bio-evolusjon'], years: [1858, 1858], place: 'geo-gbr', accept: ['Wallace']},
   {name: 'Carl Woese', kind: 'person', fields: ['biologi'], from: ['bio-livets-mangfold'], years: [1970, 1970], place: '', accept: ['Woese']},
-  {name: 'Olav Johan Sopp', kind: 'person', fields: ['biologi'], from: ['bio-livets-mangfold'], years: [1887, 1887], place: 'norway'},
+  {name: 'Olav Johan Sopp', kind: 'person', fields: ['biologi'], from: ['bio-livets-mangfold'], years: [1800, 1899], place: 'norway'},
   {name: 'Artenes opprinnelse', kind: 'verk', fields: ['biologi'], from: ['bio-evolusjon'], years: [1859, 1859], place: 'geo-gbr'},
   {name: 'Evolusjon', kind: 'begrep', fields: ['biologi'], from: ['bio-evolusjon'], years: [1859, 1859], place: '', accept: ['Evolusjonen', 'Evolusjonsteorien']},
   {name: 'Naturlig utvalg', kind: 'begrep', fields: ['biologi'], from: ['bio-evolusjon'], years: [1859, 1859], place: '', accept: ['Naturlig seleksjon']},
