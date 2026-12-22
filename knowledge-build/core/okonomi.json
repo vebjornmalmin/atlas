@@ -1,0 +1,2105 @@
+{
+  "domain": {
+    "id": "okonomi",
+    "title": "Økonomi",
+    "subject": "economics",
+    "order": 16,
+    "description": "Hvordan økonomien virker: markeder, penger, renter, vekst, handel, kriser og ulikhet, og hvordan Norge forvalter oljeformuen."
+  },
+  "units": [
+    {
+      "id": "oko-knapphet",
+      "title": "Knapphet, valg og markeder",
+      "tier": 1,
+      "prerequisites": [],
+      "summary": "Ressurser er knappe, og økonomifaget undersøker hvordan folk, bedrifter og stater velger mellom dem, og når markeder virker godt eller dårlig.",
+      "lesson": [
+        "Tid, arbeidskraft og naturressurser finnes i begrenset mengde. Samfunnsøkonomi handler om hvordan mennesker, bedrifter og stater prioriterer når de ikke kan få alt. Den som velger ett alternativ, går glipp av et annet. Verdien av det beste alternativet som velges bort, kalles alternativkostnaden. Fem års studier koster derfor også lønnen du kunne ha tjent i mellomtiden.",
+        "I et marked møtes kjøpere og selgere. Høyere pris får vanligvis selgerne til å tilby mer og kjøperne til å kjøpe mindre. Prisen der selgerne tilbyr like mye som kjøperne vil ha, kalles likevektsprisen. Skotten Adam Smith beskrev i «Nasjonenes velstand» (1776) hvordan arbeidsdeling og konkurranse kan gagne fellesskapet, selv når hver enkelt følger sin egeninteresse.",
+        "Markeder kan også svikte. En fabrikk som forurenser, lar naboene bære en del av kostnaden. Slike følger for utenforstående kalles eksterne virkninger. Gatelys og forsvar er kollektive goder: Ingen kan stenges ute, så det er vanskelig å ta betalt, og regningen går oftest til skattebetalerne. Et monopol, der det bare finnes én selger, kan holde prisen oppe ved å produsere mindre."
+      ],
+      "keyPoints": [
+        "Knapphet betyr at ressursene er begrenset, slik at vi må prioritere.",
+        "Alternativkostnaden er verdien av det beste alternativet som velges bort.",
+        "Likevektsprisen er prisen der tilbud og etterspørsel er like store.",
+        "Eksterne virkninger, kollektive goder og monopol er grunner til at markeder kan svikte.",
+        "Adam Smith la grunnlaget for samfunnsøkonomien med «Nasjonenes velstand»."
+      ],
+      "sources": [
+        {
+          "title": "samfunnsøkonomi – Store norske leksikon",
+          "url": "https://snl.no/samfunns%C3%B8konomi"
+        },
+        {
+          "title": "alternativkostnad – Store norske leksikon",
+          "url": "https://snl.no/alternativkostnad"
+        },
+        {
+          "title": "marked – Store norske leksikon",
+          "url": "https://snl.no/marked"
+        },
+        {
+          "title": "samfunnsøkonomisk historie – Store norske leksikon",
+          "url": "https://snl.no/samfunns%C3%B8konomisk_historie"
+        },
+        {
+          "title": "eksterne virkninger – eksternaliteter – Store norske leksikon",
+          "url": "https://snl.no/eksterne_virkninger_-_eksternaliteter"
+        },
+        {
+          "title": "kollektive goder – Store norske leksikon",
+          "url": "https://snl.no/kollektive_goder"
+        },
+        {
+          "title": "Adam Smith – Store norske leksikon",
+          "url": "https://snl.no/Adam_Smith"
+        },
+        {
+          "title": "monopol – Store norske leksikon",
+          "url": "https://snl.no/monopol"
+        },
+        {
+          "title": "elastisitet – økonomi – Store norske leksikon",
+          "url": "https://snl.no/elastisitet_-_%C3%B8konomi"
+        },
+        {
+          "title": "pigouskatt – Store norske leksikon",
+          "url": "https://snl.no/pigouskatt"
+        }
+      ],
+      "cards": [
+        {
+          "id": "oko-knapphet-knapp",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva mener økonomer med at en ressurs er knapp?",
+          "answer": "Det finnes ikke nok av den til alt vi ønsker",
+          "distractors": [
+            "Den er så sjelden at de færreste har sett den",
+            "Den er i ferd med å bli brukt helt opp",
+            "Den er for dyr for folk med vanlig lønn"
+          ],
+          "explain": "Også rike land må velge: En sykepleier kan ikke samtidig bygge veier. Derfor handler faget mer om å prioritere enn om penger.",
+          "hint": "Selv en milliardær har bare 24 timer i døgnet."
+        },
+        {
+          "id": "oko-knapphet-alternativkostnad",
+          "step": 1,
+          "type": "choice",
+          "prompt": "En student bruker fem år på en utdanning. Hva er alternativkostnaden ved valget?",
+          "answer": "Lønnen fra en jobb i de samme årene",
+          "distractors": [
+            "Studielånet med alle rentene",
+            "Det staten betaler for studieplassen",
+            "Prisen på bøker og semesteravgift"
+          ],
+          "explain": "Alternativkostnaden er like virkelig som en regning, selv om ingen sender den. Derfor kan også et gratis tilbud koste noe: Tiden kunne vært brukt på en annen måte.",
+          "hint": "Tenk på hva de fem årene ellers kunne ha gått til."
+        },
+        {
+          "id": "oko-knapphet-likevekt",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva kjennetegner likevektsprisen i et marked?",
+          "answer": "Selgerne tilbyr like mye som kjøperne vil ha",
+          "distractors": [
+            "Selgerne tjener like mye som kjøperne sparer",
+            "Alle som ønsker seg varen, har råd til den",
+            "Myndighetene har godkjent prisen som rettferdig"
+          ],
+          "explain": "Er prisen lavere, vil folk kjøpe mer enn det som finnes, og prisen presses opp. Er den høyere, presses den ned. Likevekt betyr altså ikke at prisen er rettferdig, bare at den ikke har noen grunn til å endre seg.",
+          "hint": "Tenk på en pris som verken gir kø eller fulle lagre."
+        },
+        {
+          "id": "oko-knapphet-ekstern",
+          "step": 1,
+          "type": "choice",
+          "prompt": "En fabrikk forurenser elva, og familiene nedstrøms får dårligere vann. Hva kaller økonomer slike følger for andre enn kjøper og selger?",
+          "answer": "Eksterne virkninger",
+          "distractors": [
+            "Faste kostnader",
+            "Indirekte kostnader",
+            "Kollektive goder"
+          ],
+          "explain": "De kan også være gode: Den som vaksinerer seg, beskytter samtidig andre. Når følgene er skadelige, produserer et uregulert marked for mye. Når de er gode, produserer det for lite.",
+          "hint": "Verken bedriften eller kundene merker stort til dem."
+        },
+        {
+          "id": "oko-knapphet-smith",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken skotsk tenker skrev «Nasjonenes velstand» og omtales ofte som samfunnsøkonomiens far?",
+          "answer": "Adam Smith",
+          "accept": [
+            "Smith"
+          ],
+          "explain": "Han beskrev hvordan arbeidere kunne lage langt mer når hver av dem hadde sin del av jobben. Han var også moralfilosof og kritisk til hvordan folk beundret de rike.",
+          "hint": "Han var professor i moralfilosofi i Glasgow og nær venn av David Hume."
+        },
+        {
+          "id": "oko-knapphet-monopol",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles det når bare én selger tilbyr en vare?",
+          "answer": "Monopol",
+          "accept": [
+            "monopolet",
+            "et monopol"
+          ],
+          "explain": "De fleste land har konkurranseregler for å hindre at private selskaper får slik makt. Noen er likevel politisk ønsket. Vinmonopolet styres etter andre mål enn størst mulig fortjeneste.",
+          "hint": "Ordet er satt sammen av de greske ordene for «alene» og «selge»."
+        },
+        {
+          "id": "oko-knapphet-kollektivt-gode",
+          "step": 2,
+          "type": "text",
+          "prompt": "Et fyrtårn hjelper alle skip, enten de betaler eller ikke, og lyset blir ikke svakere av at flere ser det. Hva er fagordet for noe slikt?",
+          "answer": "Kollektivt gode",
+          "accept": [
+            "kollektive goder",
+            "kollektiv gode",
+            "kollektive",
+            "fellesgode",
+            "fellesgoder",
+            "offentlig gode",
+            "offentlige goder"
+          ],
+          "explain": "Folk kan la være å betale og likevel få nytten. Økonomer kaller det gratispassasjerproblemet. Derfor er det sjelden lønnsomt for private å tilby slikt, og det blir ofte en oppgave for staten.",
+          "hint": "Det første ordet brukes også om buss og tog."
+        },
+        {
+          "id": "oko-knapphet-usynlig-hand",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hva er tanken bak uttrykket «den usynlige hånd»?",
+          "answer": "Egeninteresse og konkurranse kan tjene fellesskapet",
+          "distractors": [
+            "Staten bør styre prisene uten at innbyggerne merker det",
+            "Rike kjøpmenn avtaler prisene i det skjulte",
+            "Gud har bestemt hva hver vare er verdt"
+          ],
+          "explain": "Bakeren baker for å tjene til livets opphold, ikke av godhet, men kundene får brød. Uttrykket står bare én gang i «Nasjonenes velstand», og det er omdiskutert hvor godt det dekker det Smith selv mente om markeder.",
+          "hint": "Tenk på hvorfor bakeren står opp om natten."
+        },
+        {
+          "id": "oko-knapphet-avgift",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvorfor en avgift på forurensning kan gi et bedre resultat enn et marked uten regler.",
+          "answer": "Uten avgift slipper bedriften å betale for skaden den påfører andre, og den produserer derfor for mye av det som forurenser. Avgiften gjør skaden til en del av bedriftens eget regnskap. Da lønner det seg å forurense mindre.",
+          "checklist": [
+            "Skaden rammer andre enn bedriften",
+            "Uten avgift blir det produsert for mye",
+            "Avgiften gir bedriften grunn til å forurense mindre"
+          ],
+          "explain": "Slike avgifter kalles pigouskatter etter den britiske økonomen Arthur Cecil Pigou. CO₂-avgiften bygger på samme tanke. Det vanskelige er å vite hvor stor skaden er, og dermed hvor høy avgiften bør være.",
+          "hint": "Tenk på hvem som betaler for skaden før og etter at regelen kommer."
+        },
+        {
+          "id": "oko-knapphet-medisin",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Prisen på en livsviktig medisin dobles. Hvorfor faller salget trolig lite?",
+          "answer": "Pasientene har ikke noe godt alternativ",
+          "distractors": [
+            "Høyere pris får medisinen til å virke bedre",
+            "Produsenten lager mer når prisen stiger",
+            "Apotekene har ikke lov til å selge mindre"
+          ],
+          "explain": "Økonomer sier at etterspørselen har lav elastisitet. Restaurantbesøk er det motsatte: Der finnes det mange andre valg, og gjestene blir fort borte når prisen stiger. Forskjellen avgjør hvor mye en avgift endrer det folk kjøper.",
+          "hint": "Tenk på hva kunden kan gjøre i stedet."
+        },
+        {
+          "id": "oko-knapphet-koble",
+          "step": 3,
+          "type": "match",
+          "prompt": "Koble situasjonen med begrepet.",
+          "pairs": [
+            {
+              "left": "Naboene plages av støy fra et anlegg",
+              "right": "Ekstern virkning"
+            },
+            {
+              "left": "Alle er tryggere fordi landet har et forsvar",
+              "right": "Kollektivt gode"
+            },
+            {
+              "left": "Bare ett selskap selger strøm i byen",
+              "right": "Monopol"
+            },
+            {
+              "left": "Du velger kino og går glipp av en konsert",
+              "right": "Alternativkostnad"
+            }
+          ],
+          "explain": "De tre første er grunner til at staten kan gripe inn i et marked. Den siste gjelder alle valg, også dem som ikke handler om penger.",
+          "hint": "Én av situasjonene handler om et personlig valg, ikke om et marked som svikter."
+        },
+        {
+          "id": "oko-knapphet-elastisitet",
+          "step": 4,
+          "type": "text",
+          "prompt": "Hva kaller økonomer målet på hvor sterkt salget av en vare endrer seg når prisen endrer seg?",
+          "answer": "Elastisitet",
+          "accept": [
+            "elastisiteten",
+            "priselastisitet",
+            "priselastisiteten",
+            "etterspørselselastisitet"
+          ],
+          "explain": "Faller salget med mindre enn én prosent når prisen stiger med én prosent, regnes varen som lite prisfølsom. Mat og klær er vanlige eksempler. En selger uten konkurrenter kan utnytte det.",
+          "hint": "Ordet beskriver også en egenskap ved en strikk."
+        },
+        {
+          "id": "oko-knapphet-1776",
+          "step": 4,
+          "type": "year",
+          "prompt": "Hvilket år kom Adam Smiths «Nasjonenes velstand» ut?",
+          "answer": "1776",
+          "explain": "Boken var et angrep på merkantilismen, der staten skulle samle gull og holde importen nede. Smith mente at det var arbeid og spesialisering, ikke gull, som gjorde et land rikt.",
+          "hint": "Samme år erklærte de britiske koloniene i Nord-Amerika seg uavhengige."
+        }
+      ]
+    },
+    {
+      "id": "oko-penger-banker",
+      "title": "Penger og banker",
+      "tier": 1,
+      "prerequisites": [],
+      "summary": "Penger bygger på tillit, og bankene skaper de fleste av dem. Derfor kan frykt alene velte en bank, og derfor finnes sentralbanker.",
+      "lesson": [
+        "Penger er det folk flest godtar som betaling. De har tre hovedoppgaver: De er byttemiddel, måler hva ting er verdt, og lagrer verdi til senere. Uten penger er vi henvist til byttehandel, og da må den som selger sko og vil ha brød, finne en baker som trenger sko. Før kunne sedler løses inn i gull. I dag hviler verdien på tillit til at pengene holder seg.",
+        "En bank tar imot innskudd og gir lån. De fleste pengene i Norge er ikke sedler og mynter, men tall på konto, og de blir til i bankene. Når banken gir et lån, fører den et nytt beløp inn på kundens konto. Når lånet betales ned, forsvinner pengene igjen. Lånerenten, kundenes ønske om å låne og myndighetenes krav til bankene setter grenser.",
+        "Kundene kan ta ut innskuddene når som helst, men bankens lån betales tilbake over mange år. Vil alle ha pengene sine samtidig, kan banken gå tom. Innskuddsgarantien skal hindre slik panikk. Norges Bank, opprettet i 1816, er sentralbank her i landet. Den er alene om å utstede norske sedler og er bankenes bank."
+      ],
+      "keyPoints": [
+        "Penger er byttemiddel, verdimål og verdioppbevaring.",
+        "Penger kan ikke lenger løses inn i gull. Verdien hviler på tillit.",
+        "De fleste penger er tall på konto som bankene skaper når de gir lån.",
+        "En bankkrise oppstår når mange mister tilliten og vil ta ut pengene samtidig.",
+        "Norges Bank er bankenes bank og har enerett på å utstede norske sedler."
+      ],
+      "sources": [
+        {
+          "title": "penger – Store norske leksikon",
+          "url": "https://snl.no/penger"
+        },
+        {
+          "title": "bank – Store norske leksikon",
+          "url": "https://snl.no/bank"
+        },
+        {
+          "title": "Hvordan skapes penger? – Norges Bank",
+          "url": "https://www.norges-bank.no/kort-forklart/penger/hvordan-skapes-penger/"
+        },
+        {
+          "title": "gullstandard – Store norske leksikon",
+          "url": "https://snl.no/gullstandard"
+        },
+        {
+          "title": "bankkrise – Store norske leksikon",
+          "url": "https://snl.no/bankkrise"
+        },
+        {
+          "title": "Norges Bank – Store norske leksikon",
+          "url": "https://snl.no/Norges_Bank"
+        },
+        {
+          "title": "Den norske innskuddsgarantiordningen og krisehåndtering av banker – regjeringen.no",
+          "url": "https://www.regjeringen.no/no/tema/okonomi-og-budsjett/finansmarkedene/den-norske-innskuddsgarantiordningen/id634479/"
+        },
+        {
+          "title": "bankkriser i Norge – Store norske leksikon",
+          "url": "https://snl.no/bankkriser_i_Norge"
+        },
+        {
+          "title": "fiat – Store norske leksikon",
+          "url": "https://snl.no/fiat"
+        }
+      ],
+      "cards": [
+        {
+          "id": "oko-penger-banker-hva-er-penger",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er det som gjør at noe kan fungere som penger?",
+          "answer": "At folk flest godtar det som betaling",
+          "distractors": [
+            "At det er laget av et kostbart metall",
+            "At staten har trykt det på papir",
+            "At det kan veksles mot gull i banken"
+          ],
+          "explain": "Saltbarrer og ulltepper har vært brukt til å måle verdi i ulike samfunn. Kontopengene våre er bare tall i en database, men de virker fordi alle regner med at neste person også tar imot dem.",
+          "hint": "I amerikanske fengsler har sigaretter fylt oppgaven."
+        },
+        {
+          "id": "oko-penger-banker-tillit",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Norske sedler kunne en gang løses inn i gull. Hva hviler verdien på i dag?",
+          "answer": "Tillit til at pengene beholder verdien",
+          "distractors": [
+            "Verdien av gullet i Norges Banks hvelv",
+            "Verdien av aksjene i Oljefondet",
+            "Prisen på papiret og trykkingen"
+          ],
+          "explain": "Penger uten slik dekning kalles fiatpenger. Det gamle systemet, gullstandarden, falt bort i Norge i 1931 under den store depresjonen. Nå er det sentralbanken som skal passe på at pengene ikke taper seg for fort.",
+          "hint": "Tenk på hvorfor kassereren i butikken tar imot seddelen."
+        },
+        {
+          "id": "oko-penger-banker-hovedoppgave",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er hovedoppgaven til en vanlig bank?",
+          "answer": "Å ta imot innskudd og gi lån",
+          "distractors": [
+            "Å utstede sedler og mynter",
+            "Å bestemme styringsrenten",
+            "Å kreve inn skatt for staten"
+          ],
+          "explain": "Banken tar også risikoen: Kan ikke låntakeren betale, er det banken som taper, ikke den som har spart. Ordet kommer av den italienske benken der pengevekslerne drev forretningene sine.",
+          "hint": "Tenk på hva kundene bruker den til: å spare og å kjøpe bolig."
+        },
+        {
+          "id": "oko-penger-banker-hvem-skaper",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvordan blir de fleste nye penger til i Norge?",
+          "answer": "Banker oppretter dem når de gir lån",
+          "distractors": [
+            "Norges Bank trykker dem som sedler",
+            "Staten lager dem for å dekke utgifter",
+            "Oljefondet veksler dem inn fra dollar"
+          ],
+          "explain": "Kunden får et nytt innskudd, og banken får et krav på kunden. Begge deler oppstår i samme øyeblikk. Derfor vokser pengemengden når folk og bedrifter låner mye.",
+          "hint": "Tenk på hva som dukker opp på kontoen til den som får boliglån."
+        },
+        {
+          "id": "oko-penger-banker-byttehandel",
+          "step": 2,
+          "type": "text",
+          "prompt": "En fisker gir fra seg tørrfisk og får korn igjen, uten at noen betaler med mynt. Hva kalles det?",
+          "answer": "Byttehandel",
+          "accept": [
+            "bytte",
+            "varebytte",
+            "byttehandelen",
+            "bytteøkonomi",
+            "naturalhandel"
+          ],
+          "explain": "Behovet for penger vokste da folk spesialiserte seg og ikke lenger laget alt de trengte selv. Med et felles betalingsmiddel kan fiskeren selge til én og kjøpe av en helt annen.",
+          "hint": "Ulempen er at begge må ha akkurat det den andre vil ha."
+        },
+        {
+          "id": "oko-penger-banker-gullstandard",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles pengesystemet som dominerte verden fra 1870-årene til 1914, der sedler kunne løses inn i edelt metall til fast kurs?",
+          "answer": "Gullstandard",
+          "accept": [
+            "gullstandarden",
+            "gullmyntfot",
+            "gullfot"
+          ],
+          "explain": "Systemet ga stabile valutakurser, men bandt hendene på myndighetene. I 1930-årene holdt flere sentralbanker renten høy for å forsvare kursen, og det gjorde den store depresjonen verre.",
+          "hint": "Norge og Storbritannia forlot det for godt i 1931."
+        },
+        {
+          "id": "oko-penger-banker-norges-bank",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken institusjon er alene om å utstede sedler her i landet?",
+          "answer": "Norges Bank",
+          "accept": [
+            "Noregs Bank",
+            "sentralbanken",
+            "Norges sentralbank"
+          ],
+          "explain": "De andre bankene har selv konto der og gjør opp seg imellom over den. I en krise kan den låne ut når ingen andre vil. Det kalles å være långiver i siste instans.",
+          "hint": "Den har også ansvaret for å forvalte Oljefondet."
+        },
+        {
+          "id": "oko-penger-banker-innskuddsgaranti",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hva er den viktigste hensikten med innskuddsgarantien?",
+          "answer": "Å hindre at frykt tømmer bankene for penger",
+          "distractors": [
+            "Å sørge for at alle får lån til bolig",
+            "Å gi alle sparere en god rente",
+            "Å dekke tapet til dem som eier aksjer i bankene"
+          ],
+          "explain": "Når sparepengene er trygge, trenger ingen å skynde seg til banken fordi andre gjør det. Den norske ordningen dekker inntil 2 millioner kroner per kunde i hver bank (2024).",
+          "hint": "Tenk på hva folk gjør når de hører et skremmende rykte."
+        },
+        {
+          "id": "oko-penger-banker-rykte",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvorfor et rykte kan være nok til å velte en bank.",
+          "answer": "Banken har lånt ut det meste av pengene for lang tid, mens kundene kan ta ut innskuddene når som helst. Tror mange at banken er i trøbbel, vil alle ha pengene ut samtidig. Banken får ikke lånene tilbake fort nok, og frykten blir til virkelighet.",
+          "checklist": [
+            "Utlånene er bundet i lang tid",
+            "Kundene kan ta ut pengene når som helst",
+            "Mange uttak samtidig gjør at banken går tom"
+          ],
+          "explain": "Frykten kan smitte til andre banker, og da får heller ikke friske bedrifter lån. Da Kristiania-krakket kom i 1899, måtte Norges Bank for første gang redde banker ved å låne dem penger.",
+          "hint": "Tenk på når banken får tilbake pengene sine, og når kundene kan kreve sine."
+        },
+        {
+          "id": "oko-penger-banker-grenser",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Bankene kan opprette penger med noen tastetrykk. Hvorfor kan de likevel ikke lage så mye de vil?",
+          "answer": "Rente, lånelyst og offentlige krav setter grenser",
+          "distractors": [
+            "Hver krone må dekkes av gull i hvelvet",
+            "Norges Bank må først trykke sedler for samme beløp",
+            "Stortinget vedtar hvor mye som kan lånes ut"
+          ],
+          "explain": "Høyere rente gjør lån dyrere, og færre vil låne. Bankene må dessuten ha nok egenkapital til å tåle tap. Derfor påvirker styringsrenten ikke bare prisen på lån, men også hvor mye penger som finnes.",
+          "hint": "Tenk på hva som kan få en kunde til å la være å låne."
+        },
+        {
+          "id": "oko-penger-banker-oppgaver",
+          "step": 3,
+          "type": "match",
+          "prompt": "Koble situasjonen med oppgaven pengene har.",
+          "pairs": [
+            {
+              "left": "Du betaler for et brød i butikken",
+              "right": "Byttemiddel"
+            },
+            {
+              "left": "Du sammenligner prisen på to sykler",
+              "right": "Verdimål"
+            },
+            {
+              "left": "Du legger av penger til en reise neste år",
+              "right": "Verdioppbevaring"
+            }
+          ],
+          "explain": "Når prisene stiger fort, svikter evnen til å lagre verdi først. Under svært høy inflasjon kan tilliten bli helt borte, og da har flere land måttet bytte valuta.",
+          "hint": "Én av situasjonene handler bare om å måle, uten at noen betaler."
+        },
+        {
+          "id": "oko-penger-banker-fiatpenger",
+          "step": 4,
+          "type": "text",
+          "prompt": "Hva er fagordet for penger som ikke kan løses inn i gull eller sølv?",
+          "answer": "Fiatpenger",
+          "accept": [
+            "fiat-penger",
+            "fiatvaluta",
+            "fiat",
+            "fiat penger"
+          ],
+          "explain": "Dagens penger er av denne typen. Det gir sentralbanken frihet til å handle i en krise, men også ansvar: Skapes det for mye penger, faller verdien.",
+          "hint": "Første del av ordet er latin og betyr «la det skje»."
+        },
+        {
+          "id": "oko-penger-banker-1816",
+          "step": 4,
+          "type": "year",
+          "prompt": "Hvilket år ble Norges Bank opprettet?",
+          "answer": "1816",
+          "explain": "Et land med egen grunnlov trengte også egne penger. For få ville kjøpe aksjer i banken, så startkapitalen ble krevd inn som en særskatt. Sølvskatten ble svært upopulær, og det tok 14 år før alt var betalt.",
+          "hint": "Det var to år etter at Norge ble løst fra Danmark."
+        }
+      ]
+    },
+    {
+      "id": "oko-inflasjon-rente",
+      "title": "Inflasjon, rente og sentralbanken",
+      "tier": 2,
+      "prerequisites": [
+        "oko-penger-banker",
+        "sam-okonomi"
+      ],
+      "summary": "Prisvekst kan starte på mange måter og bli selvforsterkende. Derfor har sentralbanken fått i oppgave å holde den lav, også når det koster.",
+      "lesson": [
+        "Inflasjon er at det samlede prisnivået stiger, ikke bare prisen på én vare. Den kan komme av at folk vil kjøpe mer enn det som produseres, av dyrere lønn og råvarer, eller av at kronen svekkes slik at varer fra utlandet koster mer. Forventninger teller også: Venter alle høyere priser, krever de mer i lønn og setter opp sine egne priser.",
+        "Svært høy prisvekst, hyperinflasjon, ødelegger tilliten til pengene. Den har ofte startet når stater dekket underskudd med nye penger, som i Tyskland i 1923. Det motsatte, deflasjon, er at prisnivået faller. Det skader også, for folk utsetter kjøp, og gjeld blir tyngre å bære. I 1970-årene kom stagflasjon: høy prisvekst og arbeidsledighet samtidig.",
+        "Trekker du prisveksten fra renten, får du realrenten, som viser hva sparing og lån egentlig gir og koster. I Norge setter regjeringen målet for pengepolitikken, mens Norges Bank setter renten uten å spørre regjeringen. Banken skal også bidra til at flest mulig er i jobb. Høyere rente demper prisene, men kan koste arbeidsplasser, så hensynene må veies mot hverandre."
+      ],
+      "keyPoints": [
+        "Inflasjon kan komme av høy etterspørsel, økte kostnader, svakere krone og forventninger.",
+        "Hyperinflasjon har ofte startet når stater dekket underskudd med nye penger.",
+        "Realrenten er renten når prisveksten er trukket fra.",
+        "Regjeringen setter målet, og Norges Bank setter renten.",
+        "Stagflasjonen i 1970-årene viste at prisvekst og arbeidsledighet kan være høye samtidig."
+      ],
+      "sources": [
+        {
+          "title": "inflasjon – Store norske leksikon",
+          "url": "https://snl.no/inflasjon"
+        },
+        {
+          "title": "Hvorfor bør inflasjonen være lav og stabil? – Norges Bank",
+          "url": "https://www.norges-bank.no/kort-forklart/inflasjon/hvorfor-bor-inflasjonen-vare-lav-og-stabilhvorfor-bor-inflasjonen-vare-lav-og-stabil/"
+        },
+        {
+          "title": "Hvordan oppstår inflasjon? – Norges Bank",
+          "url": "https://www.norges-bank.no/kort-forklart/inflasjon/hvordan-oppstar-inflasjon/"
+        },
+        {
+          "title": "Hvordan påvirker inflasjon deg? – Norges Bank",
+          "url": "https://www.norges-bank.no/kort-forklart/inflasjon/hvordan-pavirker-inflasjon-deg/"
+        },
+        {
+          "title": "hyperinflasjon – Store norske leksikon",
+          "url": "https://snl.no/hyperinflasjon"
+        },
+        {
+          "title": "deflasjon – Store norske leksikon",
+          "url": "https://snl.no/deflasjon"
+        },
+        {
+          "title": "stagflasjon – Store norske leksikon",
+          "url": "https://snl.no/stagflasjon"
+        },
+        {
+          "title": "Phillips-kurva – Store norske leksikon",
+          "url": "https://snl.no/Phillips-kurva"
+        },
+        {
+          "title": "pengepolitikk – Store norske leksikon",
+          "url": "https://snl.no/pengepolitikk"
+        },
+        {
+          "title": "inflasjonsmål – Store norske leksikon",
+          "url": "https://snl.no/inflasjonsm%C3%A5l"
+        },
+        {
+          "title": "styringsrente – Store norske leksikon",
+          "url": "https://snl.no/styringsrente"
+        },
+        {
+          "title": "Volcker’s Announcement of Anti-Inflation Measures – Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/essays/anti-inflation-measures"
+        }
+      ],
+      "cards": [
+        {
+          "id": "oko-inflasjon-rente-kaffe",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Kaffen blir dobbelt så dyr etter en dårlig avling, mens andre priser står stille. Hvorfor er ikke det inflasjon?",
+          "answer": "Inflasjon gjelder det samlede prisnivået",
+          "distractors": [
+            "Inflasjon gjelder bare varer laget i Norge",
+            "Inflasjon må vare i minst fem år",
+            "Inflasjon gjelder bare lønn og renter"
+          ],
+          "explain": "Enkeltpriser går opp og ned hele tiden og forteller hva det er knapphet på. Først når prisene stiger over hele linjen, taper pengene verdi.",
+          "hint": "Konsumprisindeksen måler en hel handlekurv, ikke én vare."
+        },
+        {
+          "id": "oko-inflasjon-rente-svak-krone",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvorfor kan en svakere krone øke prisveksten i Norge?",
+          "answer": "Varer fra utlandet blir dyrere i kroner",
+          "distractors": [
+            "Norske varer blir dyrere for utlendinger",
+            "Norges Bank må trykke flere sedler",
+            "Staten må øke tollen på det vi importerer"
+          ],
+          "explain": "Norge er en liten, åpen økonomi, så kronekursen merkes fort i butikken. Høyere rente kan styrke kronen, og det er en av måtene renten demper prisveksten på.",
+          "hint": "Tenk på hva en tysk bil koster her når euroen går opp."
+        },
+        {
+          "id": "oko-inflasjon-rente-ansvar",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvordan er ansvaret for pengepolitikken delt i Norge?",
+          "answer": "Regjeringen setter målet, Norges Bank setter renten",
+          "distractors": [
+            "Norges Bank setter målet, regjeringen setter renten",
+            "Stortinget vedtar renten etter råd fra bankene",
+            "LO og NHO avtaler renten med Norges Bank"
+          ],
+          "explain": "Slik har det ikke alltid vært. I de første tiårene etter krigen bestemte politikerne renten og holdt den lav. Først fra 1986 fikk Norges Bank ansvaret for å bruke den aktivt.",
+          "hint": "Den ene velger reisemålet, den andre holder rattet."
+        },
+        {
+          "id": "oko-inflasjon-rente-kjopekraft",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Banken gir 4 prosent rente, og prisene stiger 5 prosent. Hva har skjedd med det sparepengene kan kjøpe etter ett år?",
+          "answer": "Det har falt med om lag 1 prosent",
+          "distractors": [
+            "Det har økt med 4 prosent",
+            "Det har økt til sammen med om lag 9 prosent",
+            "Det er helt uendret"
+          ],
+          "explain": "Beløpet på kontoen har vokst, men rekker til mindre. For den som har gjeld, virker inflasjonen motsatt: Lånet står stille mens lønn og priser stiger, så det blir lettere å betale tilbake.",
+          "hint": "Trekk det ene tallet fra det andre."
+        },
+        {
+          "id": "oko-inflasjon-rente-deflasjon",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles det når prisnivået faller over tid?",
+          "answer": "Deflasjon",
+          "accept": [
+            "deflasjonen",
+            "negativ inflasjon"
+          ],
+          "explain": "I Norge var årene fra 1920 til 1933 preget av fallende priser og store økonomiske vansker. Den som hadde gjeld, måtte betale tilbake med penger som var blitt mer verdt.",
+          "hint": "Billigere varer høres fint ut, men utviklingen går gjerne sammen med nedgangstider."
+        },
+        {
+          "id": "oko-inflasjon-rente-hyperinflasjon",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hva har ofte satt i gang hyperinflasjon?",
+          "answer": "Staten har dekket underskudd med nye penger",
+          "distractors": [
+            "Fagforeninger har krevd kortere arbeidsdag",
+            "Sentralbanken har satt renten for høyt",
+            "Gode avlinger har fått matprisene til å falle"
+          ],
+          "explain": "Kommer det flere penger uten flere varer, stiger prisene. Venezuela fikk hyperinflasjon da oljeprisen falt i 2014 og regjeringen manglet inntektene den hadde regnet med.",
+          "hint": "Tenk på krig og tomme statskasser."
+        },
+        {
+          "id": "oko-inflasjon-rente-realrente",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles renten når prisveksten er trukket fra?",
+          "answer": "Realrente",
+          "accept": [
+            "realrenten",
+            "realrenta",
+            "reell rente"
+          ],
+          "explain": "Tallet i låneavtalen kalles den nominelle renten. En rente på 5 prosent er høy når prisene står stille, men lav når de stiger med 10 prosent. Derfor kan ikke renter fra ulike tider sammenlignes direkte.",
+          "hint": "Samme forstavelse brukes om lønn når prisveksten er trukket fra."
+        },
+        {
+          "id": "oko-inflasjon-rente-stagflasjon",
+          "step": 2,
+          "type": "text",
+          "prompt": "I 1970-årene steg prisene fort samtidig som produksjonen sto stille og mange manglet arbeid. Hva kalles denne kombinasjonen?",
+          "answer": "Stagflasjon",
+          "accept": [
+            "stagflasjonen"
+          ],
+          "explain": "Mange økonomer hadde trodd at man måtte velge mellom prisvekst og ledighet. Den antatte sammenhengen kalles Phillips-kurven. Høyere oljepriser i 1973 ga dyrere varer og mindre produksjon på samme tid.",
+          "hint": "Ordet er satt sammen av ett ord for stillstand og ett for prisvekst."
+        },
+        {
+          "id": "oko-inflasjon-rente-forventninger",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvordan forventninger om høy prisvekst kan bli en selvoppfyllende profeti.",
+          "answer": "Venter folk at prisene vil stige, krever de høyere lønn for å holde kjøpekraften oppe. Bedriftene får høyere kostnader og setter opp prisene. Da stiger prisene slik alle ventet, og runden kan starte på nytt.",
+          "checklist": [
+            "Lønnstakerne krever mer for å bevare kjøpekraften",
+            "Bedriftene dekker høyere kostnader med høyere priser",
+            "Prisveksten bekrefter det folk ventet"
+          ],
+          "explain": "Dette kalles en lønns- og prisspiral. Derfor er det så viktig for en sentralbank at folk tror på inflasjonsmålet: Stoler alle på at prisene vil stige lite, blir det lettere å få det til.",
+          "hint": "Tenk på hva både lønnstakere og bedrifter gjør når de venter dyrere tider."
+        },
+        {
+          "id": "oko-inflasjon-rente-avveining",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Prisene stiger fort samtidig som mange mister arbeidet. Hvorfor er rentebeslutningen da ekstra vanskelig?",
+          "answer": "Høyere rente demper prisene, men kan øke ledigheten",
+          "distractors": [
+            "Høyere rente øker både prisene og ledigheten",
+            "Lavere rente demper prisene, men øker ledigheten",
+            "Renten virker ikke på prisene så lenge ledigheten er høy"
+          ],
+          "explain": "USA valgte å prioritere prisene rundt 1980. Under sentralbanksjef Paul Volcker nådde renten 20 prosent. Inflasjonen falt, men landet fikk en dyp nedgang. Hva som er riktig rente til enhver tid, er ofte omstridt.",
+          "hint": "Tenk på hva dyre lån gjør med bedrifter som vil investere."
+        },
+        {
+          "id": "oko-inflasjon-rente-regimer",
+          "step": 3,
+          "type": "order",
+          "prompt": "Sett hendelsene i norsk pengehistorie i riktig rekkefølge.",
+          "items": [
+            {
+              "label": "Norges Bank blir opprettet",
+              "year": 1816
+            },
+            {
+              "label": "Norge forlater gullstandarden",
+              "year": 1931
+            },
+            {
+              "label": "Norges Bank får bruke renten aktivt",
+              "year": 1986
+            },
+            {
+              "label": "Norge innfører inflasjonsmål",
+              "year": 2001
+            }
+          ],
+          "explain": "Målet for pengepolitikken har skiftet: først gull, så fast valutakurs, og fra 2001 lav prisvekst. Hver overgang ga sentralbanken større rom til å vurdere hva økonomien tåler.",
+          "hint": "Så lenge pengene var bundet til gull, var det lite rom for å bruke renten."
+        },
+        {
+          "id": "oko-inflasjon-rente-2001",
+          "step": 4,
+          "type": "year",
+          "prompt": "Hvilket år fikk Norge et inflasjonsmål for pengepolitikken?",
+          "answer": "2001",
+          "explain": "New Zealand var først ute i begynnelsen av 1990-årene, og mange land fulgte etter. Det norske målet var først 2,5 prosent og ble senket til 2 prosent i 2018.",
+          "hint": "Handlingsregelen for bruk av oljepenger kom samme år."
+        },
+        {
+          "id": "oko-inflasjon-rente-phillips",
+          "step": 4,
+          "type": "text",
+          "prompt": "Hva heter kurven som viser at lav arbeidsledighet på kort sikt ofte følges av høyere prisvekst?",
+          "answer": "Phillips-kurven",
+          "accept": [
+            "Phillips",
+            "Phillipskurven",
+            "Phillips-kurva",
+            "Phillipskurva",
+            "Phillips kurven",
+            "Phillips-kurve"
+          ],
+          "explain": "Etter 1970-årene mente mange økonomer at sammenhengen forsvinner på lang sikt: Lønnstakerne venner seg til prisveksten og tar den med i lønnskravene. Da får landet høyere priser uten flere i arbeid.",
+          "hint": "Den er oppkalt etter en økonom som la fram tallene i 1958."
+        }
+      ]
+    },
+    {
+      "id": "oko-vekst",
+      "title": "Vekst, BNP og produktivitet",
+      "tier": 2,
+      "prerequisites": [
+        "sam-okonomi",
+        "vh-industrielle-revolusjon"
+      ],
+      "summary": "Jevn økonomisk vekst er et nytt fenomen i historien. Den har løftet svært mange ut av fattigdom, men måles med et tall som ikke fanger alt som betyr noe.",
+      "lesson": [
+        "Fram til rundt 1800 vokste økonomien langsomt og ujevnt i alle samfunn. Siden har først vestlige og deretter flere asiatiske land hatt høy og jevn vekst. Thomas Malthus hevdet i 1798 at befolkningen ville vokse raskere enn maten. I industrilandene gikk det annerledes: Både folketallet og levestandarden steg.",
+        "Vekst måles med BNP, verdien av det som produseres. For å fjerne virkningen av prisstigning regner økonomer i faste priser. For å sammenligne levestandard mellom land deler de på antall innbyggere. Den store økningen i vareproduksjonen på 1800- og 1900-tallet kom først og fremst av høyere produktivitet: Hver arbeidstime ga mer enn før. Maskiner og kunnskap, kalt realkapital og humankapital, gjorde det mulig.",
+        "I Kina falt antallet ekstremt fattige med nær 800 millioner på førti år, etter at landet fra 1978 åpnet for private bedrifter og utenlandske investeringer. Men BNP måler ikke alt. Ulønnet omsorg er ikke med, og tallet viser verken hvordan inntektene er fordelt, eller hva naturen taper. Om verden kan fortsette å vokse uten å ødelegge klima og miljø, er omstridt."
+      ],
+      "keyPoints": [
+        "Høy og jevn økonomisk vekst begynte først rundt 1800.",
+        "BNP i faste priser og per innbygger viser veksten bedre enn BNP i kroner.",
+        "Høyere produktivitet betyr at hver arbeidstime gir mer.",
+        "BNP måler produksjon, men utelater ulønnet arbeid, fordeling og skade på naturen.",
+        "Andelen ekstremt fattige i verden har falt kraftig siden 1990."
+      ],
+      "sources": [
+        {
+          "title": "økonomisk vekst – Store norske leksikon",
+          "url": "https://snl.no/%C3%B8konomisk_vekst"
+        },
+        {
+          "title": "produktivitet – Store norske leksikon",
+          "url": "https://snl.no/produktivitet"
+        },
+        {
+          "title": "bruttonasjonalprodukt – BNP – Store norske leksikon",
+          "url": "https://snl.no/bruttonasjonalprodukt_-_BNP"
+        },
+        {
+          "title": "Thomas Malthus – Store norske leksikon",
+          "url": "https://snl.no/Thomas_Malthus"
+        },
+        {
+          "title": "humankapital – Store norske leksikon",
+          "url": "https://snl.no/humankapital"
+        },
+        {
+          "title": "realkapital – Store norske leksikon",
+          "url": "https://snl.no/realkapital"
+        },
+        {
+          "title": "Økonomi og næringsliv i Kina – Store norske leksikon",
+          "url": "https://snl.no/%C3%98konomi_og_n%C3%A6ringsliv_i_Kina"
+        },
+        {
+          "title": "Lifting 800 Million People Out of Poverty – Verdensbanken",
+          "url": "https://www.worldbank.org/en/news/press-release/2022/04/01/lifting-800-million-people-out-of-poverty-new-report-looks-at-lessons-from-china-s-experience"
+        },
+        {
+          "title": "Was the global decline of extreme poverty only due to China? – Our World in Data",
+          "url": "https://ourworldindata.org/data-insights/was-the-global-decline-of-extreme-poverty-only-due-to-china"
+        },
+        {
+          "title": "frontfag – Store norske leksikon",
+          "url": "https://snl.no/frontfag"
+        },
+        {
+          "title": "fattigdom – Store norske leksikon",
+          "url": "https://snl.no/fattigdom"
+        }
+      ],
+      "cards": [
+        {
+          "id": "oko-vekst-nar",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Når begynte den høye og jevne økonomiske veksten vi er vant til i dag?",
+          "answer": "Rundt år 1800",
+          "distractors": [
+            "Rundt år 1500",
+            "Rundt år 1000",
+            "Rundt år 1945"
+          ],
+          "explain": "Før den tid var veksten lav og ujevn overalt. Etterpå fulgte både en kraftig befolkningsvekst, bedre levekår og store inngrep i naturen.",
+          "hint": "Tenk på når kull og maskiner begynte å erstatte muskler."
+        },
+        {
+          "id": "oko-vekst-faste-priser",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Et lands BNP er 6 prosent høyere i kroner enn i fjor, men prisene har også steget 6 prosent. Hva har skjedd med produksjonen?",
+          "answer": "Den er omtrent uendret",
+          "distractors": [
+            "Den har økt med 6 prosent",
+            "Den har økt med 12 prosent",
+            "Den har falt med 6 prosent"
+          ],
+          "explain": "Tallet i kroner kalles nominelt BNP, og tallet i faste priser kalles reelt BNP. Nyheter om vekst gjelder vanligvis det reelle, ellers ville inflasjon sett ut som framgang.",
+          "hint": "Tenk på en baker som selger like mange brød, men til høyere pris."
+        },
+        {
+          "id": "oko-vekst-produktivitet",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva betyr det at produktiviteten øker?",
+          "answer": "Hver arbeidstime gir mer enn før",
+          "distractors": [
+            "Folk arbeider flere timer enn før",
+            "Flere mennesker kommer i arbeid",
+            "Varene selges til en høyere pris"
+          ],
+          "explain": "Flere timer og flere arbeidere gir også mer produksjon, men der er det en grense. Døgnet har bare 24 timer. Bedre måter å arbeide på har ingen slik fast grense.",
+          "hint": "Det er forskjell på å jobbe mer og å få mer ut av jobben."
+        },
+        {
+          "id": "oko-vekst-utelatt",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er ikke med når BNP regnes ut?",
+          "answer": "Ulønnet omsorg og husarbeid hjemme",
+          "distractors": [
+            "Undervisning og pleie i offentlig sektor",
+            "Klipp hos frisøren på hjørnet",
+            "Konserter og kinoforestillinger"
+          ],
+          "explain": "Flyttes barnepasset fra hjemmet til barnehagen, øker BNP selv om like mange barn blir passet. Offentlige tjenester er med, men uten markedspris regnes de til det de koster å lage.",
+          "hint": "Tenk på arbeid ingen får betalt for."
+        },
+        {
+          "id": "oko-vekst-malthus",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken britisk økonom hevdet i 1798 at befolkningen ville vokse raskere enn matproduksjonen?",
+          "answer": "Thomas Malthus",
+          "accept": [
+            "Malthus",
+            "Robert Malthus",
+            "Thomas Robert Malthus"
+          ],
+          "explain": "Han mente at sult, sykdom og krig ville holde folketallet nede hvis ikke folk fikk færre barn. Han så ikke hvor mye mer jorden kunne gi. Tanken om at veksten møter en grense, lever videre i dagens klimadebatt.",
+          "hint": "Han var utdannet prest, og året etter reiste han i Norge og skrev dagbok."
+        },
+        {
+          "id": "oko-vekst-humankapital",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kaller økonomer kunnskapen og ferdighetene i en befolkning?",
+          "answer": "Humankapital",
+          "accept": [
+            "humankapitalen",
+            "menneskelig kapital"
+          ],
+          "explain": "Studier av fattige land peker på den som en viktig grunn til at noen land er blitt rike og andre ikke. Derfor regnes skolegang som en investering, ikke bare som en utgift.",
+          "hint": "Skole, opplæring og erfaring bygger den opp."
+        },
+        {
+          "id": "oko-vekst-per-innbygger",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hvorfor deler økonomer ofte BNP på antall innbyggere?",
+          "answer": "For å sammenligne levestandard mellom land",
+          "distractors": [
+            "For å vise hvor rettferdig pengene er fordelt",
+            "For å fjerne virkningen av prisstigning",
+            "For å trekke fra slitasje på maskiner"
+          ],
+          "explain": "Kina har verdens nest største økonomi, men også over en milliard mennesker å dele på. Gjennomsnittet skjuler likevel forskjeller: Et land kan ha høyt BNP per innbygger og mange fattige.",
+          "hint": "Tenk på et stort og et lite land der folk har det like bra."
+        },
+        {
+          "id": "oko-vekst-kina",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hvilken endring satte fart i Kinas økonomi fra 1978?",
+          "answer": "Landet åpnet for private og utenlandsk kapital",
+          "distractors": [
+            "Landet samlet bøndenes jord i store folkekommuner",
+            "Landet stengte grensene for vestlige varer",
+            "Staten overtok alle fabrikker og butikker"
+          ],
+          "explain": "Reformene kom etter Maos død i 1976. Millioner flyttet fra landsbygda til fabrikker i kystbyene. Fattigdommen falt, men forskjellene mellom kysten og innlandet økte.",
+          "hint": "Tenk på det motsatte av det Mao gjorde på 1950-tallet."
+        },
+        {
+          "id": "oko-vekst-bnp-svakhet",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvorfor BNP ikke alene kan vise hvor godt folk har det i et land.",
+          "answer": "BNP måler verdien av det som produseres. Ulønnet omsorg og frivillig arbeid er ikke med, og tallet viser ikke hvordan inntektene er fordelt. Det sier heller ikke noe om fritid eller om skade på natur og klima.",
+          "checklist": [
+            "Ulønnet arbeid er ikke med",
+            "Tallet viser ikke fordelingen",
+            "Fritid, natur eller klima fanges ikke opp"
+          ],
+          "explain": "Til og med en husbrann kan øke BNP, fordi brannvesen og helsepersonell rykker ut. Likevel har land med høyt BNP ofte også høy levealder og lav barnedødelighet, så tallet er langt fra verdiløst.",
+          "hint": "Tenk på hva som skjer uten betaling, og på hvem som får inntektene."
+        },
+        {
+          "id": "oko-vekst-lonn",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Hvordan kan timelønnen i et land stige mer enn prisene, tiår etter tiår?",
+          "answer": "Hver arbeidstime skaper stadig større verdi",
+          "distractors": [
+            "Sentralbanken trykker stadig flere penger",
+            "Bedriftene slutter helt å gå med overskudd",
+            "Bankene gir folk stadig større lån til forbruk"
+          ],
+          "explain": "På kort sikt kan lønnen vokse på bekostning av overskuddet, men ikke for alltid. Hvordan gevinsten deles mellom arbeidere og eiere, avgjøres også av lønnsforhandlinger.",
+          "hint": "Tenk på hva som må vokse for at det skal bli mer å dele."
+        },
+        {
+          "id": "oko-vekst-hva-oker",
+          "step": 3,
+          "type": "match",
+          "prompt": "Koble hendelsen med det som øker.",
+          "pairs": [
+            {
+              "left": "Flere tar fagbrev og høyere utdanning",
+              "right": "Humankapital"
+            },
+            {
+              "left": "En fabrikk kjøper nye maskiner",
+              "right": "Realkapital"
+            },
+            {
+              "left": "En arbeider lager flere sko i timen",
+              "right": "Produktivitet"
+            },
+            {
+              "left": "Varene blir dyrere, men det lages ikke flere",
+              "right": "Nominelt BNP"
+            }
+          ],
+          "explain": "De to første er investeringer som kan gi høyere produktivitet senere. Det siste gjør ingen rikere, og derfor må prisstigningen trekkes fra før man snakker om vekst.",
+          "hint": "Én av hendelsene ser ut som vekst, men er det ikke."
+        },
+        {
+          "id": "oko-vekst-fattigdom",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hvordan har andelen ekstremt fattige i verden utviklet seg fra 1990 til 2025?",
+          "answer": "Den har falt mye, både i og utenfor Kina",
+          "distractors": [
+            "Den har falt mye, men bare i Kina",
+            "Den har økt i de fleste deler av verden utenom Kina",
+            "Den har holdt seg omtrent uendret"
+          ],
+          "explain": "Utenfor Kina falt andelen fra 33 til 12 prosent. Framgangen har gått tregere etter 2020, og mange av dem som fortsatt er ekstremt fattige, bor i land med lite vekst, særlig i Afrika.",
+          "hint": "Framgangen er større enn mange tror, og den gjelder ikke bare ett land."
+        },
+        {
+          "id": "oko-vekst-offentlig",
+          "step": 4,
+          "type": "choice",
+          "prompt": "En offentlig skole selger ikke undervisningen sin. Hvordan regnes den likevel med i BNP?",
+          "answer": "Etter hva den koster å lage",
+          "distractors": [
+            "Etter hva foreldrene ville ha betalt",
+            "Etter hva private skoler tar betalt",
+            "Etter hvor gode karakterene blir"
+          ],
+          "explain": "Derfor viser ikke BNP om undervisningen blir bedre for de samme pengene. Blir læreren flinkere uten å få høyere lønn, står tallet stille.",
+          "hint": "Tenk på lønnen til læreren."
+        }
+      ]
+    },
+    {
+      "id": "oko-handel",
+      "title": "Handel og globalisering",
+      "tier": 2,
+      "prerequisites": [
+        "oko-knapphet"
+      ],
+      "summary": "Handel kan gjøre begge parter rikere, men ikke alle i hvert land. Derfor har striden om toll og frihandel vart i flere hundre år.",
+      "lesson": [
+        "Fra 1500- til 1700-tallet drev mange europeiske stater merkantilisme: De ville eksportere mye, importere lite og samle gull. Handel ble sett som et spill der den ene vinner det den andre taper. Adam Smith mente at begge kan tjene. David Ricardo viste i 1817 at det gjelder selv når ett land er best til alt. Hvert land tjener på å lage det det er forholdsvis best til. Det kalles komparative fortrinn.",
+        "Likevel har stater ofte beskyttet egne næringer med toll, en avgift som gjør importvarer dyrere. Det kalles proteksjonisme. Etter 1929 hevet mange land tollen, og verdenshandelen falt. Etter krigen ville landene unngå en ny runde. I 1947 ble 23 land, også Norge, enige om GATT-avtalen for å senke tollen. I 1995 tok Verdens handelsorganisasjon, WTO, over.",
+        "Containere, raskere kommunikasjon og Kinas åpning har bundet verden tettere sammen. Det kalles globalisering. Den ga billigere varer og bidro til vekst i mange fattige land, men en del industriarbeidere i rike land mistet jobben. Handel kan øke den samlede velstanden uten at alle tjener på den. Hvem som skal beskyttes, og hvordan taperne skal hjelpes, er politiske spørsmål."
+      ],
+      "keyPoints": [
+        "Merkantilistene ville ha eksportoverskudd og så handel som en kamp om en fast mengde rikdom.",
+        "Komparative fortrinn forklarer hvorfor handel kan lønne seg for begge parter.",
+        "Toll gjør importvarer dyrere og skjermer innenlandske produsenter.",
+        "GATT og WTO har senket tollen og gitt felles regler for verdenshandelen.",
+        "Handel kan øke den samlede velstanden, men noen grupper taper."
+      ],
+      "sources": [
+        {
+          "title": "merkantilismen – Store norske leksikon",
+          "url": "https://snl.no/merkantilismen"
+        },
+        {
+          "title": "handelsteori – Store norske leksikon",
+          "url": "https://snl.no/handelsteori"
+        },
+        {
+          "title": "David Ricardo – Store norske leksikon",
+          "url": "https://snl.no/David_Ricardo"
+        },
+        {
+          "title": "handelsbalanse – Store norske leksikon",
+          "url": "https://snl.no/handelsbalanse"
+        },
+        {
+          "title": "toll – Store norske leksikon",
+          "url": "https://snl.no/toll"
+        },
+        {
+          "title": "importvern – Store norske leksikon",
+          "url": "https://snl.no/importvern"
+        },
+        {
+          "title": "proteksjonisme – Store norske leksikon",
+          "url": "https://snl.no/proteksjonisme"
+        },
+        {
+          "title": "GATT – Store norske leksikon",
+          "url": "https://snl.no/GATT"
+        },
+        {
+          "title": "WTO – Verdens handelsorganisasjon – Store norske leksikon",
+          "url": "https://snl.no/WTO_-_Verdens_handelsorganisasjon"
+        },
+        {
+          "title": "globalisering – Store norske leksikon",
+          "url": "https://snl.no/globalisering"
+        },
+        {
+          "title": "IMF – Det internasjonale pengefondet – Store norske leksikon",
+          "url": "https://snl.no/IMF_-_Det_internasjonale_pengefondet"
+        },
+        {
+          "title": "Gjeldskrisen i Hellas – Store norske leksikon",
+          "url": "https://snl.no/Gjeldskrisen_i_Hellas"
+        },
+        {
+          "title": "den store depresjonen – Store norske leksikon",
+          "url": "https://snl.no/den_store_depresjonen"
+        },
+        {
+          "title": "container – Store norske leksikon",
+          "url": "https://snl.no/container"
+        },
+        {
+          "title": "How American leaders failed to help workers survive the «China Shock» – NPR",
+          "url": "https://www.npr.org/sections/money/2021/11/02/1050999300/how-american-leaders-failed-to-help-workers-survive-the-china-shock"
+        }
+      ],
+      "cards": [
+        {
+          "id": "oko-handel-merkantilisme",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva var målet i den økonomiske politikken som kalles merkantilisme?",
+          "answer": "Å eksportere mye, importere lite og samle gull",
+          "distractors": [
+            "Å fjerne tollen og la varene flyte fritt",
+            "Å gjøre landet uavhengig av gull og sølv",
+            "Å skaffe byene mest mulig billig mat fra utlandet"
+          ],
+          "explain": "Politikken gjorde kolonier ettertraktet, både for råvarene og som markeder. Svakheten var at ikke alle land kan ha overskudd samtidig: Det ett land selger, må et annet kjøpe.",
+          "hint": "Tenk på konger som målte makt i skattkammeret."
+        },
+        {
+          "id": "oko-handel-komparativt",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva var David Ricardos poeng med komparative fortrinn?",
+          "answer": "Land tjener på å lage det de er forholdsvis best til",
+          "distractors": [
+            "Bare det landet som er best til alt, tjener på handel",
+            "Land bør bare handle med land som er like rike",
+            "Land bør lage alt de trenger selv"
+          ],
+          "explain": "En kirurg som også skriver raskt på maskin, tjener likevel på å la en annen ta skrivearbeidet. Tiden er mer verdt i operasjonssalen. Det samme gjelder land.",
+          "hint": "Ordet «komparativ» betyr sammenlignende."
+        },
+        {
+          "id": "oko-handel-toll",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Et land innfører toll på importerte sko. Hvem tjener vanligvis på det?",
+          "answer": "Skofabrikkene i landet selv",
+          "distractors": [
+            "Skofabrikkene i utlandet",
+            "Kundene som kjøper sko",
+            "Butikkene som selger utenlandske sko"
+          ],
+          "explain": "Kundene betaler mer, og staten får inntekten. Fram til tidlig på 1900-tallet var toll den viktigste inntekten til den norske staten. I dag er andelen svært liten.",
+          "hint": "Tenk på hvem som får mindre konkurranse."
+        },
+        {
+          "id": "oko-handel-wto",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er hovedoppgaven til WTO, som avløste GATT?",
+          "answer": "Å lage felles regler for handel og løse tvister",
+          "distractors": [
+            "Å gi nødlån til land i betalingskrise",
+            "Å bestemme hva de ulike valutaene skal være verdt",
+            "Å dele ut bistand til de fattigste landene"
+          ],
+          "explain": "Lån til land som ikke klarer betalingene til utlandet, er oppgaven til Det internasjonale pengefondet, IMF. I WTO må medlemmene som regel være enige, og det gjør forhandlingene lange.",
+          "hint": "Tenk på hva to stater trenger når de krangler om toll."
+        },
+        {
+          "id": "oko-handel-proteksjonisme",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles politikk som skal skjerme egne næringer mot konkurranse fra utlandet?",
+          "answer": "Proteksjonisme",
+          "accept": [
+            "proteksjonismen",
+            "proteksjonistisk politikk",
+            "proteksjonistisk",
+            "handelsproteksjonisme"
+          ],
+          "explain": "De fleste land driver litt av begge deler. Norge har ingen toll på de fleste varer, men over 200 prosent på visse typer kjøtt og ost for å skjerme landbruket.",
+          "hint": "Det motsatte er frihandel."
+        },
+        {
+          "id": "oko-handel-ricardo",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken britisk økonom formulerte i 1817 prinsippet om komparative fortrinn?",
+          "answer": "David Ricardo",
+          "accept": [
+            "Ricardo"
+          ],
+          "explain": "Han satt også i Underhuset, der han kjempet mot tollen på korn. Han utviklet dessuten teorien om grunnrente, den ekstra inntekten fra knappe naturressurser.",
+          "hint": "Han tjente en formue på børsen før han fylte 30, og begynte så å skrive."
+        },
+        {
+          "id": "oko-handel-globalisering",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles det at verden blir tettere sammenvevd gjennom handel, reiser og kommunikasjon?",
+          "answer": "Globalisering",
+          "accept": [
+            "globaliseringen"
+          ],
+          "explain": "Forskere er uenige om når det begynte. Noen legger vekt på sjøveiene til Amerika og India rundt 1500, andre på 1800-tallet. Etter Sovjetunionens fall i 1991 ble nesten hele verden med.",
+          "hint": "Ordet er beslektet med navnet på en modell av jorda."
+        },
+        {
+          "id": "oko-handel-ost",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Norge har høy toll på utenlandsk ost. Forklar hvem som vinner og hvem som taper på det.",
+          "answer": "Norske bønder og meierier får mindre konkurranse og kan selge mer til høyere pris. Kundene betaler mer for osten, og utenlandske produsenter selger mindre.",
+          "checklist": [
+            "Norske produsenter får mindre konkurranse",
+            "Kundene betaler mer",
+            "Utenlandske produsenter selger mindre"
+          ],
+          "explain": "Tilhengere mener at egen matproduksjon gir arbeidsplasser og trygghet som er verdt prisen. Motstandere mener at maten bør lages der det er mest effektivt. Striden handler altså både om økonomi og om verdier.",
+          "hint": "Tenk på bøndene, kundene og produsentene i andre land."
+        },
+        {
+          "id": "oko-handel-kinasjokket",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Da Kina ble en stor eksportør, falt prisene på mange varer i USA. Hvorfor kom likevel mange amerikanere dårligere ut?",
+          "answer": "Tapte industrijobber rammet noen steder svært hardt",
+          "distractors": [
+            "Prisene i USA steg mer enn prisene i Kina",
+            "USA måtte slutte å selge varer til utlandet",
+            "Dollaren ble byttet ut i handelen med Asia"
+          ],
+          "explain": "Tre forskere anslo at handelen med Kina kostet rundt 1,5 million industrijobber fra 1990 til 2007. Mange økonomer hadde ventet at folk raskt fant nytt arbeid. Det gjorde de ofte ikke.",
+          "hint": "Tenk på småbyer som levde av én fabrikk."
+        },
+        {
+          "id": "oko-handel-overskudd",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Hvorfor kan ikke alle land ha overskudd i handelen med andre samtidig?",
+          "answer": "Ett lands eksport er et annet lands import",
+          "distractors": [
+            "Det finnes ikke nok gull til å betale",
+            "WTO forbyr land å ha overskudd",
+            "Rike land må etter avtale importere mer enn de selger"
+          ],
+          "explain": "Et underskudd er heller ikke alltid dårlig: Landet får flere varer enn det gir fra seg. Men det må betales, og finansieres det med lån, vokser gjelden.",
+          "hint": "Tenk på at hver handel har både en kjøper og en selger."
+        },
+        {
+          "id": "oko-handel-historie",
+          "step": 3,
+          "type": "order",
+          "prompt": "Sett hendelsene i handelens historie i riktig rekkefølge.",
+          "items": [
+            {
+              "label": "Adam Smith gir ut «Nasjonenes velstand»",
+              "year": 1776
+            },
+            {
+              "label": "Ricardo formulerer komparative fortrinn",
+              "year": 1817
+            },
+            {
+              "label": "USA hever tollen kraftig under depresjonen",
+              "year": 1930
+            },
+            {
+              "label": "GATT-avtalen blir inngått",
+              "year": 1947
+            },
+            {
+              "label": "WTO begynner sitt arbeid",
+              "year": 1995
+            }
+          ],
+          "explain": "Utviklingen har gått i bølger. Frihandelen sto sterkt i 1870-årene og svakt i 1930-årene, og fra 2018 økte tollen igjen i en handelskrig mellom USA og Kina.",
+          "hint": "Samarbeidet etter andre verdenskrig var et svar på tollmurene i mellomkrigstiden."
+        },
+        {
+          "id": "oko-handel-imf",
+          "step": 4,
+          "type": "text",
+          "prompt": "Hvilken organisasjon gir lån til land som ikke klarer betalingene til utlandet?",
+          "answer": "Det internasjonale pengefondet",
+          "accept": [
+            "IMF",
+            "Pengefondet",
+            "Det internasjonale valutafondet",
+            "Valutafondet"
+          ],
+          "explain": "Lånene følges ofte av krav om innstramminger. Da Hellas fikk lån fra 2010, falt underskuddet, men kuttene forsterket også nedgangen, og over 25 prosent ble arbeidsledige.",
+          "hint": "Den ble planlagt i Bretton Woods i 1944, sammen med Verdensbanken."
+        },
+        {
+          "id": "oko-handel-1995",
+          "step": 4,
+          "type": "year",
+          "prompt": "Hvilket år begynte Verdens handelsorganisasjon (WTO) sitt arbeid?",
+          "answer": "1995",
+          "explain": "GATT gjaldt bare varer. WTO omfatter også tjenester og rettigheter som patenter og varemerker. Kina ble medlem i 2001, midt i en periode da landets andel av verdens industrieksport økte fra 2 til 19 prosent (1991–2013).",
+          "hint": "Året før hadde Norge stemt nei til EU i en folkeavstemning."
+        }
+      ]
+    },
+    {
+      "id": "oko-kriser",
+      "title": "Kriser fra 1929 til 2008",
+      "tier": 3,
+      "prerequisites": [
+        "oko-inflasjon-rente",
+        "oko-handel",
+        "mh-mellomkrigstiden"
+      ],
+      "years": {
+        "from": 1929,
+        "to": 2009
+      },
+      "summary": "De store krisene har lært økonomene mye om bobler, banker og statens rolle, men de er fortsatt uenige om hva staten bør gjøre.",
+      "lesson": [
+        "Finanskriser følger ofte et mønster. I gode tider låner folk mye, og prisen på aksjer eller boliger stiger langt over det inntektene fra dem tilsier. Det kalles en boble. Når tilliten forsvinner, faller prisene. Folk sitter igjen med gjeld, bankene taper, og selv friske bedrifter får ikke lån.",
+        "Etter børskrakket i New York i 1929 falt produksjonen i USA med rundt 30 prosent på fire år, og i 1933 sto omtrent hver fjerde arbeider uten jobb. Høy rente, stramme budsjetter og økt toll gjorde det verre. Franklin D. Roosevelt svarte med reformprogrammet New Deal. John Maynard Keynes mente at staten må øke utgiftene når folk og bedrifter bruker for lite.",
+        "I 1970-årene kritiserte Milton Friedman og andre monetarister troen på at staten kan finstyre økonomien. De ville heller la pengemengden vokse jevnt. I 2008 førte tap på boliglån i USA til en ny finanskrise. Da satte sentralbanker renten ned mot null, stater reddet banker, og utgiftene økte. Hvor aktiv staten bør være, er økonomene fortsatt uenige om."
+      ],
+      "keyPoints": [
+        "En boble er når prisen stiger langt over det inntektene tilsier.",
+        "Høy rente, stramme budsjetter og toll forverret krisen i 1930-årene.",
+        "Keynes mente at staten må bruke mer når folk og bedrifter bruker for lite.",
+        "Friedman ville ha jevn vekst i pengemengden og advarte mot finstyring.",
+        "Finanskrisen i 2008 ble møtt med lav rente, redning av banker og økte utgifter."
+      ],
+      "sources": [
+        {
+          "title": "finanskrise – Store norske leksikon",
+          "url": "https://snl.no/finanskrise"
+        },
+        {
+          "title": "boble – finans – Store norske leksikon",
+          "url": "https://snl.no/boble_-_finans"
+        },
+        {
+          "title": "den store depresjonen – Store norske leksikon",
+          "url": "https://snl.no/den_store_depresjonen"
+        },
+        {
+          "title": "Wall Street-krakket i 1929 – Store norske leksikon",
+          "url": "https://snl.no/Wall_Street-krakket_i_1929"
+        },
+        {
+          "title": "New Deal – Store norske leksikon",
+          "url": "https://snl.no/New_Deal"
+        },
+        {
+          "title": "John Maynard Keynes – Store norske leksikon",
+          "url": "https://snl.no/John_Maynard_Keynes"
+        },
+        {
+          "title": "Milton Friedman – Store norske leksikon",
+          "url": "https://snl.no/Milton_Friedman"
+        },
+        {
+          "title": "monetarisme – Store norske leksikon",
+          "url": "https://snl.no/monetarisme"
+        },
+        {
+          "title": "Finanskrisen i 2008–2009 – Store norske leksikon",
+          "url": "https://snl.no/Finanskrisen_i_2008%E2%80%932009"
+        },
+        {
+          "title": "oljekrisen 1973–1974 – Store norske leksikon",
+          "url": "https://snl.no/oljekrisen_1973%E2%80%931974"
+        },
+        {
+          "title": "bankkriser i Norge – Store norske leksikon",
+          "url": "https://snl.no/bankkriser_i_Norge"
+        },
+        {
+          "title": "sentralbank – Store norske leksikon",
+          "url": "https://snl.no/sentralbank"
+        },
+        {
+          "title": "dotcom-boblen – Store norske leksikon",
+          "url": "https://snl.no/dotcom-boblen"
+        }
+      ],
+      "cards": [
+        {
+          "id": "oko-kriser-boble",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva mener økonomer med en boble?",
+          "answer": "Prisen ligger langt over det inntektene tilsier",
+          "distractors": [
+            "Prisen stiger fordi varen er blitt bedre",
+            "Prisene stiger like mye på alle varer",
+            "Prisen holdes kunstig lav av staten eller sentralbanken"
+          ],
+          "explain": "Tulipanløk i Nederland på 1600-tallet og internettselskaper rundt 2000 er kjente eksempler. Det er sjelden enighet om at noe er en boble før den har sprukket.",
+          "hint": "Den kan vokse lenge på forventninger alene."
+        },
+        {
+          "id": "oko-kriser-ledighet",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvor stor del av arbeidsstyrken i USA var uten arbeid på bunnen av den store depresjonen?",
+          "answer": "Omtrent hver fjerde",
+          "distractors": [
+            "Omtrent hver tiende",
+            "Omtrent hver tjuende",
+            "Omtrent annenhver"
+          ],
+          "explain": "Uten en trygd å falle tilbake på måtte familiene kutte i alt de kjøpte. Da mistet også andre jobben, og krisen drev seg selv nedover.",
+          "hint": "Andelen var mer enn dobbelt så høy som etter finanskrisen i 2008."
+        },
+        {
+          "id": "oko-kriser-keynes-rad",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva mente John Maynard Keynes at staten bør gjøre i dype nedgangstider?",
+          "answer": "Øke utgiftene for å holde folk i arbeid",
+          "distractors": [
+            "Spare til krisen har gått over",
+            "Senke lønningene helt til alle får seg jobb",
+            "Stenge grensene for utenlandske varer"
+          ],
+          "explain": "Én persons utgift er en annens inntekt. Når alle sparer samtidig, faller inntektene for alle. Kritikere har ment at han tok for lett på faren for inflasjon.",
+          "hint": "Tenk på hva som mangler når folk og bedrifter holder på pengene."
+        },
+        {
+          "id": "oko-kriser-start-2008",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvor begynte problemene som ble til finanskrisen i 2008?",
+          "answer": "I det amerikanske boligmarkedet",
+          "distractors": [
+            "I den greske statskassen",
+            "I den kinesiske eksportindustrien",
+            "I de norske sparebankene"
+          ],
+          "explain": "Usikre lån var pakket om og solgt videre til banker over hele verden, og ingen visste hvem som satt med tapene. Den greske gjeldskrisen kom i etterkant. Da renten nærmet seg null, kjøpte USAs sentralbank obligasjoner. Det kalles kvantitative lettelser.",
+          "hint": "Tenk på familier som hadde lånt mer enn de kunne betale."
+        },
+        {
+          "id": "oko-kriser-keynes",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken britisk økonom la grunnlaget for moderne makroøkonomi med et hovedverk om sysselsetting, rente og penger i 1936?",
+          "answer": "John Maynard Keynes",
+          "accept": [
+            "Keynes",
+            "Maynard Keynes",
+            "J.M. Keynes",
+            "John Keynes"
+          ],
+          "explain": "Tankene hans preget politikken i Vesten etter krigen. Staten skulle bremse i gode tider og gi gass i dårlige. Det kalles motkonjunkturpolitikk.",
+          "hint": "Etter første verdenskrig advarte han mot de harde kravene til Tyskland."
+        },
+        {
+          "id": "oko-kriser-friedman",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvem var den ledende monetaristen, som mente at pengemengden bør vokse jevnt?",
+          "answer": "Milton Friedman",
+          "accept": [
+            "Friedman"
+          ],
+          "explain": "Han mente at politikken virker med så lang og usikker forsinkelse at finstyring ofte treffer på feil tidspunkt. Monetaristene så dessuten på dårlig pengepolitikk som en viktig del av forklaringen på krisen i 1930-årene.",
+          "hint": "Han var professor i Chicago og inspirerte Thatcher og Reagan."
+        },
+        {
+          "id": "oko-kriser-new-deal",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva heter reformprogrammet Franklin D. Roosevelt innførte for å få USA ut av krisen i 1930-årene?",
+          "answer": "New Deal",
+          "accept": [
+            "The New Deal",
+            "Ny giv"
+          ],
+          "explain": "Staten satte i gang bygging av veier, broer og skoler og fikk strengere kontroll med bankene. Programmet ga den føderale staten en større rolle enn før.",
+          "hint": "Navnet betyr omtrent at kortene skal deles ut på nytt."
+        },
+        {
+          "id": "oko-kriser-verre",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvorfor politikken i de første årene etter 1929 gjorde krisen verre.",
+          "answer": "Flere sentralbanker holdt renten høy for å forsvare valutaen mot gull, og budsjettene ble strammet inn. Da falt forbruk og investeringer enda mer. Mange land hevet også tollen, slik at handelen mellom dem krympet.",
+          "checklist": [
+            "Renten ble holdt høy",
+            "Budsjettene ble strammet inn",
+            "Økt toll svekket handelen"
+          ],
+          "explain": "Norge forlot gullstandarden i 1931 og kunne senke renten. Landet slapp billigere unna enn de fleste industriland, målt i BNP. Krisen banet likevel vei for kriseforliket og en Arbeiderparti-regjering i 1935.",
+          "hint": "Tenk på renten, statsbudsjettene og handelen mellom land."
+        },
+        {
+          "id": "oko-kriser-norsk-bankkrise",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Hvorfor havnet store norske banker i krise rundt 1990?",
+          "answer": "Utlånene vokste kraftig etter at reguleringer ble fjernet",
+          "distractors": [
+            "Oljefondet trakk innskuddene sine ut da oljeprisen falt",
+            "Kundene flyttet pengene til svenske banker",
+            "EU krevde at norske banker ble lagt ned"
+          ],
+          "explain": "Bankene tapte 76 milliarder kroner fra 1987 til 1993. I 1991 og 1992 overtok staten aksjene i de tre største forretningsbankene. Mønsteret lignet det som skjedde i USA før 2008.",
+          "hint": "Tenk på hva som ble lettere å få i 1980-årene."
+        },
+        {
+          "id": "oko-kriser-okonomer",
+          "step": 3,
+          "type": "match",
+          "prompt": "Koble økonomen med tanken.",
+          "pairs": [
+            {
+              "left": "Adam Smith",
+              "right": "Arbeidsdeling og konkurranse skaper velstand"
+            },
+            {
+              "left": "David Ricardo",
+              "right": "Handel lønner seg selv når ett land er best til alt"
+            },
+            {
+              "left": "John Maynard Keynes",
+              "right": "Staten må øke etterspørselen i nedgangstider"
+            },
+            {
+              "left": "Milton Friedman",
+              "right": "Pengemengden bør vokse i jevnt tempo"
+            }
+          ],
+          "explain": "De svarte på hver sin tids problem: fabrikkenes gjennombrudd, striden om korntoll, massearbeidsledigheten og inflasjonen i 1970-årene. Derfor kan flere av dem ha rett i ulike situasjoner.",
+          "hint": "Én av dem skrev hovedverket sitt under 1930-årenes arbeidsledighet."
+        },
+        {
+          "id": "oko-kriser-rekkefolge",
+          "step": 3,
+          "type": "order",
+          "prompt": "Sett krisene og svarene på dem i riktig rekkefølge.",
+          "items": [
+            {
+              "label": "Børskrakket i New York",
+              "year": 1929
+            },
+            {
+              "label": "New Deal starter i USA",
+              "year": 1933
+            },
+            {
+              "label": "Arabiske land bruker oljen som våpen",
+              "year": 1973
+            },
+            {
+              "label": "Lehman Brothers går konkurs",
+              "year": 2008
+            }
+          ],
+          "explain": "Hver krise endret økonomenes syn. Depresjonen styrket troen på staten, 1970-årene svekket den, og i 2008 grep statene igjen kraftig inn.",
+          "hint": "Oljekrisen kom mellom de to store sammenbruddene i finansmarkedene."
+        },
+        {
+          "id": "oko-kriser-kvantitative",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hva gikk de kvantitative lettelsene etter 2008 ut på?",
+          "answer": "Sentralbanken kjøpte obligasjoner for å senke renter",
+          "distractors": [
+            "Staten slettet boliggjelden til familier uten arbeid",
+            "Bankene slapp å betale skatt i krisen",
+            "Regjeringen senket momsen på dagligvarer"
+          ],
+          "explain": "Styringsrenten virker mest på korte lån. Ved å kjøpe obligasjoner kunne sentralbanken også holde langsiktige lån billige. Både USA og EU brukte virkemiddelet i stort omfang.",
+          "hint": "Styringsrenten var nesten null, så det trengtes et annet virkemiddel."
+        },
+        {
+          "id": "oko-kriser-1929",
+          "step": 4,
+          "type": "year",
+          "prompt": "Hvilket år kom børskrakket på Wall Street?",
+          "answer": "1929",
+          "explain": "Aksjekursene ble nesten halvert på noen få dager i oktober. Bare rundt én prosent av amerikanerne eide aksjer, men følgene nådde alle da lån og investeringer stoppet opp.",
+          "hint": "Roosevelt vant presidentvalget tre år senere, mye på grunn av følgene."
+        }
+      ]
+    },
+    {
+      "id": "oko-ulikhet-velferd",
+      "title": "Ulikhet, skatt og velferd",
+      "tier": 2,
+      "prerequisites": [
+        "sam-okonomi"
+      ],
+      "summary": "Hvor store forskjellene blir, avhenger av lønn, eierskap, skatt og velferdsordninger. Hvor store de bør være, er et politisk spørsmål.",
+      "lesson": [
+        "Inntekt er det du tjener, mens formue er det du eier, minus gjeld. Formue er langt skjevere fordelt enn inntekt, også i Norge. Ulikhet måles ofte med Gini-koeffisienten. Den er 0 når alle har like mye, og 1 når én har alt. Norge er blant landene med jevnest fordeling av inntekt. Den franske økonomen Thomas Piketty har fått mange til å diskutere hvorfor formuer samler seg på få hender.",
+        "Skatt betaler for skoler, sykehus, veier og forsvar. Merverdiavgiften legges på det meste vi kjøper, med samme sats for alle kunder. Skatt på lønn er derimot progressiv. Marginalskatten er skatten på den neste kronen du tjener. Passerer lønnen en grense, er det bare beløpet over grensen som får høyere sats. Skatt kan også endre hva folk gjør, og det må veies mot det pengene brukes til.",
+        "Den norske velferdsstaten er i stor grad universell: Alle har samme rett til skole og helsehjelp, uansett inntekt. I USA er de offentlige ordningene mest rettet mot eldre og de fattigste. Lønnsforhandlinger der fagforeninger og arbeidsgivere samordner seg, bidrar også til små forskjeller i Norge. Hvor mye staten bør jevne ut, er både et faglig og et politisk stridsspørsmål."
+      ],
+      "keyPoints": [
+        "Formue er langt skjevere fordelt enn inntekt.",
+        "Gini-koeffisienten måler ulikhet på en skala fra 0 til 1.",
+        "Marginalskatten gjelder bare den neste kronen, ikke hele lønnen.",
+        "Universelle ordninger gjelder alle, uansett inntekt.",
+        "Skatt, velferd og samordnede lønnsforhandlinger holder forskjellene i Norge små."
+      ],
+      "sources": [
+        {
+          "title": "økonomisk ulikhet – Store norske leksikon",
+          "url": "https://snl.no/%C3%B8konomisk_ulikhet"
+        },
+        {
+          "title": "inntektsfordeling – Store norske leksikon",
+          "url": "https://snl.no/inntektsfordeling"
+        },
+        {
+          "title": "formuesskatt – Store norske leksikon",
+          "url": "https://snl.no/formuesskatt"
+        },
+        {
+          "title": "skatt – Store norske leksikon",
+          "url": "https://snl.no/skatt"
+        },
+        {
+          "title": "merverdiavgift – Store norske leksikon",
+          "url": "https://snl.no/merverdiavgift"
+        },
+        {
+          "title": "velferdsstat – Store norske leksikon",
+          "url": "https://snl.no/velferdsstat"
+        },
+        {
+          "title": "Thomas Piketty – Store norske leksikon",
+          "url": "https://snl.no/Thomas_Piketty"
+        },
+        {
+          "title": "Inntekt og formue for husholdninger – Statistisk sentralbyrå",
+          "url": "https://www.ssb.no/inntekt-og-forbruk/inntekt-og-formue/statistikk/inntekts-og-formuesstatistikk-for-husholdninger"
+        }
+      ],
+      "cards": [
+        {
+          "id": "oko-ulikhet-velferd-formue",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er forskjellen på inntekt og formue?",
+          "answer": "Inntekt er det du tjener, formue det du eier",
+          "distractors": [
+            "Inntekt er før skatt, formue er etter skatt",
+            "Inntekt er lønn, formue er pensjoner og trygder",
+            "Inntekt er privat, formue eies i fellesskap"
+          ],
+          "explain": "I Norge eier den rikeste tidelen omtrent halvparten av den samlede formuen, mens inntektene er mye jevnere fordelt. En pensjonist i nedbetalt hus kan ha lav inntekt og stor formue.",
+          "hint": "Det ene måles over et år, det andre på et bestemt tidspunkt."
+        },
+        {
+          "id": "oko-ulikhet-velferd-gini-null",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva ville det betydd om Gini-koeffisienten for inntekt i et land var 0?",
+          "answer": "Alle hadde nøyaktig like høy inntekt",
+          "distractors": [
+            "Ingen i landet hadde noen inntekt",
+            "Én person hadde all inntekten",
+            "Halvparten hadde for lav inntekt til å klare seg"
+          ],
+          "explain": "Ingen land er i nærheten av det. Norge lå på rundt 0,25 i 2024 ifølge SSB, mens Sør-Afrika ligger over 0,6. Slike tall kan regnes ut på litt ulike måter, så bare tall fra samme kilde bør sammenlignes.",
+          "hint": "Tallet måler ulikhet, ikke rikdom."
+        },
+        {
+          "id": "oko-ulikhet-velferd-skattetrinn",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Lønnen din passerer en grense for høyere skatt. Hva skjer?",
+          "answer": "Bare beløpet over grensen får høyere sats",
+          "distractors": [
+            "Hele lønnen får den høyere satsen",
+            "Du sitter igjen med mindre enn før",
+            "Beløpet under grensen blir samtidig skattefritt"
+          ],
+          "explain": "Mange tror at en lønnsøkning kan straffe seg fordi all inntekten havner på et høyere trinn. Slik virker ikke trinnskatten.",
+          "hint": "Tenk på en trapp: Du løfter ikke de trinnene du alt har gått."
+        },
+        {
+          "id": "oko-ulikhet-velferd-universell",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva kjennetegner en universell velferdsordning?",
+          "answer": "Alle har rett til den, uansett inntekt",
+          "distractors": [
+            "Bare de med lav inntekt har rett til den",
+            "Alle land i verden er pålagt å ha den",
+            "De som bruker den, betaler hele kostnaden"
+          ],
+          "explain": "Når også de med høy lønn bruker skolen og sykehuset, blir flere villige til å betale skatt for dem. Motstykket er behovsprøvde ordninger, som bare gis under en inntektsgrense.",
+          "hint": "Tenk på hvem som får barnetrygd."
+        },
+        {
+          "id": "oko-ulikhet-velferd-gini",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva heter tallet mellom 0 og 1 som oftest brukes til å måle hvor ulikt inntekten er fordelt i et land?",
+          "answer": "Gini-koeffisienten",
+          "accept": [
+            "Gini",
+            "Gini-koeffisient",
+            "ginikoeffisienten",
+            "ginikoeffisient",
+            "Gini-indeksen",
+            "giniindeksen"
+          ],
+          "explain": "Tallet sier ikke hvor forskjellene ligger. To land kan ha samme tall, selv om det ene har mange fattige og det andre noen få svært rike.",
+          "hint": "Statistisk sentralbyrå publiserer det for Norge hvert år."
+        },
+        {
+          "id": "oko-ulikhet-velferd-moms",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva heter skatten som butikken legger på varene og krever inn for staten?",
+          "answer": "Merverdiavgift",
+          "accept": [
+            "merverdiavgiften",
+            "moms",
+            "momsen",
+            "mva",
+            "mva."
+          ],
+          "explain": "Avgiften kom i 1970. Den som har lite og bruker alt, betaler en større del av inntekten sin i slik skatt enn den som kan spare. Mat har lavere sats enn de fleste andre varer.",
+          "hint": "Til daglig brukes en kortform på fire bokstaver."
+        },
+        {
+          "id": "oko-ulikhet-velferd-marginalskatt",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles skatten på den neste kronen du tjener?",
+          "answer": "Marginalskatt",
+          "accept": [
+            "marginalskatten",
+            "marginal skatt",
+            "marginalskattesats",
+            "marginalskattesatsen"
+          ],
+          "explain": "Den er viktig når folk vurderer å jobbe litt mer, fordi den avgjør hvor mye av overtiden de får beholde. Gjennomsnittsskatten viser derimot hvor stor del av hele inntekten som går til skatt.",
+          "hint": "Første del av ordet er beslektet med margen på et ark: det som ligger ytterst."
+        },
+        {
+          "id": "oko-ulikhet-velferd-usa",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hva skiller den norske velferdsstaten mest fra den amerikanske?",
+          "answer": "Flere ordninger omfatter hele befolkningen",
+          "distractors": [
+            "Færre tjenester betales over skatten",
+            "Hjelpen går først og fremst til de fattigste",
+            "Arbeidsgiverne betaler for sykehusene"
+          ],
+          "explain": "USA har ingen offentlig helseforsikring som dekker alle, så mange er forsikret gjennom jobben. Tyskland og Frankrike har en tredje modell, der ytelsene er nært knyttet til arbeid og innbetalinger.",
+          "hint": "Tenk på hvem som har rett til behandling på et offentlig sykehus."
+        },
+        {
+          "id": "oko-ulikhet-velferd-utjevning",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvordan skatt og velferdstjenester til sammen jevner ut forskjeller.",
+          "answer": "De som tjener mest, betaler mest i skatt. Pengene går til skole, helse og trygder som alle kan ha nytte av. De med lav inntekt får derfor igjen mer enn de betaler inn, og forskjellene blir mindre.",
+          "checklist": [
+            "De som tjener mest, betaler mest",
+            "Tjenestene er omtrent like for alle",
+            "De med lav inntekt får mer igjen enn de betaler"
+          ],
+          "explain": "I Norge regnes samordnede lønnsforhandlinger og velferdsgoder ofte som enda viktigere for utjevningen enn at skatten er progressiv.",
+          "hint": "Tenk på hvem som betaler inn, og hvem som får noe tilbake."
+        },
+        {
+          "id": "oko-ulikhet-velferd-formuesskatt",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Hvorfor er økonomer uenige om formuesskatten?",
+          "answer": "Den jevner ut, men kan svekke sparing og investering",
+          "distractors": [
+            "Den rammer mest dem som ikke eier noe",
+            "Den gir staten større inntekter enn alle andre skatter",
+            "Den finnes i alle andre land i Europa"
+          ],
+          "explain": "Tilhengere viser til at den utgjør over halvparten av skatten til den rikeste prosenten. Motstandere mener den tapper bedrifter og får rike til å flytte. Norge er ett av få land i Europa som fortsatt har den.",
+          "hint": "Tenk på både fordeling og på pengene bedriftene trenger."
+        },
+        {
+          "id": "oko-ulikhet-velferd-typer",
+          "step": 3,
+          "type": "match",
+          "prompt": "Koble ordningen med typen.",
+          "pairs": [
+            {
+              "left": "Høyere sats på høy lønn enn på lav",
+              "right": "Progressiv skatt"
+            },
+            {
+              "left": "Samme prosent på alt du kjøper av klær",
+              "right": "Flat skatt"
+            },
+            {
+              "left": "Avgift på utslipp av CO₂",
+              "right": "Skatt som skal endre atferd"
+            },
+            {
+              "left": "Penger til alle familier med barn",
+              "right": "Universell ytelse"
+            }
+          ],
+          "explain": "En stat bruker gjerne alle typene samtidig, fordi de har ulike formål: å jevne ut, å skaffe inntekter, å styre atferd og å gi trygghet.",
+          "hint": "Én av ordningene er penger ut fra staten, ikke inn."
+        },
+        {
+          "id": "oko-ulikhet-velferd-piketty",
+          "step": 4,
+          "type": "text",
+          "prompt": "Hvilken fransk økonom skrev bestselgeren «Kapitalen i det 21. århundre» om ulikhet?",
+          "answer": "Thomas Piketty",
+          "accept": [
+            "Piketty"
+          ],
+          "explain": "Han samlet tall for rundt 150 år og hevdet at formuer vokser raskere enn økonomien når avkastningen på kapital er høyere enn veksten. Nedgangen i ulikhet på midten av 1900-tallet forklarte han med verdenskrigene og depresjonen.",
+          "hint": "Tittelen på boken spiller på hovedverket til Karl Marx."
+        },
+        {
+          "id": "oko-ulikhet-velferd-piketty-tese",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hva mener Thomas Piketty vil få ulikheten til å øke over tid?",
+          "answer": "Formuer som vokser raskere enn økonomien",
+          "distractors": [
+            "Fagforeninger som får for stor makt over lønnen",
+            "Skoler som koster staten for mye",
+            "Innbyggere som får for få barn"
+          ],
+          "explain": "Han vil møte utviklingen med progressiv skatt på formue og arv. Andre økonomer bestrider konklusjonen, så dette er en teori under debatt og ikke et avgjort spørsmål.",
+          "hint": "Tenk på forholdet mellom avkastning og vekst."
+        }
+      ]
+    },
+    {
+      "id": "oko-norge",
+      "title": "Norsk økonomi og Oljefondet",
+      "tier": 3,
+      "prerequisites": [
+        "nh-oljealderen",
+        "oko-handel"
+      ],
+      "summary": "Norge har gjort en midlertidig oljeinntekt til en varig formue, men det er arbeidet folk gjør, som bærer velferden på lang sikt.",
+      "lesson": [
+        "Norge er en liten, åpen økonomi som lenge har solgt råvarer: tørrfisk, trelast, metaller og siden 1970-årene olje og gass. En knapp naturressurs gir eieren en ekstra inntekt, kalt grunnrente. Norske myndigheter mener at den tilhører fellesskapet. Staten får derfor det meste av oljeinntektene gjennom særskatt og egne eierandeler i feltene.",
+        "Slike inntekter kan også skade. Etter store gassfunn i Nederland ble valutaen sterk, og industrien stagnerte. Det kalles hollandsk syke. Norge satte derfor pengene i et fond som bare investerer i utlandet, og bruker dem langsomt. Slik blir en midlertidig inntekt til en varig. I dag kommer det meste av fondets verdi fra avkastning, ikke fra innbetalinger.",
+        "Lønnsoppgjørene følger frontfagsmodellen: Industrien som konkurrerer med utlandet, forhandler først, og resten av arbeidslivet retter seg etter resultatet. Da vokser ikke lønningene fra det eksporten tåler. På lang sikt er det likevel ikke oljen som bærer velferden. Verdien av arbeidet innbyggerne gjør, er den klart største delen av nasjonalformuen."
+      ],
+      "keyPoints": [
+        "Grunnrente er ekstra inntekt fra en knapp naturressurs.",
+        "Hollandsk syke er at en ressursnæring svekker industri som konkurrerer med utlandet.",
+        "Oljefondet gjør en midlertidig inntekt til en varig inntekt.",
+        "Frontfaget setter rammen for lønnsveksten i resten av arbeidslivet.",
+        "Arbeidskraften er den største delen av Norges nasjonalformue."
+      ],
+      "sources": [
+        {
+          "title": "hollandsk syke – Store norske leksikon",
+          "url": "https://snl.no/hollandsk_syke"
+        },
+        {
+          "title": "grunnrente – Store norske leksikon",
+          "url": "https://snl.no/grunnrente"
+        },
+        {
+          "title": "grunnrenteskatt – Store norske leksikon",
+          "url": "https://snl.no/grunnrenteskatt"
+        },
+        {
+          "title": "Statens inntekter – Norskpetroleum.no",
+          "url": "https://www.norskpetroleum.no/okonomi/statens-inntekter/"
+        },
+        {
+          "title": "Forvaltning av inntektene – Norskpetroleum.no",
+          "url": "https://www.norskpetroleum.no/okonomi/forvaltning-av-inntektene/"
+        },
+        {
+          "title": "Oljefondet kort fortalt – Norges Bank Investment Management",
+          "url": "https://www.nbim.no/no/om-oss/om-oljefondet/"
+        },
+        {
+          "title": "Oljeinntektene og bruken av dem – regjeringen.no",
+          "url": "https://www.regjeringen.no/no/tema/okonomi-og-budsjett/norsk_okonomi/bruk-av-oljepenger-/id449281/"
+        },
+        {
+          "title": "Statens pensjonsfond utland – Store norske leksikon",
+          "url": "https://snl.no/Statens_pensjonsfond_utland"
+        },
+        {
+          "title": "handlingsregelen – Store norske leksikon",
+          "url": "https://snl.no/handlingsregelen"
+        },
+        {
+          "title": "frontfag – Store norske leksikon",
+          "url": "https://snl.no/frontfag"
+        },
+        {
+          "title": "Norges utenrikshandel – Store norske leksikon",
+          "url": "https://snl.no/Norges_utenrikshandel"
+        }
+      ],
+      "cards": [
+        {
+          "id": "oko-norge-hollandsk",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er faren ved det økonomer kaller hollandsk syke?",
+          "answer": "Industri som konkurrerer med utlandet, trenges ut",
+          "distractors": [
+            "Landet slipper opp for folk som vil arbeide i gruver",
+            "Staten tar for lite betalt for råvarene sine",
+            "Forurensning fra oljen ødelegger jordbruket"
+          ],
+          "explain": "Navnet kom i 1977, etter erfaringene med gassen fra Groningen. Når ressursen tar slutt, kan det være vanskelig å bygge opp igjen det som er lagt ned. Noen økonomer mener likevel at omstillingen er naturlig, og ikke en sykdom.",
+          "hint": "Tenk på hva som skjer med lønninger og valuta når pengene strømmer inn."
+        },
+        {
+          "id": "oko-norge-avkastning",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvor kommer det meste av verdien i Oljefondet fra i dag?",
+          "answer": "Avkastning på investeringene",
+          "distractors": [
+            "Innbetalinger fra olje og gass",
+            "Skatt fra vanlige lønnstakere",
+            "Lån fra andre lands banker"
+          ],
+          "explain": "Fondet fikk de første pengene i 1996. Ved utgangen av 2025 hadde det tjent mer enn dobbelt så mye på aksjer og andre investeringer som det hadde fått inn fra petroleum, etter uttak til statsbudsjettet.",
+          "hint": "Fondet eier små deler av tusenvis av selskaper."
+        },
+        {
+          "id": "oko-norge-nasjonalformue",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er den største delen av Norges nasjonalformue?",
+          "answer": "Arbeidet innbyggerne kan utføre",
+          "distractors": [
+            "Aksjene og eiendommene i Oljefondet",
+            "Olje og gass under havbunnen",
+            "Bygninger, veier og maskiner"
+          ],
+          "explain": "Finansdepartementet anslo i 2026 at arbeidsinnsatsen utgjør 65 prosent og oljen og gassen i bakken om lag 2 prosent. Japan og Sveits er blitt rike uten store naturressurser.",
+          "hint": "Den største delen ligger verken i en bank eller under havet."
+        },
+        {
+          "id": "oko-norge-forst",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvorfor forhandler industrien som selger til utlandet, først i de norske lønnsoppgjørene?",
+          "answer": "For at lønnsveksten ikke skal skade eksporten",
+          "distractors": [
+            "Fordi den har flest ansatte av alle næringer i landet",
+            "Fordi den har de laveste lønningene",
+            "Fordi Stortinget har bestemt det i lov"
+          ],
+          "explain": "En frisør kan legge høyere lønn på prisen, men en fabrikk som selger til utlandet, taper kunder hvis den gjør det samme. Tanken ble utviklet i 1960-årene av økonomen Odd Aukrust og andre.",
+          "hint": "Disse bedriftene kan ikke bare sette opp prisene når kostnadene stiger."
+        },
+        {
+          "id": "oko-norge-grunnrente",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles den ekstra inntekten en eier får fordi en naturressurs er knapp?",
+          "answer": "Grunnrente",
+          "accept": [
+            "grunnrenten",
+            "grunnrenta",
+            "ressursrente",
+            "ressursrenten"
+          ],
+          "explain": "Fjorder, fosser og oljefelt kan ikke flyttes eller lages på nytt. Derfor kan ekstrainntekten skattlegges uten at ressursen forsvinner. Norge har slik skatt på olje, vannkraft, vindkraft og havbruk.",
+          "hint": "Ordet ble først brukt om inntekter fra å eie jord."
+        },
+        {
+          "id": "oko-norge-statens-andel",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hvordan får staten det meste av inntektene fra olje og gass på norsk sokkel?",
+          "answer": "Gjennom særskatt og egne eierandeler",
+          "distractors": [
+            "Gjennom toll på oljen som eksporteres",
+            "Gjennom avgifter på bensin og diesel",
+            "Gjennom salg av aksjene i Equinor"
+          ],
+          "explain": "Oljeselskapene betaler vanlig selskapsskatt og særskatt, til sammen 78 prosent av overskuddet. Som medeier i mange felt betaler staten sin del av investeringene og får sin del av inntektene.",
+          "hint": "Staten er både skatteinnkrever og deltaker."
+        },
+        {
+          "id": "oko-norge-frontfag",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles de tariffområdene som forhandler først og setter normen for resten av lønnsoppgjøret?",
+          "answer": "Frontfag",
+          "accept": [
+            "frontfaget",
+            "frontfagene",
+            "frontfagsmodellen"
+          ],
+          "explain": "Alle de store organisasjonene i arbeidslivet slutter opp om modellen, men de diskuterer hvordan den skal brukes. Deler av lønnen forhandles lokalt senere på året, så den samlede lønnsveksten er ikke kjent når normen settes.",
+          "hint": "Første del av ordet brukes også om den fremste linjen i en krig."
+        },
+        {
+          "id": "oko-norge-varig",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hva er hovedtanken bak å plassere oljeinntektene i et fond i stedet for å bruke dem med en gang?",
+          "answer": "Å gjøre en midlertidig inntekt varig",
+          "distractors": [
+            "Å betale ned statsgjelden så fort som mulig",
+            "Å holde bensinprisen i Norge nede",
+            "Å gi hver innbygger en årlig utbetaling"
+          ],
+          "explain": "Oljen er allerede en formue mens den ligger i bakken. Når den selges, byttes den mot aksjer, obligasjoner og eiendom som kan gi inntekter lenge etter at feltene er tomme.",
+          "hint": "Feltene i Nordsjøen blir en dag tomme."
+        },
+        {
+          "id": "oko-norge-skade",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvordan store oljeinntekter kan skade annen industri i samme land.",
+          "answer": "Når pengene brukes hjemme, øker etterspørselen, og lønninger og priser stiger. Oljenæringen trekker også til seg folk og kapital, og valutaen kan bli sterkere. Da blir varene fra annen eksportindustri for dyre, og bedrifter må kutte eller legge ned.",
+          "checklist": [
+            "Lønninger og priser stiger",
+            "Folk og kapital trekkes over til oljen",
+            "Valutaen kan bli sterkere",
+            "Annen eksport blir for dyr"
+          ],
+          "explain": "Dette er en viktig grunn til at Norge har både et fond i utlandet og en regel for hvor mye som kan brukes. Venezuela lot i stedet de høye oljeinntektene betale store løpende utgifter.",
+          "hint": "Tenk på lønninger, arbeidskraft og verdien av landets penger."
+        },
+        {
+          "id": "oko-norge-borsfall",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Hvordan kan et svært stort oljefond også skape et problem for statsbudsjettet?",
+          "answer": "Et varig børsfall kan tvinge fram store kutt",
+          "distractors": [
+            "Pengene må være brukt opp før oljen tar slutt",
+            "Fondet kan ikke brukes i dårlige tider",
+            "Avkastningen må deles med andre land"
+          ],
+          "explain": "Uttaket fra fondet dekker om lag en fjerdedel av statsbudsjettet, og det skal følge verdien av fondet over tid. Derfor råder Finansdepartementet til å bruke mindre enn regelen tillater i vanlige år.",
+          "hint": "Tenk på hva fondet er investert i."
+        },
+        {
+          "id": "oko-norge-eksport",
+          "step": 3,
+          "type": "match",
+          "prompt": "Koble tiden med det som da var en svært viktig norsk eksportvare.",
+          "pairs": [
+            {
+              "left": "1300-tallet",
+              "right": "Tørrfisk"
+            },
+            {
+              "left": "Slutten av 1700-tallet",
+              "right": "Trelast"
+            },
+            {
+              "left": "Etter 1970",
+              "right": "Olje og gass"
+            }
+          ],
+          "explain": "Tørrfisken sto for over 80 prosent av eksporten på 1300-tallet, en større andel enn olje og gass har i dag. Norge har altså lenge vært avhengig av noen få råvarer og av prisen på dem i utlandet.",
+          "hint": "I middelalderen var Bergen den viktigste havnen for eksporten."
+        },
+        {
+          "id": "oko-norge-skattesats",
+          "step": 4,
+          "type": "number",
+          "prompt": "Hvor mange prosent er den samlede skattesatsen på overskudd fra oljeutvinning i Norge?",
+          "answer": "78",
+          "unit": "prosent",
+          "tolerance": 3,
+          "explain": "Selskapene leter og bygger ut likevel, fordi de får trekke fra kostnadene og ressursen er så verdifull. Skatten er lagt opp slik at felt som lønner seg før skatt, også skal lønne seg etter.",
+          "hint": "Den vanlige selskapsskatten er 22 prosent, og særskatten kommer på toppen."
+        },
+        {
+          "id": "oko-norge-1996",
+          "step": 4,
+          "type": "year",
+          "prompt": "Hvilket år ble de første pengene satt inn i Oljefondet?",
+          "answer": "1996",
+          "explain": "Fondet ble opprettet ved lov i 1990, men de første årene gikk alle oljeinntektene med til å dekke underskudd i statsbudsjettet. Etter 2001 har handlingsregelen styrt hvor mye som tas ut igjen.",
+          "hint": "Loven var vedtatt seks år tidligere, men fondet sto tomt."
+        }
+      ]
+    }
+  ]
+}
