@@ -672,6 +672,69 @@
       ]
     },
     {
+      "id": "okonomi",
+      "title": "Økonomi",
+      "scope": "Register og øvelser; faglig fullstendighet er ikke vurdert.",
+      "entities": 8,
+      "exercises": 104,
+      "facts": 104,
+      "introductions": 0,
+      "connections": 26,
+      "objectives": 0,
+      "paths": 0,
+      "sourced": 104,
+      "untestedEntities": 0,
+      "untestedClaims": 0,
+      "unexplained": 0,
+      "gaps": [
+        "Læringsmål og nødvendige holdepunkter er ikke redaksjonelt kartlagt.",
+        "Mangler egne introduksjoner som forklarer betydningen.",
+        "Mangler en kuratert læringssti."
+      ]
+    },
+    {
+      "id": "sprak",
+      "title": "Språk og skrift",
+      "scope": "Register og øvelser; faglig fullstendighet er ikke vurdert.",
+      "entities": 8,
+      "exercises": 104,
+      "facts": 104,
+      "introductions": 0,
+      "connections": 24,
+      "objectives": 0,
+      "paths": 0,
+      "sourced": 104,
+      "untestedEntities": 0,
+      "untestedClaims": 0,
+      "unexplained": 0,
+      "gaps": [
+        "Læringsmål og nødvendige holdepunkter er ikke redaksjonelt kartlagt.",
+        "Mangler egne introduksjoner som forklarer betydningen.",
+        "Mangler en kuratert læringssti."
+      ]
+    },
+    {
+      "id": "religion",
+      "title": "Religion og myter",
+      "scope": "Register og øvelser; faglig fullstendighet er ikke vurdert.",
+      "entities": 9,
+      "exercises": 117,
+      "facts": 117,
+      "introductions": 0,
+      "connections": 27,
+      "objectives": 0,
+      "paths": 0,
+      "sourced": 117,
+      "untestedEntities": 0,
+      "untestedClaims": 0,
+      "unexplained": 0,
+      "gaps": [
+        "Læringsmål og nødvendige holdepunkter er ikke redaksjonelt kartlagt.",
+        "Mangler egne introduksjoner som forklarer betydningen.",
+        "Mangler en kuratert læringssti."
+      ]
+    },
+    {
       "id": "world-lenses",
       "title": "Verdensblikk",
       "scope": "Register og øvelser; faglig fullstendighet er ikke vurdert.",

@@ -360,7 +360,7 @@ dialog .row{margin-top:20px}
 .unit-status .row{margin-bottom:12px}
 .step-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 16px}
 .step-bar{display:flex;flex-direction:column;gap:5px}
-.step-bar small{color:var(--muted);font-size:11px}
+.step-bar small{color:var(--muted);font-size:10.5px;letter-spacing:0;white-space:nowrap}
 .unit-status .primary,.unit-status .secondary{width:100%;margin-top:8px}
 .lesson-card h3{margin:18px 0 6px}
 .key-points{margin:6px 0 0;padding-left:20px}

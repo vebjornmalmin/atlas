@@ -631,7 +631,8 @@
     // Safari can report navigator.onLine=false while the network works, so only a failed request counts as offline.
     if (offlineTest) { if(manual) notify('Du er frakoblet. Installert kunnskap er fortsatt tilgjengelig.'); return; }
     const prior=await get(db,'settings','updates');
-    if(!manual && prior && Date.now()-new Date(prior.checkedAt)<3600000) {lastUpdate=prior;return;}
+    // Once an hour is enough, except right after an app update: new screens and new cards belong together.
+    if(!manual && prior?.app===APP_VERSION && Date.now()-new Date(prior.checkedAt)<3600000) {lastUpdate=prior;return;}
     const started=Date.now();
     try {
       const response=await fetch('/knowledge/manifest.json',{cache:'no-store'});
@@ -654,14 +655,14 @@
         await installPackage(db,pkg,{hash:entry.hash});
         bytes+=new TextEncoder().encode(text).length;changed++;
       }
-      lastUpdate={id:'updates',checkedAt:new Date().toISOString(),status:'success',changed,bytes,durationMs:Date.now()-started};
+      lastUpdate={id:'updates',app:APP_VERSION,checkedAt:new Date().toISOString(),status:'success',changed,bytes,durationMs:Date.now()-started};
       await put(db,'settings',lastUpdate);
       if(changed) {await restoreSourceContent();await refresh();}
       await logEvent(db,'updates',changed?'Kunnskapspakkene er oppdatert.':'Kunnskapen er oppdatert.','info',{changed,bytes});
       if(manual)notify(changed?'Innholdet er oppdatert.':'Kunnskapen din er oppdatert.');
     }catch(caught) {
       const failure=caught instanceof TypeError?new Error('Fikk ikke kontakt med nettet. Installert kunnskap er fortsatt tilgjengelig.'):caught;
-      lastUpdate={id:'updates',checkedAt:new Date().toISOString(),status:'failed',message:failure.message,durationMs:Date.now()-started};
+      lastUpdate={id:'updates',app:APP_VERSION,checkedAt:new Date().toISOString(),status:'failed',message:failure.message,durationMs:Date.now()-started};
       await put(db,'settings',lastUpdate);await logEvent(db,'updates',failure.message,'error');
       if(manual)throw failure;
     }

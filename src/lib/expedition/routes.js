@@ -12,8 +12,8 @@ export const EXPEDITIONS = [
     about: 'Silkeveien var aldri én enkelt vei, men mange ruter gjennom Asia. Varene gikk fra hånd til hånd med kameler og muldyr. Du følger én mulig rute vestover.',
     source: snl('Silkeveien', 'Silkeveien'),
     market: 'Basar', rest: 'Karavaneleir',
-    domains: {'verden-utenfor-europa': 4, verdenshistorie: 3, geografi: 3, teknologi: 2, samfunn: 1, ideer: 1, medisin: 1},
-    theme: ['vue-kina-qin-tang', 'vue-islamsk-gullalder', 'vue-osmanere-mogul', 'vh-forste-sivilisasjoner', 'vh-middelalderen', 'geo-asia', 'geo-klima-vegetasjon', 'tek-skrift-hjul-metaller', 'tek-boktrykk', 'sam-religioner', 'ide-middelalder', 'med-oldtiden'],
+    domains: {'verden-utenfor-europa': 4, verdenshistorie: 3, geografi: 3, teknologi: 2, samfunn: 1, ideer: 1, medisin: 1, religion: 2, okonomi: 1},
+    theme: ['vue-kina-qin-tang', 'vue-islamsk-gullalder', 'vue-osmanere-mogul', 'vh-forste-sivilisasjoner', 'vh-middelalderen', 'geo-asia', 'geo-klima-vegetasjon', 'tek-skrift-hjul-metaller', 'tek-boktrykk', 'sam-religioner', 'ide-middelalder', 'med-oldtiden', 'rel-islam', 'rel-hinduismen', 'rel-buddhismen', 'oko-handel', 'oko-penger-banker'],
     stages: [
       {title: 'Gjennom Kina', guardian: {name: 'Portvakten', line: 'Portvakten ved Jadeporten slipper bare gjennom dem som kan svare for seg.', units: ['vue-kina-qin-tang', 'tek-boktrykk']}},
       {title: 'Ørken og høye fjell', guardian: {name: 'Stjernekikkeren', line: 'En stjernekikker i Samarkand legger fra seg instrumentene og vil prøve deg.', units: ['vue-islamsk-gullalder', 'geo-asia', 'rom-himmelen-oldtiden']}},
@@ -43,8 +43,8 @@ export const EXPEDITIONS = [
     about: 'Du seiler langs leia fra Oslo til Nordkapp, med stopp i byer og fiskevær på veien.',
     source: snl('Norges geografi', 'Norges_geografi'),
     market: 'Fisketorg', rest: 'Rorbu',
-    domains: {norgeshistorie: 5, geografi: 3, litteratur: 2, 'kunst-musikk': 2, biologi: 1, samfunn: 1},
-    theme: ['nh-vikingtiden', 'nh-rikssamling-kristning', 'nh-middelalder-svartedauden', 'nh-dansketiden', 'nh-1800-tallets-norge', 'nh-oljealderen', 'nh-samisk-historie', 'geo-norges-landskap', 'geo-norges-fylker-byer', 'geo-oseania-polar', 'lit-norron-litteratur', 'lit-norske-klassikere', 'lit-1900-tallet-norsk', 'lit-norsk-sprak', 'kul-norsk-kunst', 'kul-norsk-musikk', 'bio-livets-mangfold', 'bio-klima-miljo', 'sam-norges-styresett'],
+    domains: {norgeshistorie: 5, geografi: 3, litteratur: 2, 'kunst-musikk': 2, biologi: 1, samfunn: 1, sprak: 2, religion: 1, okonomi: 1},
+    theme: ['nh-vikingtiden', 'nh-rikssamling-kristning', 'nh-middelalder-svartedauden', 'nh-dansketiden', 'nh-1800-tallets-norge', 'nh-oljealderen', 'nh-samisk-historie', 'geo-norges-landskap', 'geo-norges-fylker-byer', 'geo-oseania-polar', 'lit-norron-litteratur', 'lit-norske-klassikere', 'lit-1900-tallet-norsk', 'lit-norsk-sprak', 'kul-norsk-kunst', 'kul-norsk-musikk', 'bio-livets-mangfold', 'bio-klima-miljo', 'sam-norges-styresett', 'spr-runer-til-norsk', 'spr-skriftsprak-og-dialekter', 'spr-samisk-og-truede-sprak', 'rel-norron-mytologi', 'rel-norge', 'oko-norge'],
     stages: [
       {title: 'Sørover og vestover', guardian: {name: 'Losen', line: 'Losen tar deg forbi Stad når han er trygg på at du kan farvannet ditt.', units: ['nh-rikssamling-kristning', 'nh-vikingtiden', 'nh-oljealderen']}},
       {title: 'Nordover langs leia', guardian: {name: 'Skipperen', line: 'Den som krysser polarsirkelen for første gang, må svare skipperen.', units: ['geo-norges-landskap', 'nh-middelalder-svartedauden', 'nh-1800-tallets-norge']}},
@@ -74,8 +74,8 @@ export const EXPEDITIONS = [
     about: 'Du seiler mellom byene i antikken. Stedene var ikke like store samtidig; ruten går gjennom mange hundre år.',
     source: snl('Den greske antikkens historie', 'den_greske_antikkens_historie'),
     market: 'Torg', rest: 'Havn',
-    domains: {verdenshistorie: 4, ideer: 3, medisin: 2, romfart: 1, litteratur: 1, 'kunst-musikk': 1, geografi: 1, teknologi: 1},
-    theme: ['vh-forste-sivilisasjoner', 'vh-antikkens-hellas', 'vh-romerriket', 'ide-antikken', 'ide-hellenismen', 'med-oldtiden', 'rom-himmelen-oldtiden', 'lit-verdensklassikere', 'kul-arkitektur', 'kul-kunstepoker', 'geo-europa', 'geo-afrika', 'tek-skrift-hjul-metaller'],
+    domains: {verdenshistorie: 4, ideer: 3, medisin: 2, romfart: 1, litteratur: 1, 'kunst-musikk': 1, geografi: 1, teknologi: 1, religion: 2, sprak: 1},
+    theme: ['vh-forste-sivilisasjoner', 'vh-antikkens-hellas', 'vh-romerriket', 'ide-antikken', 'ide-hellenismen', 'med-oldtiden', 'rom-himmelen-oldtiden', 'lit-verdensklassikere', 'kul-arkitektur', 'kul-kunstepoker', 'geo-europa', 'geo-afrika', 'tek-skrift-hjul-metaller', 'rel-gresk-mytologi', 'rel-jodedommen', 'rel-kristendommen', 'spr-skriftens-oppkomst', 'spr-alfabetet'],
     stages: [
       {title: 'De greske øyene', guardian: {name: 'Bibliotekaren', line: 'Bibliotekaren i Alexandria låner bare ut til dem som kan svare.', units: ['vh-antikkens-hellas', 'rom-himmelen-oldtiden']}},
       {title: 'Langs Afrikas kyst', guardian: {name: 'Regnemesteren', line: 'En regnemester i Syrakus tegner i sanden og vil ikke avbrytes uten god grunn.', units: ['ide-antikken', 'med-oldtiden']}},

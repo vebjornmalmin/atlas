@@ -2081,6 +2081,447 @@
       ]
     },
     {
+      "id": "okonomi",
+      "title": "Økonomi",
+      "units": [
+        {
+          "id": "oko-knapphet",
+          "title": "Knapphet, valg og markeder",
+          "tier": 1,
+          "prerequisites": [],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 6,
+            "text": 4,
+            "explain": 1,
+            "match": 1,
+            "year": 1
+          },
+          "lessonWords": 173,
+          "sources": 10,
+          "untaught": [
+            "oko-knapphet-alternativkostnad"
+          ]
+        },
+        {
+          "id": "oko-penger-banker",
+          "title": "Penger og banker",
+          "tier": 1,
+          "prerequisites": [],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 6,
+            "text": 4,
+            "explain": 1,
+            "match": 1,
+            "year": 1
+          },
+          "lessonWords": 182,
+          "sources": 9,
+          "untaught": []
+        },
+        {
+          "id": "oko-inflasjon-rente",
+          "title": "Inflasjon, rente og sentralbanken",
+          "tier": 2,
+          "prerequisites": [
+            "oko-penger-banker",
+            "sam-okonomi"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 6,
+            "text": 4,
+            "explain": 1,
+            "order": 1,
+            "year": 1
+          },
+          "lessonWords": 173,
+          "sources": 12,
+          "untaught": [
+            "oko-inflasjon-rente-kjopekraft"
+          ]
+        },
+        {
+          "id": "oko-vekst",
+          "title": "Vekst, BNP og produktivitet",
+          "tier": 2,
+          "prerequisites": [
+            "sam-okonomi",
+            "vh-industrielle-revolusjon"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 9,
+            "text": 2,
+            "explain": 1,
+            "match": 1
+          },
+          "lessonWords": 172,
+          "sources": 11,
+          "untaught": [
+            "oko-vekst-faste-priser",
+            "oko-vekst-utelatt"
+          ]
+        },
+        {
+          "id": "oko-handel",
+          "title": "Handel og globalisering",
+          "tier": 2,
+          "prerequisites": [
+            "oko-knapphet"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 3,
+            "3": 4,
+            "4": 2
+          },
+          "byType": {
+            "choice": 6,
+            "text": 4,
+            "explain": 1,
+            "order": 1,
+            "year": 1
+          },
+          "lessonWords": 186,
+          "sources": 16,
+          "untaught": []
+        },
+        {
+          "id": "oko-kriser",
+          "title": "Kriser fra 1929 til 2008",
+          "tier": 3,
+          "prerequisites": [
+            "oko-inflasjon-rente",
+            "oko-handel",
+            "mh-mellomkrigstiden"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 3,
+            "3": 4,
+            "4": 2
+          },
+          "byType": {
+            "choice": 7,
+            "text": 2,
+            "explain": 1,
+            "match": 1,
+            "order": 1,
+            "year": 1
+          },
+          "lessonWords": 175,
+          "sources": 13,
+          "untaught": [
+            "oko-kriser-start-2008"
+          ]
+        },
+        {
+          "id": "oko-ulikhet-velferd",
+          "title": "Ulikhet, skatt og velferd",
+          "tier": 2,
+          "prerequisites": [
+            "sam-okonomi"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 7,
+            "text": 4,
+            "explain": 1,
+            "match": 1
+          },
+          "lessonWords": 194,
+          "sources": 9,
+          "untaught": []
+        },
+        {
+          "id": "oko-norge",
+          "title": "Norsk økonomi og Oljefondet",
+          "tier": 3,
+          "prerequisites": [
+            "nh-oljealderen",
+            "oko-handel"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 7,
+            "text": 2,
+            "explain": 1,
+            "match": 1,
+            "number": 1,
+            "year": 1
+          },
+          "lessonWords": 157,
+          "sources": 12,
+          "untaught": []
+        }
+      ]
+    },
+    {
+      "id": "religion",
+      "title": "Religion og myter",
+      "units": [
+        {
+          "id": "rel-hva-er-religion",
+          "title": "Hva er religion?",
+          "tier": 1,
+          "prerequisites": [],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 7,
+            "text": 4,
+            "explain": 1,
+            "match": 1
+          },
+          "lessonWords": 181,
+          "sources": 9,
+          "untaught": []
+        },
+        {
+          "id": "rel-jodedommen",
+          "title": "Jødedommen",
+          "tier": 2,
+          "prerequisites": [
+            "sam-religioner"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 6,
+            "text": 5,
+            "explain": 1,
+            "order": 1
+          },
+          "lessonWords": 167,
+          "sources": 12,
+          "untaught": []
+        },
+        {
+          "id": "rel-kristendommen",
+          "title": "Kristendommens oppkomst og kirkens deling",
+          "tier": 2,
+          "prerequisites": [
+            "sam-religioner",
+            "vh-romerriket"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 7,
+            "text": 3,
+            "explain": 1,
+            "order": 1,
+            "year": 1
+          },
+          "lessonWords": 178,
+          "sources": 12,
+          "untaught": []
+        },
+        {
+          "id": "rel-islam",
+          "title": "Islam",
+          "tier": 2,
+          "prerequisites": [
+            "sam-religioner"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 7,
+            "text": 3,
+            "explain": 1,
+            "match": 1,
+            "year": 1
+          },
+          "lessonWords": 182,
+          "sources": 13,
+          "untaught": []
+        },
+        {
+          "id": "rel-hinduismen",
+          "title": "Hinduismen",
+          "tier": 2,
+          "prerequisites": [
+            "sam-religioner"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 6,
+            "text": 5,
+            "explain": 1,
+            "match": 1
+          },
+          "lessonWords": 201,
+          "sources": 17,
+          "untaught": []
+        },
+        {
+          "id": "rel-buddhismen",
+          "title": "Buddhismen",
+          "tier": 2,
+          "prerequisites": [
+            "sam-religioner"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 7,
+            "text": 4,
+            "explain": 1,
+            "match": 1
+          },
+          "lessonWords": 177,
+          "sources": 13,
+          "untaught": []
+        },
+        {
+          "id": "rel-norron-mytologi",
+          "title": "Norrøn mytologi og religion",
+          "tier": 2,
+          "prerequisites": [
+            "nh-vikingtiden"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 7,
+            "text": 4,
+            "match": 1,
+            "explain": 1
+          },
+          "lessonWords": 178,
+          "sources": 15,
+          "untaught": []
+        },
+        {
+          "id": "rel-gresk-mytologi",
+          "title": "Gresk mytologi og religion",
+          "tier": 2,
+          "prerequisites": [
+            "vh-antikkens-hellas"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 6,
+            "text": 5,
+            "match": 1,
+            "explain": 1
+          },
+          "lessonWords": 160,
+          "sources": 18,
+          "untaught": []
+        },
+        {
+          "id": "rel-norge",
+          "title": "Religion i Norge i dag",
+          "tier": 2,
+          "prerequisites": [
+            "sam-religioner",
+            "nh-samisk-historie"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 7,
+            "text": 3,
+            "explain": 1,
+            "order": 1,
+            "year": 1
+          },
+          "lessonWords": 192,
+          "sources": 15,
+          "untaught": []
+        }
+      ]
+    },
+    {
       "id": "romfart",
       "title": "Astronomi og romfart",
       "units": [
@@ -2458,6 +2899,226 @@
           "lessonWords": 194,
           "sources": 7,
           "untaught": []
+        }
+      ]
+    },
+    {
+      "id": "sprak",
+      "title": "Språk og skrift",
+      "units": [
+        {
+          "id": "spr-hva-er-sprak",
+          "title": "Hva språk er",
+          "tier": 1,
+          "prerequisites": [],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 7,
+            "text": 4,
+            "match": 1,
+            "explain": 1
+          },
+          "lessonWords": 196,
+          "sources": 10,
+          "untaught": [
+            "spr-hva-er-sprak-skandinavisk",
+            "spr-hva-er-sprak-morfem"
+          ]
+        },
+        {
+          "id": "spr-sprakfamilier",
+          "title": "Språkfamilier",
+          "tier": 2,
+          "prerequisites": [
+            "spr-hva-er-sprak"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 7,
+            "text": 4,
+            "match": 1,
+            "explain": 1
+          },
+          "lessonWords": 189,
+          "sources": 14,
+          "untaught": [
+            "spr-sprakfamilier-anatolisk"
+          ]
+        },
+        {
+          "id": "spr-skriftens-oppkomst",
+          "title": "Skriftens oppkomst",
+          "tier": 2,
+          "prerequisites": [
+            "vh-forste-sivilisasjoner"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 8,
+            "text": 3,
+            "order": 1,
+            "explain": 1
+          },
+          "lessonWords": 187,
+          "sources": 10,
+          "untaught": []
+        },
+        {
+          "id": "spr-alfabetet",
+          "title": "Alfabetet",
+          "tier": 2,
+          "prerequisites": [
+            "spr-skriftens-oppkomst"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 7,
+            "text": 2,
+            "order": 1,
+            "match": 1,
+            "explain": 1,
+            "year": 1
+          },
+          "lessonWords": 174,
+          "sources": 11,
+          "untaught": [
+            "spr-alfabetet-prinsipp"
+          ]
+        },
+        {
+          "id": "spr-runer-til-norsk",
+          "title": "Fra runer til norsk",
+          "tier": 2,
+          "prerequisites": [
+            "spr-sprakfamilier",
+            "nh-forhistorie"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 9,
+            "text": 2,
+            "order": 1,
+            "explain": 1
+          },
+          "lessonWords": 163,
+          "sources": 13,
+          "untaught": [
+            "spr-runer-til-norsk-futhark",
+            "spr-runer-til-norsk-bruk",
+            "spr-runer-til-norsk-runer-latin",
+            "spr-runer-til-norsk-tunesteinen",
+            "spr-runer-til-norsk-yngre-runer"
+          ]
+        },
+        {
+          "id": "spr-skriftsprak-og-dialekter",
+          "title": "Bokmål, nynorsk og dialekter",
+          "tier": 2,
+          "prerequisites": [
+            "lit-norsk-sprak"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 11,
+            "text": 1,
+            "explain": 1
+          },
+          "lessonWords": 173,
+          "sources": 9,
+          "untaught": [
+            "spr-skriftsprak-og-dialekter-skriftsprak",
+            "spr-skriftsprak-og-dialekter-tonelag",
+            "spr-skriftsprak-og-dialekter-nynorsk-andel"
+          ]
+        },
+        {
+          "id": "spr-samisk-og-truede-sprak",
+          "title": "Samiske språk og språk som dør",
+          "tier": 2,
+          "prerequisites": [
+            "nh-samisk-historie",
+            "spr-sprakfamilier"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 9,
+            "text": 2,
+            "match": 1,
+            "explain": 1
+          },
+          "lessonWords": 171,
+          "sources": 12,
+          "untaught": [
+            "spr-samisk-og-truede-sprak-halvparten"
+          ]
+        },
+        {
+          "id": "spr-endring-og-verdenssprak",
+          "title": "Språk i endring og verdensspråk",
+          "tier": 2,
+          "prerequisites": [
+            "spr-sprakfamilier"
+          ],
+          "cards": 13,
+          "byStep": {
+            "1": 4,
+            "2": 4,
+            "3": 3,
+            "4": 2
+          },
+          "byType": {
+            "choice": 8,
+            "text": 3,
+            "match": 1,
+            "explain": 1
+          },
+          "lessonWords": 160,
+          "sources": 17,
+          "untaught": [
+            "spr-endring-og-verdenssprak-verpe"
+          ]
         }
       ]
     },
@@ -3023,22 +3684,22 @@
     }
   ],
   "totals": {
-    "units": 120,
-    "cards": 1520,
+    "units": 145,
+    "cards": 1845,
     "byType": {
-      "choice": 734,
-      "text": 435,
-      "explain": 120,
-      "number": 34,
-      "year": 76,
-      "match": 45,
-      "order": 76
+      "choice": 914,
+      "text": 518,
+      "explain": 145,
+      "number": 35,
+      "year": 86,
+      "match": 62,
+      "order": 85
     },
     "byStep": {
-      "1": 399,
-      "2": 443,
-      "3": 413,
-      "4": 265
+      "1": 499,
+      "2": 541,
+      "3": 490,
+      "4": 315
     }
   }
 }

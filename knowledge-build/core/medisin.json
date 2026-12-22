@@ -192,7 +192,8 @@
             },
             {
               "label": "Galen blir livlege for Marcus Aurelius",
-              "year": 169
+              "year": 169,
+              "approx": true
             },
             {
               "label": "Ibn Sina skriver «Medisinens kanon»",
@@ -457,7 +458,8 @@
           "items": [
             {
               "label": "Galen skriver om anatomi i Roma",
-              "year": 170
+              "year": 170,
+              "approx": true
             },
             {
               "label": "Vesalius gir ut anatomiboken sin",

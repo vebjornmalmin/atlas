@@ -59,6 +59,15 @@ export const MOTIFS = {
   'verden-utenfor-europa': {colors: ['#f2a65a', '#2f7f8f', '#fff2d2', '#2a2230', '#d1493f'], art:
     `<circle cx="62" cy="58" r="26" fill="{e}" ${line}/><path d="M-4 104q30-26 62-10t60 0 90 2v20H-4Z" fill="{c}" opacity=".55"/><path d="M112 22 104 108" ${line}/><path d="M70 92Q88 40 150 12q14 50-2 86-38-14-78-6Z" fill="{c}" ${line}/><path d="M92 62q30-14 58-10M80 78q34-10 70 0" ${thin} opacity=".5"/>
     <path d="M44 100h118q-6 24-26 26H76q-24-2-32-26Z" fill="{e}" ${line}/><path d="M54 109h100" ${thin} stroke="{c}"/><path d="M-4 122q12-9 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0 25 0v32H-4Z" fill="{b}" ${line}/><path d="M28 136q10-7 20 0M96 138q10-7 20 0M160 136q10-7 20 0" ${thin} stroke="{c}"/>`},
+  okonomi: {colors: ['#bcdcc4', '#e3a93a', '#fdf6df', '#1f3029', '#3f8f73'], art:
+    `<path d="M-4 126h208v28H-4Z" fill="{e}" ${line}/>${[[34, 3], [78, 5], [122, 7]].map(([x, n]) => Array.from({length: n}, (_, i) => `<rect x="${x}" y="${114 - i * 11}" width="38" height="12" rx="5" fill="${i % 2 ? '{c}' : '{b}'}" ${line}/>`).join('')).join('')}
+    <path d="m24 82 38-24 32 10 62-46" fill="none" stroke="{d}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="m140 20 20-2-4 20" fill="none" stroke="{d}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`},
+  sprak: {colors: ['#f0d3a4', '#3d7f9c', '#fffaf0', '#232634', '#d5654a'], art:
+    `<path d="M34 18h78q12 0 12 12v40q0 12-12 12H70L48 102V82H34q-12 0-12-12V30q0-12 12-12Z" fill="{c}" ${line}/><path d="M36 68 51 32l15 36M42 56h18" fill="none" stroke="{b}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M96 58h70q12 0 12 12v36q0 12-12 12h-10v20l-22-20H96q-12 0-12-12V70q0-12 12-12Z" fill="{e}" ${line}/><path d="M122 72v34M122 74l18 12M122 86l18 12" fill="none" stroke="{c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`},
+  religion: {colors: ['#3d4a78', '#eebc56', '#fff3d8', '#171b33', '#a58ac9'], art:
+    `${stars([[30, 28, 7], [172, 34, 6], [150, 16, 4], [48, 62, 4]])}<path d="M-4 122q104-26 208 0v32H-4Z" fill="{e}" ${line}/><path d="M58 126V72q0-36 42-52 42 16 42 52v54Z" fill="{c}" ${line} stroke-width="4"/><path d="M74 126V78q0-24 26-36 26 12 26 36v48Z" fill="{b}" ${line}/>
+    <path d="M100 62v18M82 70l10 14M118 70l-10 14M78 90h14M122 90h-14" ${thin} stroke="{c}" stroke-width="4"/><circle cx="100" cy="94" r="9" fill="{c}" ${line}/><path d="M84 126q16-16 32 0Z" fill="{d}"/>`},
   historiesyn: {colors: ['#e9d9a9', '#3f6f8f', '#fffaf0', '#241f2b', '#c65f3c'], art:
     `<path d="M10 128h180" ${line}/>${[22, 48, 74, 100, 126, 152, 178].map((x, i) => `<path d="M${x} ${i % 3 ? 122 : 116}v${i % 3 ? 12 : 24}" ${line}/>`).join('')}<circle cx="58" cy="66" r="34" fill="{b}" ${line} stroke-width="7"/><circle cx="142" cy="66" r="34" fill="{e}" ${line} stroke-width="7"/><path d="M92 62q8-9 16 0" fill="none" stroke="{d}" stroke-width="7"/><path d="M25 58 8 44M175 58l17-14" stroke="{d}" stroke-width="7" stroke-linecap="round"/>
     <path d="M42 82V62l16-10 16 10v20Zm8 0V68m8 14V68m8 14V68" fill="{c}" stroke="{d}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="142" cy="66" r="17" fill="{c}" stroke="{d}" stroke-width="2.5"/><path d="M142 56v10l8 5" ${thin} stroke-width="3"/>`},
@@ -93,7 +102,9 @@ const TOPICS = {
   'bio-arv-dna': 'dna', 'bio-cellen': 'dna', 'bio-sykdom-immunforsvar': 'medisin', 'bio-menneskekroppen': 'medisin', 'sam-fn-nato': 'geografi', 'sam-eu-eos': 'geografi', 'sam-demokrati-rettigheter': 'dokument', 'sam-filosofi': 'ideer', 'sam-religioner': 'ideer', 'sam-usa-styresett': 'verdenshistorie',
   'kul-klassisk-musikk': 'musikkhistorie', 'kul-norsk-musikk': 'musikkhistorie', 'kul-arkitektur': 'verdenshistorie', 'lit-norron-litteratur': 'norgeshistorie', 'ide-antikken': 'verdenshistorie', 'ide-hellenismen': 'verdenshistorie',
   'tek-skrift-hjul-metaller': 'helleristning', 'tek-boktrykk': 'litteratur', 'tek-dampmaskin-jernbane': 'lokomotiv', 'tek-fly-bil-radio': 'moderne-historie',
-  'vue-kina-qin-tang': 'pagode', 'vue-japan-tokugawa-meiji': 'pagode', 'vue-islamsk-gullalder': 'kuppel', 'vue-osmanere-mogul': 'kuppel', 'vue-vest-afrika': 'leirtaarn', 'vue-amerika-for-europeerne': 'trappepyramide'
+  'vue-kina-qin-tang': 'pagode', 'vue-japan-tokugawa-meiji': 'pagode', 'vue-islamsk-gullalder': 'kuppel', 'vue-osmanere-mogul': 'kuppel', 'vue-vest-afrika': 'leirtaarn', 'vue-amerika-for-europeerne': 'trappepyramide',
+  'rel-kristendommen': 'dokument', 'rel-islam': 'kuppel', 'rel-buddhismen': 'pagode', 'rel-norron-mytologi': 'norgeshistorie', 'rel-gresk-mytologi': 'verdenshistorie', 'rel-norge': 'stavkirke',
+  'spr-skriftens-oppkomst': 'dokument', 'spr-runer-til-norsk': 'helleristning', 'spr-samisk-og-truede-sprak': 'lavvo', 'oko-handel': 'verden-utenfor-europa', 'oko-kriser': 'dokument', 'oko-norge': 'oljerigg'
 };
 const QUIET_COLOURS = ['#4a4d57', '#e3b566', '#ece6d8', '#1d1f26', '#383a44'];
 const topicArt = card => { const name = TOPICS[card.unitId]; return TOPIC_ART[name] || MOTIFS[name]?.art || ''; };

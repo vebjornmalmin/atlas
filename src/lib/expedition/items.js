@@ -5,9 +5,9 @@
 //   once    used up when it is used        only   domains the route must have for the thing to turn up
 export const BAG = 5;
 
-const HISTORY = ['norgeshistorie', 'verdenshistorie', 'moderne-historie', 'verden-utenfor-europa', 'samfunn', 'ideer'];
+const HISTORY = ['norgeshistorie', 'verdenshistorie', 'moderne-historie', 'verden-utenfor-europa', 'samfunn', 'ideer', 'okonomi', 'religion'];
 const NATURE = ['naturvitenskap', 'biologi', 'medisin', 'teknologi', 'romfart', 'geografi'];
-const ARTS = ['kunst-musikk', 'litteratur', 'musikkhistorie'];
+const ARTS = ['kunst-musikk', 'litteratur', 'musikkhistorie', 'sprak'];
 export const GROUPS = {historie: HISTORY, natur: NATURE, kunst: ARTS};
 
 export const ITEMS = [
@@ -25,9 +25,9 @@ export const ITEMS = [
   {id: 'vekt', name: 'Skålvekt', price: 4, text: 'Alt på et marked koster 2 mynter mindre.'},
   {id: 'pung', name: 'Pengepung', price: 5, text: 'Riktige svar gir 1 mynt ekstra.'},
   {id: 'firklover', name: 'Firkløver', price: 4, text: 'Når utfallet av en hendelse er usikkert, går det alltid bra.'},
-  {id: 'kronike', name: 'Krønike', price: 5, only: HISTORY, text: 'Et galt svar om historie, samfunn eller ideer koster 1 proviant mindre.'},
+  {id: 'kronike', name: 'Krønike', price: 5, only: HISTORY, text: 'Et galt svar om historie, samfunn, økonomi, religion eller ideer koster 1 proviant mindre.'},
   {id: 'stjernetavle', name: 'Stjernetavle', price: 5, only: NATURE, text: 'Et galt svar om natur, geografi, medisin, teknikk eller romfart koster 1 proviant mindre.'},
-  {id: 'sangbok', name: 'Sangbok', price: 4, only: ARTS, text: 'Et riktig svar om kunst, musikk eller litteratur gir 1 proviant.'},
+  {id: 'sangbok', name: 'Sangbok', price: 4, only: ARTS, text: 'Et riktig svar om kunst, musikk, litteratur eller språk gir 1 proviant.'},
   {id: 'vandrestav', name: 'Vandrestav', price: 5, text: 'Du kan gå til alle stoppene på neste sted, også dem stien ikke fører til.'},
   {id: 'horn', name: 'Signalhorn', price: 6, text: 'Bommer du for mye hos en vokter, må du betale 4 proviant for å passere, ikke 6.'},
   {id: 'segl', name: 'Vokterens segl', price: 6, text: 'Hvert riktige svar hos en vokter gir 1 proviant.'},

@@ -211,7 +211,7 @@ export const coreTargetId = cardId => `core:${cardId}`;
 export const unitEntityId = unitId => `unit:${unitId}`;
 
 function targetAnswer(card) {
-  if (card.type === 'order') return [...card.items].sort((a, b) => a.year - b.year).map(item => `${item.label} (${formatYear(item.year)})`).join(' → ');
+  if (card.type === 'order') return [...card.items].sort((a, b) => a.year - b.year).map(item => `${item.label} (${item.approx ? 'ca. ' : ''}${formatYear(item.year)})`).join(' → ');
   if (card.type === 'match') return card.pairs.map(pair => `${pair.left} – ${pair.right}`).join(' · ');
   return String(card.answer);
 }

@@ -36,11 +36,11 @@ Læring gir kister, kistene gir samlekort, og kortene er laget av kunnskapen i A
 
 ## Kortene
 
-636 kort i kunnskapspakke 2.3.0, i 21 sett: de 15 fagområdene, Historiesyn og fem sett med land. Et kort har samme ID som emnet eller enheten det viser.
+661 kort i kunnskapspakke 2.4.0, i 24 sett: de 18 fagområdene, Historiesyn og fem sett med land. Et kort har samme ID som emnet eller enheten det viser.
 
 | Kort | Kravet |
 |---|---|
-| Emne | Alle 120. |
+| Emne | Alle 145. |
 | Person | Beskrevet bidrag til en nobelpris, forfatter av et verk i Atlas, kunstner, mannskapet på Apollo 11 eller tenker. Presidenter bare når de har mer enn embetet: en pris, en rolle i en hendelse eller et historiesyn. |
 | Verk, kunstverk | Skjønnlitterære verk, fagbøker med norsk tittel og de fem maleriene i `public/artworks`. |
 | Begrep, historiesyn, terskel, hendelse | Sammendrag på minst 40 tegn som kan leses alene. |

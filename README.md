@@ -4,7 +4,32 @@ Offline kunnskapstrening på norsk, laget for iPhone 17 Pro.
 
 Live app: https://atlas-first-app.atlas-memory.workers.dev
 
-## Gjeldende utgave — 1.14.0: Spill-fanen og Ekspedisjonen
+## Gjeldende utgave — 1.15.0: Økonomi, Språk og skrift, Religion og myter
+
+Atlas har fått tre nye fagområder, med til sammen 25 emner og 325 kort.
+
+- **Økonomi** (8 emner): knapphet og markeder, penger og banker, inflasjon og rente, vekst, handel, krisene fra 1929 til 2008, ulikhet og velferd, og norsk økonomi med Oljefondet.
+- **Språk og skrift** (8 emner): hva språk er, språkfamilier, skriftens oppkomst, alfabetet, veien fra runer til norsk, bokmål, nynorsk og dialekter, samiske språk og språk som dør, og hvordan språk endrer seg.
+- **Religion og myter** (9 emner): hva religion er, jødedommen, kristendommen, islam, hinduismen, buddhismen, norrøn og gresk mytologi, og religion i Norge i dag.
+
+Atlas har nå 1845 kort i 145 emner og 18 fagområder. De nye fagene er med overalt: i emnene, i historien der de har årstall, i quiz-off, i Samlingen med egne tegninger (661 kort i 24 sett), og på reisene i Ekspedisjonen der de hører hjemme. Runer og norrøn mytologi møter du langs norskekysten, buddhismen og islam på Silkeveien og gresk mytologi i Middelhavet.
+
+**Kontrollert mot kildene.** Årstall, tall, navn og rekkefølger i de nye emnene er lest mot kildene i hvert emne av en annen enn den som skrev dem. Tall som endrer seg, står med årstall. Trosinnhold er beskrevet som det tilhengerne tror eller fortellingene sier, ikke som fakta.
+
+**Omtrentlige årstall** i rekkefølgekort er merket, også i de eldre fagene. Der kildene er uenige eller bare gir omtrentlig tid, sier kortet det.
+
+**Nytt innhold følger med oppdateringen.** Etter en oppdatering av appen kunne det ta opptil en time før de nye kortene ble hentet. Nå hentes de med en gang appen starter i den nye utgaven.
+
+Beslutninger som skal holde:
+
+- Et nytt fag er ikke ferdig før det har emner, kilder, tegning i Samlingen og en plass i spillene. En test feiler hvis et fag mangler i spillene.
+- Trosinnhold skrives som tro. Årstall som er anslag, merkes.
+
+528 automatiske tester består, og produksjonsbygget lages uten feil. Balansen i Ekspedisjonen er simulert på nytt med de nye fagene og er den samme innenfor to prosentpoeng.
+
+Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygget kjørt lokalt: pakke 2.4.0 hentet inn over eldre historikk, en påbegynt reise fortsatt på samme spørsmål, de tre fagene i Emner, innføringen og et spørsmål om norrøn mytologi, og svaret på plass etter at appen var lukket helt og åpnet igjen. Tegningene til de nye fagene er sett på som bilder, ikke i Samlingen. Mørk modus og de to andre stilene er ikke sett på nytt, siden skjermene er de samme.
+
+## 1.14.0: Spill-fanen og Ekspedisjonen
 
 Atlas har fått et sted for spill du spiller alene, og det første spillet: en reise der svarene holder deg i gang, og det du bommer på, kommer igjen.
 
@@ -36,6 +61,8 @@ Balansen er simulert med tusenvis av reiser. På trinn 1 kommer den som svarer r
 Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygget kjørt lokalt: de fire første stoppene av en reise spilt for hånd, med galt svar, kart brukt, marked, hvilested og kortet tilbake; en hendelse; appen lukket helt på kartet, midt i et skrevet svar med hint og på resultatet, og åpnet igjen på samme sted; oppdateringsbanneret med påbegynt reise; siste vokter klart, trekisten gitt og åpnet; en seier til samme dag, med beskjed om at kisten kommer senere; proviant som tok slutt; en reise avsluttet før tiden; «Svaret mitt var riktig»; øving på kortene i en vanlig quiz; sekken, reglene og kortet om et sted; tilbakemelding med skjermbilde av kartet. Morsom i lyst og mørkt, Normal i lyst og Kjedelig i mørkt, med fem faner på én linje i alle tre. Tilstander langt ut i reisen ble lagt inn med et lokalt hjelpeskript som ikke er med i utgaven.
 
 Ikke kontrollert i simulatoren: en hel reise spilt fra start til slutt for hånd, kisten som kommer dagen etter, reiser på trinn 3 til 5, sammenslåing fra to telefoner og skadde reiser (dekket av tester), at lydene høres riktig ut, redusert bevegelse på telefonen, VoiceOver i bruk, og bildefrekvensen på en ekte telefon. Balansen er simulert, ikke prøvd med ekte spillere.
+
+Publisert 22. desember 2026: app 1.14.0, utgivelse `4e07ef82e03c`, kunnskapspakke 2.3.0, via Wrangler fra `main` (`adcd175`), som alt var sendt til GitHub. `/version.json` viser den nye utgivelsen, `/` svarer med sikkerhetshodene, og `/api/*` som ikke finnes, svarer 404. Den installerte hjemmeskjermappen for den publiserte adressen i iPhone 17 Pro-simulatoren oppdaterte seg fra 1.13.0, viste fem faner og de fire reisene i Ekspedisjonen, og sto på valget av reise etter at den var lukket helt og åpnet igjen. En reise er bare spilt lokalt.
 
 ## 1.13.0: Trygg lagring
 
