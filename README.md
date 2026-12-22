@@ -29,6 +29,8 @@ Beslutninger som skal holde:
 
 Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygget kjørt lokalt: pakke 2.4.0 hentet inn over eldre historikk, en påbegynt reise fortsatt på samme spørsmål, de tre fagene i Emner, innføringen og et spørsmål om norrøn mytologi, og svaret på plass etter at appen var lukket helt og åpnet igjen. Tegningene til de nye fagene er sett på som bilder, ikke i Samlingen. Mørk modus og de to andre stilene er ikke sett på nytt, siden skjermene er de samme.
 
+Publisert 22. desember 2026: app 1.15.0, utgivelse `64d8d5a06418`, kunnskapspakke 2.4.0, via Wrangler fra `main` (`1a00658`), som alt var sendt til GitHub. `/version.json` viser den nye utgivelsen, `/` svarer med sikkerhetshodene, og `/api/*` som ikke finnes, svarer 404. Den installerte hjemmeskjermappen for den publiserte adressen i iPhone 17 Pro-simulatoren viste «En ny utgave er klar», oppdaterte seg fra 1.14.0 og hentet pakke 2.4.0 med en gang, selv om den nettopp hadde sett etter innhold. Den sto på Deg → Innstillinger etter at den var lukket helt og åpnet igjen.
+
 ## 1.14.0: Spill-fanen og Ekspedisjonen
 
 Atlas har fått et sted for spill du spiller alene, og det første spillet: en reise der svarene holder deg i gang, og det du bommer på, kommer igjen.
