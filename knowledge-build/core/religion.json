@@ -1,0 +1,2473 @@
+{
+  "domain": {
+    "id": "religion",
+    "title": "Religion og myter",
+    "subject": "religion",
+    "order": 18,
+    "description": "Verdensreligionene, de norrøne og greske mytene og religion i Norge: hva mennesker har trodd og gjort, og hvordan vi kan studere det."
+  },
+  "units": [
+    {
+      "id": "rel-hva-er-religion",
+      "title": "Hva er religion?",
+      "tier": 1,
+      "prerequisites": [],
+      "summary": "Religion er vanskelig å definere, men forskere kan likevel beskrive og sammenligne religioner uten å avgjøre hvem som har rett.",
+      "lesson": [
+        "Religion er vanskelig å definere, fordi religionene er svært ulike. En vanlig definisjon er troen på guddommelige eller overnaturlige vesener. Den fanger ikke alt. I buddhismen spiller guder en underordnet rolle, og noen religioner legger mer vekt på fellesskap og handlinger enn på personlig tro.",
+        "Derfor beskriver mange forskere religion gjennom flere sider, kalt dimensjoner. Religionshistorikeren Ninian Smart regnet opp sju: ritualer, opplevelser, myter, lære, etikk, fellesskap og materielle uttrykk som bygninger og kunst. Et ritual er en handling som gjentas bevisst etter et fast mønster. En myte er en fortelling om guder eller overnaturlige skikkelser. I dagligtale betyr «myte» gjerne noe usant, men innenfor tradisjonen regnes fortellingen som sann.",
+        "Religionsvitenskap ble et eget fag, atskilt fra teologi, i andre halvdel av 1800-tallet. Språkforskeren Max Müller regnes som grunnleggeren av den sammenlignende delen av faget. Det beskriver og sammenligner religioner uten å rangere dem. Slik var det ikke alltid. Mange mente før at religionene utviklet seg i trinn: fra animisme, troen på at dyr, trær og steder har sjel, til flere guder og til slutt én gud. Den tanken er forlatt."
+      ],
+      "keyPoints": [
+        "Religionene er så ulike at ingen definisjon passer for alle.",
+        "Ninian Smart beskrev religion gjennom sju dimensjoner, blant annet ritualer, myter, lære og fellesskap.",
+        "En myte er i faget en fortelling om guder eller overnaturlige skikkelser, ikke en løgn.",
+        "Religionsvitenskapen beskriver og sammenligner religioner uten å rangere dem.",
+        "Monoteisme er troen på én gud, polyteisme er troen på flere."
+      ],
+      "sources": [
+        {
+          "title": "religion – Store norske leksikon",
+          "url": "https://snl.no/religion"
+        },
+        {
+          "title": "religionsvitenskap – Store norske leksikon",
+          "url": "https://snl.no/religionsvitenskap"
+        },
+        {
+          "title": "religionshistorie – Store norske leksikon",
+          "url": "https://snl.no/religionshistorie"
+        },
+        {
+          "title": "myte (religionsvitenskap) – Store norske leksikon",
+          "url": "https://snl.no/myte_-_religionsvitenskap"
+        },
+        {
+          "title": "ritual – Store norske leksikon",
+          "url": "https://snl.no/ritual"
+        },
+        {
+          "title": "animisme – Store norske leksikon",
+          "url": "https://snl.no/animisme"
+        },
+        {
+          "title": "polyteisme – Store norske leksikon",
+          "url": "https://snl.no/polyteisme"
+        },
+        {
+          "title": "Émile Durkheim – Store norske leksikon",
+          "url": "https://snl.no/%C3%89mile_Durkheim"
+        },
+        {
+          "title": "Max Müller – Store norske leksikon",
+          "url": "https://snl.no/Max_M%C3%BCller"
+        }
+      ],
+      "cards": [
+        {
+          "id": "rel-hva-er-religion-definisjon",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvorfor finnes det ingen definisjon av religion som passer for alle religioner?",
+          "answer": "De er svært ulike i tro og praksis",
+          "distractors": [
+            "De bygger på samme hellige tekst",
+            "De har sluttet å forandre seg",
+            "De holder læren sin hemmelig"
+          ],
+          "explain": "Defineres religion som tro på guder, passer det dårlig for deler av buddhismen og jainismen, der guder betyr lite. Hvilken definisjon man velger, avgjør derfor hva man får øye på.",
+          "hint": "Sammenlign hvor viktig guder er i islam og i buddhismen."
+        },
+        {
+          "id": "rel-hva-er-religion-myte",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva mener religionsforskere med ordet myte?",
+          "answer": "En fortelling om guder eller overnaturlige skikkelser",
+          "distractors": [
+            "En påstand som vitenskapen har motbevist",
+            "En historisk hendelse som er blitt overdrevet",
+            "En regel for hvordan offer skal utføres"
+          ],
+          "explain": "Den nedsettende betydningen er også gammel. Platon satte mytene opp mot de evige ideene, og slik kunne ordet komme til å bety en usann historie. Forskere bruker det uten å ta stilling til om fortellingen er sann.",
+          "hint": "Glem hvordan ordet brukes i avisoverskrifter, og tenk på Tor og Zevs."
+        },
+        {
+          "id": "rel-hva-er-religion-ritual",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva kjennetegner et ritual?",
+          "answer": "Det gjentas bevisst etter et fast mønster",
+          "distractors": [
+            "Det må ledes av en vigslet prest",
+            "Det skjer bare én gang i livet",
+            "Det må være beskrevet i en hellig bok"
+          ],
+          "explain": "Også et håndtrykk er et lite ritual, og nasjonalstater har sine med flagg og sang. Et ritual regnes som religiøst når det bygger på en virkelighet med guder, ånder eller andre overmenneskelige vesener.",
+          "hint": "Tenk på hva et håndtrykk og en gudstjeneste har felles."
+        },
+        {
+          "id": "rel-hva-er-religion-faget",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva gjør religionsvitenskapen når den studerer en religion?",
+          "answer": "Beskriver og sammenligner den med andre",
+          "distractors": [
+            "Avgjør om læren er sann eller falsk",
+            "Forkynner den for dem som ikke kjenner den",
+            "Finner fram til den eneste riktige utgaven"
+          ],
+          "explain": "Teologi har tradisjonelt vært studiet av kristendommen sett innenfra og utdanner blant annet prester. Religionsvitenskapen sprang ut som eget fag på 1800-tallet og bruker metoder som tekststudier, intervju og feltarbeid.",
+          "hint": "Tenk på forskjellen mellom en forsker og en forkynner."
+        },
+        {
+          "id": "rel-hva-er-religion-polyteisme",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles troen på flere guder, som i den norrøne og den greske religionen?",
+          "answer": "Polyteisme",
+          "accept": [
+            "polyteistisk",
+            "polyteismen",
+            "flerguderi"
+          ],
+          "explain": "Gudene blir gjerne skildret som en familie eller et hoff, og ingen av dem er allmektige. Norrøn og gresk religion kalles også etniske religioner, fordi de hørte til bestemte folk. Universalreligioner som buddhisme, kristendom og islam hevder derimot å gjelde for alle mennesker.",
+          "hint": "Ordet begynner med det greske ordet for «mange»."
+        },
+        {
+          "id": "rel-hva-er-religion-smart",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalte Ninian Smart de sju sidene ved religion, som ritualer, myter, lære og etikk?",
+          "answer": "Dimensjoner",
+          "accept": [
+            "dimensjon",
+            "religionens dimensjoner",
+            "sju dimensjoner",
+            "dimensjonene"
+          ],
+          "explain": "Poenget er at alle sidene må med for at beskrivelsen skal bli fullstendig, selv om de veier ulikt fra religion til religion. Senere la Smart til en politisk og en økonomisk side.",
+          "hint": "Ordet brukes også om lengde, bredde og høyde."
+        },
+        {
+          "id": "rel-hva-er-religion-animisme",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles forestillingen om at også dyr, trær, steiner og steder har sjel?",
+          "answer": "Animisme",
+          "accept": [
+            "animismen",
+            "animistisk"
+          ],
+          "explain": "Antropologen Edward Burnett Tylor mente i 1871 at drømmer hadde gitt mennesker ideen om en sjel, og at all religion begynte der. I dag ses slike forestillinger som et trekk ved enkelte tradisjoner, for eksempel den gamle samiske religionen.",
+          "hint": "Ordet er laget av det latinske ordet for sjel."
+        },
+        {
+          "id": "rel-hva-er-religion-muller",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken tysk-britisk språkforsker regnes som grunnleggeren av den sammenlignende religionsvitenskapen?",
+          "answer": "Max Müller",
+          "accept": [
+            "Müller",
+            "Muller",
+            "Max Muller",
+            "Mueller",
+            "Max Mueller"
+          ],
+          "explain": "Han ga ut den indiske Rigveda og redigerte en serie på rundt 50 bind med hellige tekster fra Asia. Slike oversettelser gjorde det mulig å sammenligne religioner på en ny måte.",
+          "hint": "Han var professor i Oxford og sønn av en tysk dikter."
+        },
+        {
+          "id": "rel-hva-er-religion-forklar-trinn",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvorfor forskere har forlatt tanken om at religioner utvikler seg fra «primitive» til høyere former.",
+          "answer": "Tanken var hentet fra utviklingslæren og satte troen på én gud øverst. Den stemmer ikke med det vi vet om religionenes historie, og den rangerer religioner i stedet for å beskrive dem. Animisme og flerguderi er trekk ved enkelte religioner, ikke stadier alle går gjennom.",
+          "checklist": [
+            "Tanken kom fra utviklingslæren",
+            "Den passer ikke med det forskningen viser",
+            "Den rangerer religioner i stedet for å beskrive dem"
+          ],
+          "explain": "Også den motsatte teorien har falt. Noen hevdet tidlig på 1900-tallet at menneskene opprinnelig trodde på én gud og senere glemte det. Det har heller ikke latt seg underbygge.",
+          "hint": "Tenk både på hvor tanken kom fra, og på hva faget skal gjøre i dag."
+        },
+        {
+          "id": "rel-hva-er-religion-durkheim",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Sosiologen Émile Durkheim mente i 1912 at et samfunn egentlig dyrker seg selv når det dyrker det hellige. Hva la han dermed mest vekt på?",
+          "answer": "Samholdet mellom mennesker",
+          "distractors": [
+            "Drømmene som ga ideen om sjelen",
+            "Den enkeltes møte med det hellige",
+            "Frykten for naturkreftene"
+          ],
+          "explain": "Drømmene var Tylors forklaring, og møtet med «det hellige» sto sentralt hos teologen Rudolf Otto. Durkheim spurte i stedet hva religion gjør for et samfunn. Boken hans har preget religionssosiologien siden.",
+          "hint": "Spør hva en sosiolog, i motsetning til en psykolog, er opptatt av."
+        },
+        {
+          "id": "rel-hva-er-religion-dimensjoner-match",
+          "step": 3,
+          "type": "match",
+          "prompt": "Koble eksemplet med siden ved religion det viser best.",
+          "pairs": [
+            {
+              "left": "En fast bønn hver morgen",
+              "right": "Ritualer"
+            },
+            {
+              "left": "Fortellingen om hvordan verden ble til",
+              "right": "Myter"
+            },
+            {
+              "left": "Budet om ikke å stjele",
+              "right": "Etikk"
+            },
+            {
+              "left": "Et tempel med statuer",
+              "right": "Materielle uttrykk"
+            }
+          ],
+          "explain": "I virkeligheten griper sidene inn i hverandre. Den jødiske vårfesten pesach er både en fortelling om befrielsen fra Egypt, et måltid etter fast mønster og et samvær som binder familien sammen.",
+          "hint": "Begynn med det du kan ta på."
+        },
+        {
+          "id": "rel-hva-er-religion-universal",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hva hevder en universalreligion, i motsetning til en etnisk religion?",
+          "answer": "At den gjelder for alle mennesker",
+          "distractors": [
+            "At den er eldre enn alle andre",
+            "At den bare kan arves fra foreldrene",
+            "At den finnes i alle verdens land"
+          ],
+          "explain": "Etniske religioner hører til ett folk eller én kultur, som norrøn religion og jødedom. Buddhisme, kristendom og islam har drevet misjon nettopp fordi de mener at læren angår alle.",
+          "hint": "Tenk på hvorfor noen religioner sender ut misjonærer, mens andre ikke gjør det."
+        },
+        {
+          "id": "rel-hva-er-religion-tid-fag",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Når ble religionsvitenskap et selvstendig universitetsfag, atskilt fra teologi?",
+          "answer": "I andre halvdel av 1800-tallet",
+          "distractors": [
+            "I siste del av middelalderen",
+            "I første halvdel av 1600-tallet",
+            "I andre halvdel av 1900-tallet"
+          ],
+          "explain": "Mange hellige skrifter fra Asia og Midtøsten ble oversatt til europeiske språk i denne perioden. I Norge het faget lenge religionshistorie, og begge navnene er fortsatt i bruk.",
+          "hint": "Det skjedde mens europeiske imperier og språkforskere arbeidet i Asia, i Max Müllers levetid."
+        }
+      ]
+    },
+    {
+      "id": "rel-jodedommen",
+      "title": "Jødedommen",
+      "tier": 2,
+      "prerequisites": [
+        "sam-religioner"
+      ],
+      "summary": "Jødedommen bygger på pakten mellom Gud og det jødiske folket, og den overlevde tapet av tempelet ved å flytte det religiøse livet til hjemmet og synagogen.",
+      "lesson": [
+        "I jødedommen er det sentrale troen på én Gud og på pakten mellom Gud og det jødiske folket. Ifølge Toraen, de fem Mosebøkene, ble pakten inngått med Abraham, og Moses fikk loven på Sinai. Pakten gir både plikter og rettigheter. En av pliktene er å holde sabbaten, den ukentlige hviledagen som minner om skapelsen og pakten.",
+        "Tempelet i Jerusalem var lenge sentrum for gudsdyrkelsen. Babylonerne ødela det første tempelet i 586 f.Kr., og romerne brente det siste i år 70. Da overtok rabbinerne, de lærde, som religiøse ledere. Hjemmet og synagogen, der jøder samles til bønn og studier, ble sentrum. Rabbinernes lovtolkninger og diskusjoner ble samlet i Talmud.",
+        "Jøder har bodd spredt i mange land, i det som kalles diasporaen, og det finnes flere retninger. For ortodokse jøder er den religiøse loven, halakha, bindende. Den omfatter blant annet reglene for hva som er kosher, altså tillatt mat. Reformjøder lar mer være opp til den enkelte. Mange jøder er ikke religiøse, men ser jødedommen som kultur og tilhørighet."
+      ],
+      "keyPoints": [
+        "Kjernen er troen på én Gud og pakten mellom Gud og det jødiske folket.",
+        "Sabbaten varer fra fredag ettermiddag til lørdag kveld og er den viktigste helligdagen.",
+        "Da tempelet falt i år 70, ble hjemmet og synagogen sentrum for det religiøse livet.",
+        "Talmud samler rabbinernes lov, diskusjoner og fortellinger.",
+        "Ortodokse jøder ser den religiøse loven som bindende, reformjøder lar mer være opp til den enkelte."
+      ],
+      "sources": [
+        {
+          "title": "jødedom – Store norske leksikon",
+          "url": "https://snl.no/j%C3%B8dedom"
+        },
+        {
+          "title": "Talmud – Store norske leksikon",
+          "url": "https://snl.no/Talmud"
+        },
+        {
+          "title": "sabbat – Store norske leksikon",
+          "url": "https://snl.no/sabbat"
+        },
+        {
+          "title": "pesach – Store norske leksikon",
+          "url": "https://snl.no/pesach"
+        },
+        {
+          "title": "kosher – Store norske leksikon",
+          "url": "https://snl.no/kosher"
+        },
+        {
+          "title": "tempelet i Jerusalem – Store norske leksikon",
+          "url": "https://snl.no/tempelet_i_Jerusalem"
+        },
+        {
+          "title": "diaspora (jødedom) – Store norske leksikon",
+          "url": "https://snl.no/diaspora_-_j%C3%B8dedom"
+        },
+        {
+          "title": "reformjødedom – Store norske leksikon",
+          "url": "https://snl.no/reformj%C3%B8dedom"
+        },
+        {
+          "title": "synagoge – Store norske leksikon",
+          "url": "https://snl.no/synagoge"
+        },
+        {
+          "title": "jom kippur – Store norske leksikon",
+          "url": "https://snl.no/jom_kippur"
+        },
+        {
+          "title": "Religion i Norge – Store norske leksikon",
+          "url": "https://snl.no/Religion_i_Norge"
+        }
+      ],
+      "cards": [
+        {
+          "id": "rel-jodedommen-pakten",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva står i sentrum for forholdet mellom Gud og det jødiske folket, ifølge jødisk tro?",
+          "answer": "En pakt med plikter og rettigheter",
+          "distractors": [
+            "Et løfte om frelse ved troen alene",
+            "En trosbekjennelse alle må avlegge",
+            "En konge som styrer på Guds vegne"
+          ],
+          "explain": "Rabbinerne lærer at jøder ikke er mer verdifulle enn andre mennesker, bare underlagt andre forpliktelser. Jødedommen har ingen dogmer som alle må bekjenne seg til, og et gudsforhold bygd på tro alene er fremmed for den.",
+          "hint": "Ordet for det Abraham og Gud inngikk, brukes også om avtaler mellom stater."
+        },
+        {
+          "id": "rel-jodedommen-sabbat",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva skal den ukentlige hviledagen, sabbaten, minne om?",
+          "answer": "Skapelsen og pakten med Gud",
+          "distractors": [
+            "Tempelets fall i Jerusalem",
+            "Utvisningen fra Spania",
+            "Kong Davids seier over Goliat"
+          ],
+          "explain": "Rabbinerne har utledet 39 arbeidsforbud, blant annet mot å tenne ild. Ortodokse jøder ser likevel dagen som en glede, viet familien, måltidet og studier. Den begynner fredag ettermiddag, når det tennes to lys i hjemmet.",
+          "hint": "Tenk på hva Gud ifølge første Mosebok gjorde den sjuende dagen."
+        },
+        {
+          "id": "rel-jodedommen-tempelet",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva førte tapet av tempelet i år 70 til for jødedommen?",
+          "answer": "Hjemmet og synagogen ble sentrum",
+          "distractors": [
+            "Presteskapet fikk mer makt",
+            "Offerkulten flyttet til Babylon",
+            "Troen på én Gud ble svekket"
+          ],
+          "explain": "Offerkulten kunne bare foregå i tempelet, og prestene mistet derfor mye av sin betydning. Lovtekstene kunne derimot leses og diskuteres overalt, og dermed ble de lærde viktigere enn prestene.",
+          "hint": "Tenk på hvor jøder kunne samles når det ikke lenger fantes noe sted å ofre."
+        },
+        {
+          "id": "rel-jodedommen-retninger",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er en viktig forskjell mellom ortodokse jøder og reformjøder?",
+          "answer": "Synet på om den religiøse loven er bindende",
+          "distractors": [
+            "Synet på om det finnes én eller flere guder",
+            "Synet på om Toraen er en hellig tekst",
+            "Synet på om sabbaten er en helligdag"
+          ],
+          "explain": "Reformjødedommen oppsto i Tyskland tidlig på 1800-tallet, da jøder fikk borgerrettigheter og tok del i storsamfunnet. Den legger mest vekt på etikken, og kvinner kan bli rabbinere. De to jødiske menighetene i Norge hører til den moderne ortodokse retningen.",
+          "hint": "Tenk på hvor strengt matregler og hviledag blir fulgt."
+        },
+        {
+          "id": "rel-jodedommen-talmud",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva heter verket der rabbinernes lovtolkninger, diskusjoner og fortellinger er samlet?",
+          "answer": "Talmud",
+          "accept": [
+            "Talmuden",
+            "den babylonske Talmud",
+            "babylonske Talmud"
+          ],
+          "explain": "Den mest brukte utgaven ble redigert i Babylonia fram til slutten av 500-tallet. Bare en del er ren lov. Rundt to tredjedeler er visdomsord og fortellinger, og uenigheten mellom de lærde er tatt med.",
+          "hint": "Midt på siden står en kort lovtekst, og rundt den står kommentarer fra mange hundreår."
+        },
+        {
+          "id": "rel-jodedommen-diaspora",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles det at jøder lever spredt i mange land utenfor landet Israel?",
+          "answer": "Diaspora",
+          "accept": [
+            "diasporaen",
+            "jødisk diaspora",
+            "i diaspora"
+          ],
+          "explain": "Askenasene stammer fra jødene i middelalderens Mellom- og Øst-Europa. Sefardene stammer fra dem som ble utvist fra Spania i 1492 og Portugal noen år senere. Mizrahim har bodd i Midtøsten, Jemen og Kaukasus siden oldtiden.",
+          "hint": "Ordet er gresk og brukes i dag også om andre folk som lever spredt."
+        },
+        {
+          "id": "rel-jodedommen-kosher",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilket ord brukes om mat som er tillatt etter de jødiske matreglene?",
+          "answer": "Kosher",
+          "accept": [
+            "koscher",
+            "kasher",
+            "koscher mat",
+            "kosher mat"
+          ],
+          "explain": "Svin og skalldyr er ikke tillatt, og kjøtt og melk holdes fra hverandre. Dyrene skal slaktes rituelt. Slik slakting er forbudt ved lov i Norge, så norske jøder må importere kjøttet.",
+          "hint": "Ordet er hebraisk, og det motsatte heter terefa."
+        },
+        {
+          "id": "rel-jodedommen-synagoge",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles huset der jøder samles til bønn, studier og gudstjeneste?",
+          "answer": "Synagoge",
+          "accept": [
+            "synagogen",
+            "sjul",
+            "schul"
+          ],
+          "explain": "Skapet med Tora-rullene står på veggen som vender mot Jerusalem, og over det brenner et evig lys til minne om tempelet. Det trengs ingen rabbiner for å holde gudstjeneste. I ortodokse menigheter kreves det derimot ti voksne menn.",
+          "hint": "I Norge finnes slike hus i Oslo og Trondheim."
+        },
+        {
+          "id": "rel-jodedommen-forklar-tempelet",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvordan jødedommen kunne leve videre etter at romerne brente tempelet i Jerusalem.",
+          "answer": "Tempelkulten med prester og offer tok slutt. Rabbinerne tolket loven på nytt og la vekten på bønn, studier, hjemmet og synagogen. Slik kunne religionen utøves hvor som helst, også av jøder som bodde spredt i andre land.",
+          "checklist": [
+            "Offerkulten og prestenes rolle tok slutt",
+            "Rabbinerne overtok som ledere",
+            "Religionen kunne utøves hjemme og i synagogen, hvor som helst"
+          ],
+          "explain": "Det hadde skjedd noe lignende før. Etter det første tempelets fall i 586 f.Kr. ble mange ført til Babylon, og der ble bønn og studier viktigere. Den formen for jødedom som vokste fram etter år 70, var nesten enerådende til 1700-tallet.",
+          "hint": "Tenk på hvem som ledet før og etter, og på hvor religionen kunne utøves."
+        },
+        {
+          "id": "rel-jodedommen-pesach",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Under vårfesten pesach spiser familien usyret brød og forteller om utferden fra Egypt. Hva er hensikten?",
+          "answer": "At alle skal oppleve befrielsen som sin egen",
+          "distractors": [
+            "At familien skal sone årets synder",
+            "At barna skal bli religiøst voksne",
+            "At høstens avling skal velsignes"
+          ],
+          "explain": "Det yngste barnet stiller fire faste spørsmål om hva som skiller denne natten fra andre. Soningen hører til jom kippur, forsoningsdagen med faste og bønn om tilgivelse. En gutt blir religiøst voksen når han er 13 år, og det markeres med bar mitzva.",
+          "hint": "Tenk på hvorfor en gammel fortelling gjenfortelles ved bordet hvert eneste år."
+        },
+        {
+          "id": "rel-jodedommen-tidslinje",
+          "step": 3,
+          "type": "order",
+          "prompt": "Sett hendelsene i jødenes historie i riktig rekkefølge.",
+          "items": [
+            {
+              "label": "Babylonerne ødelegger det første tempelet",
+              "year": -586
+            },
+            {
+              "label": "Det andre tempelet innvies",
+              "year": -515
+            },
+            {
+              "label": "Romerne brenner tempelet",
+              "year": 70
+            },
+            {
+              "label": "Jødene utvises fra Spania",
+              "year": 1492
+            }
+          ],
+          "explain": "Perserkongen Kyros lot jødene vende hjem fra Babylon, og tempelet ble bygd opp igjen. Etter år 70 ble det aldri gjenreist. Jødene fra Spania slo seg blant annet ned i Nord-Afrika og på Balkan.",
+          "hint": "Én av hendelsene falt i samme år som Columbus krysset Atlanteren."
+        },
+        {
+          "id": "rel-jodedommen-jom-kippur",
+          "step": 4,
+          "type": "text",
+          "prompt": "Hva heter forsoningsdagen, den mest alvorlige dagen i det jødiske året?",
+          "answer": "Jom kippur",
+          "accept": [
+            "yom kippur",
+            "jom kipur",
+            "yom kipur"
+          ],
+          "explain": "Fasten varer i 25 timer. Rabbinerne lærer at Gud kan tilgi synder mot Gud, men at urett mot andre mennesker først må gjøres opp med dem det gjelder. Derfor er det vanlig å rydde opp i konflikter før dagen kommer.",
+          "hint": "Dagen avslutter ti dagers bot som begynner med det jødiske nyttåret."
+        },
+        {
+          "id": "rel-jodedommen-askenaser",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hvem er askenasene?",
+          "answer": "Etterkommere av jøder i Mellom- og Øst-Europa",
+          "distractors": [
+            "Etterkommere av jøder som ble utvist fra Spania",
+            "Etterkommere av jøder i Jemen og Kaukasus",
+            "Etterkommere av jøder i Etiopia"
+          ],
+          "explain": "Det kulturelle skillet mellom gruppene finnes fortsatt, blant annet i melodier og skikker i synagogen, men det er mindre skarpt enn før. De som ble utvist fra Spania, kalles sefarder.",
+          "hint": "Mange av dem kaller synagogen «Schul», et jiddisk ord som ligner tysk."
+        }
+      ]
+    },
+    {
+      "id": "rel-kristendommen",
+      "title": "Kristendommens oppkomst og kirkens deling",
+      "tier": 2,
+      "prerequisites": [
+        "sam-religioner",
+        "vh-romerriket"
+      ],
+      "years": {
+        "from": 30,
+        "to": 1054
+      },
+      "summary": "En liten jødisk bevegelse rundt Jesus ble Romerrikets statsreligion, og kirken ble senere delt i en katolsk og en ortodoks del.",
+      "lesson": [
+        "Jesus fra Nasaret og de første tilhengerne hans var jøder. Han ble korsfestet i Jerusalem omkring år 30, og tilhengerne var overbevist om at han var stått opp fra de døde. Bevegelsen begynte som en retning innenfor jødedommen. Apostelen Paulus forkynte for ikke-jøder og grunnla menigheter rundt det østlige Middelhavet. Omkring år 100 framsto kristendommen som en egen religion.",
+        "De kristne ble først forfulgt i Romerriket, men i 313 fikk de religionsfrihet under keiser Konstantin. Kirkemøtet i Nikea i 325 slo fast at Kristus er av samme vesen som Gud Fader. Slik vokste treenighetslæren fram: Gud er én, men tre personer, nemlig Faderen, Sønnen og Den hellige ånd. I 380 ble kristendommen statsreligion.",
+        "Kirken i vest brukte latin og hadde paven i Roma som leder. Kirkene i øst beholdt selvstyret. De to delene gled fra hverandre, og i det store skismaet i 1054 bannlyste de hverandre. Siden har den katolske kirken i vest og den ortodokse i øst vært atskilt. Med reformasjonen på 1500-tallet ble vestkirken delt igjen. De tre hovedgruppene i dag er katolikker, ortodokse og protestanter."
+      ],
+      "keyPoints": [
+        "Kristendommen begynte som en jødisk bevegelse rundt Jesus fra Nasaret.",
+        "Paulus spredte budskapet til ikke-jøder.",
+        "De kristne fikk religionsfrihet i 313, og kirkemøtet i Nikea i 325 slo fast at Kristus er av samme vesen som Gud.",
+        "I 1054 ble kirken delt i en katolsk del i vest og en ortodoks del i øst.",
+        "De tre hovedgruppene i dag er katolikker, ortodokse og protestanter."
+      ],
+      "sources": [
+        {
+          "title": "kristendom – Store norske leksikon",
+          "url": "https://snl.no/kristendom"
+        },
+        {
+          "title": "Jesus – Store norske leksikon",
+          "url": "https://snl.no/Jesus"
+        },
+        {
+          "title": "Paulus (apostel) – Store norske leksikon",
+          "url": "https://snl.no/Paulus_-_apostel"
+        },
+        {
+          "title": "treenigheten – Store norske leksikon",
+          "url": "https://snl.no/treenigheten"
+        },
+        {
+          "title": "Konstantin den store – Store norske leksikon",
+          "url": "https://snl.no/Konstantin_den_store"
+        },
+        {
+          "title": "kristendommens historie – Store norske leksikon",
+          "url": "https://snl.no/kristendommens_historie"
+        },
+        {
+          "title": "det store skisma – Store norske leksikon",
+          "url": "https://snl.no/det_store_skisma"
+        },
+        {
+          "title": "katolisismens historie – Store norske leksikon",
+          "url": "https://snl.no/katolisismens_historie"
+        },
+        {
+          "title": "den ortodokse kirke – Store norske leksikon",
+          "url": "https://snl.no/den_ortodokse_kirke"
+        },
+        {
+          "title": "sakrament – Store norske leksikon",
+          "url": "https://snl.no/sakrament"
+        },
+        {
+          "title": "pave – Store norske leksikon",
+          "url": "https://snl.no/pave"
+        },
+        {
+          "title": "Felleserklæringen fra pave Paul 6. og patriark Athenagoras, 7. desember 1965 – Vatikanet",
+          "url": "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html"
+        }
+      ],
+      "cards": [
+        {
+          "id": "rel-kristendommen-jesus-jode",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvilken religion tilhørte Jesus og de første tilhengerne hans?",
+          "answer": "Jødedommen",
+          "distractors": [
+            "Kristendommen",
+            "Den romerske religionen",
+            "Den greske religionen"
+          ],
+          "explain": "Ingen historiske kilder bekrefter at Jesus ville stifte en ny religion. At han levde, regnes som lite tvilsomt. Også den jødiske historikeren Josefus og romeren Tacitus nevner ham og korsfestelsen.",
+          "hint": "Tenk på hvilket folk han ble født inn i, og hvilket tempel han besøkte i Jerusalem."
+        },
+        {
+          "id": "rel-kristendommen-treenighet",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva går den kristne læren om treenigheten ut på?",
+          "answer": "Gud er én, men tre personer",
+          "distractors": [
+            "Det finnes tre likeverdige guder",
+            "Jesus var den siste av tre profeter",
+            "Verden har tre atskilte deler"
+          ],
+          "explain": "Bibelen har ingen ferdig lære om dette. Den ble til gjennom lange diskusjoner i oldkirken. Jødedom og islam avviser den, fordi de lærer at Gud er udelelig.",
+          "hint": "Læren skal forene troen på Jesus som guddommelig med det første av de ti bud."
+        },
+        {
+          "id": "rel-kristendommen-skismaet",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva skjedde i det store skismaet i 1054?",
+          "answer": "Kirken ble delt i en katolsk og en ortodoks del",
+          "distractors": [
+            "Luther brøt med paven og dannet en egen kirke",
+            "Kristendommen ble statsreligion i Romerriket",
+            "Paven flyttet fra Roma til Konstantinopel"
+          ],
+          "explain": "Skisma betyr splittelse. I 1965 opphevet paven og patriarken av Konstantinopel bannlysningene fra 1054 og beklaget dem, men de skrev selv at det ikke var nok til å fjerne uenighetene. Kirkene er fortsatt atskilt.",
+          "hint": "Tenk på hvorfor kristne i Russland og Hellas ikke har noen leder i Roma."
+        },
+        {
+          "id": "rel-kristendommen-hovedgrupper",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvilke tre hovedgrupper er det vanlig å dele verdens kristne i?",
+          "answer": "Katolikker, ortodokse og protestanter",
+          "distractors": [
+            "Katolikker, lutheranere og baptister",
+            "Ortodokse, anglikanere og metodister",
+            "Protestanter, pinsevenner og mormonere"
+          ],
+          "explain": "Omtrent halvparten av alle kristne er katolikker, og de ortodokse utgjør rundt 260 millioner. Katolikker og ortodokse har sju sakramenter, mens protestantiske kirker regner bare dåp og nattverd som sakramenter.",
+          "hint": "To av gruppene skilte lag i 1054, og den tredje kom til på 1500-tallet."
+        },
+        {
+          "id": "rel-kristendommen-paulus",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken apostel forfulgte først de kristne, men ble den viktigste misjonæren blant ikke-jøder?",
+          "answer": "Paulus",
+          "accept": [
+            "Apostelen Paulus",
+            "Saulus",
+            "Saul",
+            "Sankt Paulus",
+            "Paulus fra Tarsos"
+          ],
+          "explain": "Brevene hans fra 50-årene er eldre enn evangeliene. Han har tradisjonelt fått æren for 13 av skriftene i Det nye testamentet. I dag regner forskere sju av dem som sikkert hans egne.",
+          "hint": "Livet hans snudde på veien til Damaskus."
+        },
+        {
+          "id": "rel-kristendommen-nikea",
+          "step": 2,
+          "type": "text",
+          "prompt": "I hvilken by ble det holdt et kirkemøte i 325 som slo fast at Kristus er av samme vesen som Gud?",
+          "answer": "Nikea",
+          "accept": [
+            "Nicea",
+            "Nikaia",
+            "Nikea i Lilleasia",
+            "Nicaea",
+            "kirkemøtet i Nikea"
+          ],
+          "explain": "Motparten, presten Arius, mente at Sønnen var skapt av Faderen og underordnet ham. Keiser Konstantin innkalte til møtet fordi han ville ha enhet i kirken for rikets skyld. Striden fortsatte likevel til et nytt møte i Konstantinopel i 381.",
+          "hint": "Trosbekjennelsen fra møtet har navn etter byen og leses fortsatt i mange kirker."
+        },
+        {
+          "id": "rel-kristendommen-paven",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken tittel har biskopen av Roma, som leder den katolske kirken?",
+          "answer": "Pave",
+          "accept": [
+            "Paven",
+            "den katolske paven"
+          ],
+          "explain": "Tittelen kommer av et latinsk ord for far. Katolikker ser ham som apostelen Peters etterfølger. De ortodokse kirkene har ikke noe felles overhode, og patriarken i Konstantinopel regnes bare som den første blant likemenn.",
+          "hint": "Han velges av kardinalene i Det sixtinske kapell."
+        },
+        {
+          "id": "rel-kristendommen-konstantin",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hva betydde keiser Konstantin for de kristne fra 313?",
+          "answer": "De fikk religionsfrihet og støtte fra keiseren",
+          "distractors": [
+            "De fikk forbud mot å samles i Roma",
+            "De ble tvunget til å ofre til keiseren",
+            "De ble eneste tillatte religion i riket"
+          ],
+          "explain": "Statsreligion ble kristendommen først i 380, under keiser Theodosius. Hvor from Konstantin var, er vanskelig å vite, og han ble døpt først på dødsleiet. Men lite tyder på at han bare utnyttet kristendommen.",
+          "hint": "Avtalen fra dette året kalles gjerne Milano-ediktet."
+        },
+        {
+          "id": "rel-kristendommen-forklar-ost-vest",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvorfor kirken i øst og kirken i vest gled fra hverandre før bruddet i 1054.",
+          "answer": "De utviklet seg ulikt over lang tid. Vest brukte latin og samlet makten hos paven, mens øst brukte gresk og beholdt selvstyrte kirker som ikke godtok paven som leder. De var også uenige om læren, blant annet om Den hellige ånd utgår fra Faderen alene eller også fra Sønnen.",
+          "checklist": [
+            "Ulike språk og kulturer",
+            "Uenighet om pavens makt",
+            "Uenighet om læren om Den hellige ånd"
+          ],
+          "explain": "Året 1054 er en milepæl i en lang prosess. Da korsfarere fra vest plyndret det kristne Konstantinopel i 1204, ble bruddet også følelsesmessig endelig.",
+          "hint": "Tenk på språk, på hvem som skulle bestemme, og på selve læren."
+        },
+        {
+          "id": "rel-kristendommen-tidslinje",
+          "step": 3,
+          "type": "order",
+          "prompt": "Sett hendelsene i kirkens tidlige historie i riktig rekkefølge.",
+          "items": [
+            {
+              "label": "Jesus blir korsfestet (omkring)",
+              "year": 30
+            },
+            {
+              "label": "De kristne får religionsfrihet i Romerriket",
+              "year": 313
+            },
+            {
+              "label": "Kirkemøtet i Nikea",
+              "year": 325
+            },
+            {
+              "label": "Kristendommen blir romersk statsreligion",
+              "year": 380
+            },
+            {
+              "label": "Øst- og vestkirken bannlyser hverandre",
+              "year": 1054
+            }
+          ],
+          "explain": "Det gikk under 70 år fra kristendommen ble tillatt til den ble statens egen religion. Keiserens støtte gjorde kirken mektig, men ga også keiseren innflytelse over læren.",
+          "hint": "Kristendommen måtte være tillatt før biskopene kunne samles til et stort møte."
+        },
+        {
+          "id": "rel-kristendommen-hvorfor-paulus",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Hvorfor ble Paulus så viktig for kristendommens utbredelse?",
+          "answer": "Han rettet budskapet også til ikke-jøder",
+          "distractors": [
+            "Han skrev de fire evangeliene",
+            "Han fikk støtte fra den romerske keiseren",
+            "Han var den fremste av Jesu tolv disipler"
+          ],
+          "explain": "På et møte i Jerusalem omkring år 48 ble man enig om at han skulle ha ansvar for misjonen blant ikke-jøder. Selv så han seg fortsatt som jøde. I nyere forskning tolkes omvendelsen hans derfor som et kall til å nå andre folk, ikke som et brudd med jødedommen.",
+          "hint": "Tenk på hvem som kunne bli med, og på hvor han reiste."
+        },
+        {
+          "id": "rel-kristendommen-aar-1054",
+          "step": 4,
+          "type": "year",
+          "prompt": "Hvilket år regnes som bruddet mellom den katolske og den ortodokse kirken?",
+          "answer": "1054",
+          "explain": "Bannlysningene var rettet mot bestemte personer: patriarken Mikael Kerularios og noen få andre på den ene siden, pavens utsendinger på den andre. Da de ble opphevet i 1965, het det at følgene var blitt langt større enn noen hadde ment.",
+          "hint": "Det skjedde noen tiår etter slaget på Stiklestad."
+        },
+        {
+          "id": "rel-kristendommen-sakramenter",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hvilke to handlinger regner Den norske kirke og andre protestantiske kirker som sakramenter?",
+          "answer": "Dåp og nattverd",
+          "distractors": [
+            "Dåp og konfirmasjon",
+            "Nattverd og ekteskap",
+            "Konfirmasjon og skriftemål"
+          ],
+          "explain": "Begrunnelsen er at bare disse to både har et synlig tegn, vann eller brød og vin, og er innstiftet av Jesus selv. Katolikker og ortodokse regner også med blant annet ekteskap, prestevigsel og sykesalving.",
+          "hint": "Begge bruker noe helt konkret, som vann eller vin."
+        }
+      ]
+    },
+    {
+      "id": "rel-islam",
+      "title": "Islam",
+      "tier": 2,
+      "prerequisites": [
+        "sam-religioner"
+      ],
+      "summary": "Islam vokste fram rundt Muhammed i Mekka og Medina på 600-tallet, og er i dag en verdensreligion med flest tilhengere i Sør- og Sørøst-Asia.",
+      "lesson": [
+        "Islam betyr underkastelse eller hengivelse under Gud. Ifølge muslimsk tro fikk Muhammed åpenbaringer fra Gud i Mekka fra år 610. Der møtte han motstand, og i 622 utvandret han til Medina, der det første islamske samfunnet tok form. Den islamske kalenderen regnes fra denne utvandringen, som kalles hijra. Da Muhammed døde i 632, hersket han over det meste av Den arabiske halvøy.",
+        "De religiøse pliktene for voksne muslimer samles i de fem søylene: trosbekjennelsen, bønnen, avgiften til trengende, fasten i måneden ramadan og pilegrimsferden til Mekka. Ved siden av Koranen bygger muslimer på hadith, fortellinger om hva Muhammed sa og gjorde. Ut fra disse kildene har de lærde utviklet sharia, den religiøse loven. Den er en lang tolkningstradisjon, ikke én lovbok.",
+        "Etter Muhammeds død var det uenighet om hvem som skulle lede muslimene. De som ville ha fetteren og svigersønnen Ali, ble opphavet til sjiaislam. De som ville velge en leder, en kalif, ble opphavet til sunniislam, som i dag samler rundt 85 prosent av muslimene. Bare omtrent én av ti muslimer er araber. De største gruppene bor i Sør- og Sørøst-Asia."
+      ],
+      "keyPoints": [
+        "Muhammeds utvandring fra Mekka til Medina i 622 er starten på den islamske kalenderen.",
+        "De fem søylene er trosbekjennelse, bønn, avgift til trengende, faste og pilegrimsferd.",
+        "Sharia er en tolkningstradisjon bygd på Koranen og hadith, ikke én lovbok.",
+        "Skillet mellom sunni og sjia begynte med uenighet om hvem som skulle lede etter Muhammed.",
+        "De fleste muslimer er ikke arabere, men bor i Sør- og Sørøst-Asia."
+      ],
+      "sources": [
+        {
+          "title": "islam – Store norske leksikon",
+          "url": "https://snl.no/islam"
+        },
+        {
+          "title": "Muhammed – Store norske leksikon",
+          "url": "https://snl.no/Muhammed"
+        },
+        {
+          "title": "hijra – Store norske leksikon",
+          "url": "https://snl.no/hijra"
+        },
+        {
+          "title": "islams fem søyler – Store norske leksikon",
+          "url": "https://snl.no/islams_fem_s%C3%B8yler"
+        },
+        {
+          "title": "ramadan – Store norske leksikon",
+          "url": "https://snl.no/ramadan"
+        },
+        {
+          "title": "hajj – Store norske leksikon",
+          "url": "https://snl.no/hajj"
+        },
+        {
+          "title": "Kaba – Store norske leksikon",
+          "url": "https://snl.no/Kaba"
+        },
+        {
+          "title": "salah – Store norske leksikon",
+          "url": "https://snl.no/salah"
+        },
+        {
+          "title": "hadith – Store norske leksikon",
+          "url": "https://snl.no/hadith"
+        },
+        {
+          "title": "sharia – Store norske leksikon",
+          "url": "https://snl.no/sharia"
+        },
+        {
+          "title": "sunni- og sjiaislam – Store norske leksikon",
+          "url": "https://snl.no/sunni-_og_sjiaislam"
+        },
+        {
+          "title": "sjiaislam – Store norske leksikon",
+          "url": "https://snl.no/sjiaislam"
+        }
+      ],
+      "cards": [
+        {
+          "id": "rel-islam-soyler",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er islams fem søyler?",
+          "answer": "De religiøse pliktene for voksne muslimer",
+          "distractors": [
+            "De viktigste moskeene i Mekka og Medina",
+            "De første etterfølgerne etter Muhammed",
+            "De store delene Koranen er inndelt i"
+          ],
+          "explain": "På arabisk heter de shahada (trosbekjennelsen), salah (bønnen), zakat (avgiften), sawm (fasten) og hajj (pilegrimsferden). Hajj gjelder bare dem som har helse og råd til den. Barn har ingen religiøse plikter før etter puberteten.",
+          "hint": "Tenk på hva en troende skal gjøre, ikke på bygninger."
+        },
+        {
+          "id": "rel-islam-uenighet",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva handlet uenigheten som delte muslimene i sunni og sjia, først om?",
+          "answer": "Hvem som skulle lede etter Muhammed",
+          "distractors": [
+            "Om det finnes én eller flere guder",
+            "Om Koranen var Guds ord",
+            "Hvilken by som var den helligste"
+          ],
+          "explain": "Begge retninger deler Koranen, fasten og pilegrimsferden. For sunnimuslimer var Ali den fjerde kalifen. For de fleste sjiamuslimer var han den første av tolv imamer, som både var politiske og åndelige ledere. Sjiamuslimer er i flertall blant annet i Iran og Irak.",
+          "hint": "Tenk på problemet som oppsto da profeten døde uten en etterfølger alle var enige om."
+        },
+        {
+          "id": "rel-islam-utbredelse",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvor bor de største gruppene av verdens muslimer?",
+          "answer": "I Sør- og Sørøst-Asia",
+          "distractors": [
+            "På Den arabiske halvøy",
+            "I Nord-Afrika",
+            "I Midtøsten og Tyrkia"
+          ],
+          "explain": "Indonesia, Pakistan, India og Bangladesh har de største muslimske befolkningene. Den rituelle bønnen utføres likevel på arabisk, fordi den består av vers fra Koranen.",
+          "hint": "Tenk på hvilke land med muslimsk flertall som har flest innbyggere."
+        },
+        {
+          "id": "rel-islam-hijra",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvilken hendelse regner den islamske kalenderen fra?",
+          "answer": "Muhammeds utvandring til Medina",
+          "distractors": [
+            "Muhammeds fødsel i Mekka",
+            "Muhammeds første åpenbaring",
+            "Muhammeds død og begravelse"
+          ],
+          "explain": "Valget ble tatt av kalif Umar i 637. I Medina fikk de troende for første gang et samfunn med egne lover og egen ledelse, og utvandringen regnes som bruddet med den gamle, førislamske tiden.",
+          "hint": "Tenk på når de troende gikk fra å være en forfulgt gruppe til å bli et eget samfunn."
+        },
+        {
+          "id": "rel-islam-ramadan",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva heter måneden da muslimer faster fra daggry til solnedgang?",
+          "answer": "Ramadan",
+          "accept": [
+            "ramadhan",
+            "ramazan",
+            "måneden ramadan"
+          ],
+          "explain": "Måneden minner om Muhammeds første åpenbaring. Syke, gamle, reisende, gravide og barn er fritatt. Måltidet etter solnedgang, iftar, samler ofte hele familien, og fasten avsluttes med festen id al-fitr.",
+          "hint": "Det er den niende måneden i den islamske kalenderen."
+        },
+        {
+          "id": "rel-islam-mekka",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken by skal alle muslimer som kan, reise til på pilegrimsferd minst én gang i livet?",
+          "answer": "Mekka",
+          "accept": [
+            "Mecca",
+            "Makkah",
+            "Mekka i Saudi-Arabia"
+          ],
+          "explain": "Pilegrimene går sju ganger rundt helligdommen Kaba, som muslimer verden over vender seg mot i bønn. Ifølge tradisjonen ble den gjenreist av Abraham og Ismael. Også før islam dro folk på pilegrimsferd dit.",
+          "hint": "Muhammed ble født der omkring år 570."
+        },
+        {
+          "id": "rel-islam-hadith",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles fortellingene om hva Muhammed sa og gjorde, som muslimer bygger på ved siden av Koranen?",
+          "answer": "Hadith",
+          "accept": [
+            "hadither",
+            "hadithene",
+            "hadithen",
+            "hadith-samlingene"
+          ],
+          "explain": "De ble samlet og skrevet ned i århundrene etter Muhammeds død, og de lærde vurderte hvilke som var pålitelige. Sjiamuslimene har egne samlinger, som også omfatter beretninger om imamene.",
+          "hint": "Det arabiske ordet betyr «fortelling»."
+        },
+        {
+          "id": "rel-islam-sharia",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hva er sharia?",
+          "answer": "Den religiøse loven, tolket av lærde gjennom århundrer",
+          "distractors": [
+            "En lovbok Muhammed skrev i Medina",
+            "Et råd av geistlige som styrer alle muslimer",
+            "Den eldste arabiske utgaven av Koranen"
+          ],
+          "explain": "Sharia omfatter både regler for bønn og faste og regler for blant annet familie og straff. Sunniislam har fire lovskoler som kom til ulike svar. Hvordan loven tolkes og brukes i dag, varierer sterkt fra land til land og fra person til person.",
+          "hint": "Ordet henger sammen med «vei»."
+        },
+        {
+          "id": "rel-islam-forklar-sunni-sjia",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvordan muslimene ble delt i sunni og sjia.",
+          "answer": "Muhammed døde i 632, og de troende var uenige om hvem som skulle lede dem. Noen mente at lederen måtte være Ali, profetens fetter og svigersønn. De ble kalt Alis parti, shi’at Ali. Andre mente at fellesskapet skulle velge en kalif, og av dem vokste sunniislam fram.",
+          "checklist": [
+            "Uenigheten kom etter Muhammeds død",
+            "Den ene siden ville ha Ali fra profetens familie",
+            "Den andre siden ville at fellesskapet skulle velge en leder"
+          ],
+          "explain": "Selve navnene kom i vanlig bruk først mot slutten av 900-tallet. Et viktig minne for sjiamuslimer er slaget ved Karbala i 680, der Alis sønn Husayn ble drept. Det markeres hvert år med ti dagers sorg.",
+          "hint": "Tenk på år 632 og på hva de to sidene la vekt på: slekt eller valg."
+        },
+        {
+          "id": "rel-islam-soyler-match",
+          "step": 3,
+          "type": "match",
+          "prompt": "Koble det arabiske ordet med plikten det står for.",
+          "pairs": [
+            {
+              "left": "Shahada",
+              "right": "Trosbekjennelsen"
+            },
+            {
+              "left": "Salah",
+              "right": "Den daglige bønnen"
+            },
+            {
+              "left": "Zakat",
+              "right": "Avgiften til trengende"
+            },
+            {
+              "left": "Hajj",
+              "right": "Pilegrimsferden"
+            }
+          ],
+          "explain": "Den siste av de fem, fasten, heter sawm. I sunniislam er avgiften vanligvis 2,5 prosent av årlig overskudd. Å si trosbekjennelsen slår fast to ting: at det finnes én Gud, og at Muhammed er profeten hans.",
+          "hint": "Begynn med ordet som er i nyhetene når enorme folkemengder samles i Saudi-Arabia."
+        },
+        {
+          "id": "rel-islam-maanekalender",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Ramadan kan falle både om sommeren og om vinteren. Hvorfor flytter den seg?",
+          "answer": "Den islamske kalenderen følger månen",
+          "distractors": [
+            "De lærde avtaler en ny dato hvert år",
+            "Fasten legges til den kjøligste årstiden",
+            "Tidspunktet følger den kristne påsken"
+          ],
+          "explain": "Tolv månemåneder gir et år på 354 eller 355 dager. Høytidene kommer derfor ti–elleve dager tidligere for hvert år. I land langt mot nord blir fastedagen lang når måneden faller om sommeren.",
+          "hint": "Tenk på hva på himmelen som avgjør når en måned begynner."
+        },
+        {
+          "id": "rel-islam-aar-622",
+          "step": 4,
+          "type": "year",
+          "prompt": "Hvilket år utvandret Muhammed fra Mekka til Medina?",
+          "answer": "622",
+          "explain": "Året er år 1 i den islamske kalenderen. Åtte år senere vendte Muhammed tilbake og inntok Mekka, og han renset Kaba for gudebilder.",
+          "hint": "Det var tolv år etter den første åpenbaringen og ti år før han døde."
+        },
+        {
+          "id": "rel-islam-iran",
+          "step": 4,
+          "type": "choice",
+          "prompt": "I hvilket land har sjiaislam vært statsreligion siden 1501?",
+          "answer": "Iran",
+          "distractors": [
+            "Saudi-Arabia",
+            "Tyrkia",
+            "Pakistan"
+          ],
+          "explain": "Også Irak, Aserbajdsjan og Bahrain har sjiamuslimsk flertall. Da Iran ble en stormakt på 1500-tallet, ble retningen brukt til å samle folket mot det sunnimuslimske osmanske riket.",
+          "hint": "Landet het Persia fram til 1935."
+        }
+      ]
+    },
+    {
+      "id": "rel-hinduismen",
+      "title": "Hinduismen",
+      "tier": 2,
+      "prerequisites": [
+        "sam-religioner"
+      ],
+      "summary": "Hinduismen er et mangfold av tradisjoner fra India, holdt sammen av tanker om plikt, gjenfødelse og frigjøring.",
+      "lesson": [
+        "Hinduisme er et samlenavn på mange tradisjoner fra India. Den har verken stifter, felles trosbekjennelse eller øverste ledelse. De eldste hellige tekstene er Vedaene. I de senere upanishadene finner vi læren om gjenfødelse og tanken om at menneskets innerste selv, atman, hører sammen med brahman, verdensaltet. For mange er livets endelige mål moksha, frihet fra gjenfødelsene.",
+        "Mange guder tilbes, og mange hinduer har et særlig forhold til én av dem. Vishnu beskytter verden og stiger ned på jorda i skikkelser, kalt avatarer, som Krishna og Rama. Shiva er både asketen som mediterer i fjellene, og danseren som skaper og ødelegger verden. Gudinnen kan være Durga, som kjemper mot demoner. Den viktigste formen for tilbedelse heter puja: Guden, til stede i en statue, får mat og stell som en æret gjest, i tempelet eller hjemme.",
+        "Dharma er den rette ordenen i verden og pliktene den gir hver enkelt, ut fra blant annet alder og plass i samfunnet. I Bhagavadgita forklarer Krishna krigeren Arjuna at han skal gjøre sin plikt uten å tenke på egen vinning. I kastesystemet fødes folk inn i grupper med ulik rang. India har forbudt diskriminering på grunn av kaste, men systemet spiller fortsatt en rolle."
+      ],
+      "keyPoints": [
+        "Hinduismen er et mangfold uten felles stifter, trosbekjennelse eller ledelse.",
+        "Moksha er frihet fra rundgangen av fødsel og død.",
+        "Dharma er den rette ordenen og pliktene den gir hver enkelt.",
+        "Vishnu stiger ned på jorda i skikkelser som Krishna og Rama når verden er truet.",
+        "I puja blir guden behandlet som en æret gjest."
+      ],
+      "sources": [
+        {
+          "title": "hinduisme – Store norske leksikon",
+          "url": "https://snl.no/hinduisme"
+        },
+        {
+          "title": "moksha – Store norske leksikon",
+          "url": "https://snl.no/moksha"
+        },
+        {
+          "title": "dharma – Store norske leksikon",
+          "url": "https://snl.no/dharma"
+        },
+        {
+          "title": "karma – Store norske leksikon",
+          "url": "https://snl.no/karma"
+        },
+        {
+          "title": "puja – Store norske leksikon",
+          "url": "https://snl.no/puja"
+        },
+        {
+          "title": "Bhagavadgita – Store norske leksikon",
+          "url": "https://snl.no/Bhagavadgita"
+        },
+        {
+          "title": "Vishnu – Store norske leksikon",
+          "url": "https://snl.no/Vishnu"
+        },
+        {
+          "title": "Shiva – Store norske leksikon",
+          "url": "https://snl.no/Shiva"
+        },
+        {
+          "title": "Veda – Store norske leksikon",
+          "url": "https://snl.no/Veda"
+        },
+        {
+          "title": "kaster – Store norske leksikon",
+          "url": "https://snl.no/kaster"
+        },
+        {
+          "title": "divali – Store norske leksikon",
+          "url": "https://snl.no/divali"
+        },
+        {
+          "title": "atman – Store norske leksikon",
+          "url": "https://snl.no/atman"
+        },
+        {
+          "title": "brahman – Store norske leksikon",
+          "url": "https://snl.no/brahman"
+        },
+        {
+          "title": "avatar (IT) – Store norske leksikon",
+          "url": "https://snl.no/avatar_-_IT"
+        }
+      ],
+      "cards": [
+        {
+          "id": "rel-hinduismen-mangfold",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvorfor kalles hinduisme et samlenavn og ikke én enhetlig religion?",
+          "answer": "Den mangler felles lære og ledelse",
+          "distractors": [
+            "Den er satt sammen av islam og buddhisme",
+            "Den har skiftet hellig bok flere ganger",
+            "Den ble delt i to av kolonimaktene"
+          ],
+          "explain": "Mange av retningene innenfor hinduismen har derimot både stiftere, lære og faste organisasjoner. Rundt 1,2 milliarder mennesker regnes som hinduer, de aller fleste i India og Nepal. Også på den indonesiske øya Bali er flertallet hinduer.",
+          "hint": "Sammenlign med den katolske kirken, som har pave og trosbekjennelse."
+        },
+        {
+          "id": "rel-hinduismen-moksha",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva betyr moksha i hinduismen?",
+          "answer": "Frihet fra gjenfødelsene",
+          "distractors": [
+            "Offer til de vediske gudene",
+            "Pilegrimsferd til Ganges",
+            "Lydighet mot de lærde prestene"
+          ],
+          "explain": "Hva friheten innebærer, er det ulike syn på: å gå opp i verdensaltet, eller å leve i nærhet til en personlig gud. Veiene dit er også flere, blant annet innsikt, yoga og kjærlig hengivelse til en gud, kalt bhakti.",
+          "hint": "Tenk på hva som er problemet når livet stadig begynner på nytt."
+        },
+        {
+          "id": "rel-hinduismen-dharma",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er dharma i hinduismen?",
+          "answer": "Den rette ordenen og pliktene den gir",
+          "distractors": [
+            "Loven om at handlinger får følger",
+            "Rundgangen av fødsel og død",
+            "Det innerste selvet i mennesket"
+          ],
+          "explain": "De andre begrepene heter karma, samsara og atman. Hva som er rett dharma, avhenger av situasjonen, og det store eposet Mahabharata handler nettopp om hvor vanskelig valget kan være. I buddhismen brukes ordet om Buddhas lære.",
+          "hint": "Ordet er laget av et sanskritord som betyr «å holde»."
+        },
+        {
+          "id": "rel-hinduismen-puja",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvordan blir guden behandlet i puja, den viktigste formen for tilbedelse?",
+          "answer": "Som en æret gjest som får mat og stell",
+          "distractors": [
+            "Som en dommer som veier gjerningene",
+            "Som en fjern makt ingen får se",
+            "Som en lærer som svarer på spørsmål"
+          ],
+          "explain": "I tempelet blir gudestatuen vekket, vasket og kledd, og det tennes lys og røkelse. Å se guden og bli sett av den kalles darshana. Mye av tilbedelsen skjer hjemme, og familien er grunnleggende i hinduismen.",
+          "hint": "Tenk på hva du gjør når noen du vil vise respekt, kommer på besøk."
+        },
+        {
+          "id": "rel-hinduismen-avatar",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles skikkelsene guden Vishnu tar når han stiger ned på jorda for å redde den?",
+          "answer": "Avatarer",
+          "accept": [
+            "avatar",
+            "avatara",
+            "avataraer",
+            "avatarene"
+          ],
+          "explain": "Mange regner med ti av dem. De første har dyreskikkelse, som fisk og skilpadde, og på noen lister er også Buddha med. Vishnus kone er Lakshmi, gudinnen for velstand, som ønskes velkommen med lys under høytiden divali.",
+          "hint": "Samme ord brukes om figuren du velger til deg selv i et dataspill."
+        },
+        {
+          "id": "rel-hinduismen-gita",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva heter diktet der guden Krishna forklarer krigeren Arjuna hvorfor han må gjøre sin plikt?",
+          "answer": "Bhagavadgita",
+          "accept": [
+            "Bhagavad Gita",
+            "Bhagavad-Gita",
+            "Bhagavadgitaen",
+            "Gita",
+            "Gitaen"
+          ],
+          "explain": "Diktet er en del av eposet Mahabharata og foregår rett før et avgjørende slag. Mahatma Gandhi leste det som et bilde på kampen mellom gode og dårlige krefter i mennesket, og det ble en inspirasjon i kampen mot britisk styre.",
+          "hint": "Tittelen betyr «Herrens sang» på sanskrit."
+        },
+        {
+          "id": "rel-hinduismen-vedaene",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva heter de eldste hellige tekstene i India?",
+          "answer": "Vedaene",
+          "accept": [
+            "Veda",
+            "Vedaer",
+            "Vedaskriftene",
+            "Rigveda"
+          ],
+          "explain": "Hymnene ble lenge bare overlevert muntlig, og prester resiterer dem fortsatt. De er rettet til guder som Indra og Agni, som siden mistet betydning. Læren om gjenfødelse finnes ikke i de eldste av dem.",
+          "hint": "Ordet betyr «viten», og de er skrevet på en eldre form av sanskrit."
+        },
+        {
+          "id": "rel-hinduismen-shiva",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken gud framstilles både som en mediterende asket og som en danser som skaper og ødelegger verden?",
+          "answer": "Shiva",
+          "accept": [
+            "Siva",
+            "Sjiva",
+            "Shiva Nataraja",
+            "Nataraja"
+          ],
+          "explain": "Gjennom håret hans renner den hellige elva Ganges ned på jorda. Med gudinnen Parvati har han sønnen Ganesha, som er lett å kjenne på elefanthodet. Byen Varanasi ved Ganges er viet til ham.",
+          "hint": "Han holder ifølge mytene til på fjellet Kailasha i Himalaya-området."
+        },
+        {
+          "id": "rel-hinduismen-forklar-plikt",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvordan Bhagavadgita forener pliktene i samfunnet med ønsket om å bli fri fra gjenfødelsene.",
+          "answer": "Handlinger binder mennesket til nye liv. Krishna svarer at den som gjør sin plikt uten tanke på egen vinning, og som et offer til guden, ikke blir bundet. Da kan man leve midt i samfunnet, følge dharma og likevel nå moksha.",
+          "checklist": [
+            "Vanlige handlinger binder mennesket til nye liv",
+            "Plikten skal gjøres uten tanke på egen vinning",
+            "Da kan man følge dharma og likevel bli fri"
+          ],
+          "explain": "Alternativet var å forlate samfunnet og leve som asket. Asketer finnes fortsatt, men diktet gjorde frigjøringen mulig også for dem som har familie og arbeid.",
+          "hint": "Tenk på forskjellen mellom hva man gjør, og hvorfor man gjør det."
+        },
+        {
+          "id": "rel-hinduismen-guder-match",
+          "step": 3,
+          "type": "match",
+          "prompt": "Koble guden med det han eller hun er kjent for.",
+          "pairs": [
+            {
+              "left": "Vishnu",
+              "right": "Beskytter verden og stiger ned på jorda"
+            },
+            {
+              "left": "Lakshmi",
+              "right": "Velstand og framgang"
+            },
+            {
+              "left": "Ganesha",
+              "right": "Elefanthode, sønn av Parvati"
+            },
+            {
+              "left": "Durga",
+              "right": "Kjemper mot demoner"
+            }
+          ],
+          "explain": "Mange hinduer mener at det bak mangfoldet finnes én guddommelig virkelighet, brahman. De ulike gudene kan da ses som former av den samme. Derfor passer ikke ordet «polyteisme» uten videre på hinduismen.",
+          "hint": "Gudinnen for rikdom er gift med den som har Krishna som en av skikkelsene sine."
+        },
+        {
+          "id": "rel-hinduismen-kaste-karma",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Hvordan har læren om karma tradisjonelt blitt brukt til å forklare hvilken kaste et menneske fødes inn i?",
+          "answer": "Som en følge av handlinger i tidligere liv",
+          "distractors": [
+            "Som en belønning for flid i dette livet",
+            "Som et valg foreldrene gjør ved fødselen",
+            "Som en straff for å ha skiftet religion"
+          ],
+          "explain": "Tekster fra vedisk tid nevner fire grupper med brahmanene, prester og lærde, øverst. I praksis har det vokst fram flere tusen kaster. Dalitene, tidligere kalt «kasteløse», sto nederst. I dag er diskriminering forbudt i India, og en del statlige stillinger er reservert for de laveste kastene.",
+          "hint": "Tenk på hva som skjer med følgene av det man har gjort, når et liv tar slutt."
+        },
+        {
+          "id": "rel-hinduismen-divali",
+          "step": 4,
+          "type": "text",
+          "prompt": "Hva heter den hinduiske lysfesten som feires i oktober–november?",
+          "answer": "Divali",
+          "accept": [
+            "Diwali",
+            "Dipavali",
+            "Deepavali",
+            "Dipawali"
+          ],
+          "explain": "Festen står for lysets seier over mørket. Den feires også av sikher og jainer, men de knytter andre fortellinger til den. I Nord-India markerer den blant annet at Rama og Sita kom hjem.",
+          "hint": "Hjemmene vaskes og dørene står åpne for å ønske gudinnen Lakshmi velkommen."
+        },
+        {
+          "id": "rel-hinduismen-brahmaner",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hvem var brahmanene i den gamle firedelingen av det indiske samfunnet?",
+          "answer": "Prester og lærde",
+          "distractors": [
+            "Krigere og adel",
+            "Bønder og handelsfolk",
+            "Tjenere og arbeidere"
+          ],
+          "explain": "De andre gruppene het kshatriyaer, vaishyaer og shudraer. Hvor inndelingen kommer fra, er forskerne uenige om. Prestene i de store templene er fortsatt oftest brahmaner.",
+          "hint": "De tok vare på de vediske hymnene og ledet ofrene."
+        }
+      ]
+    },
+    {
+      "id": "rel-buddhismen",
+      "title": "Buddhismen",
+      "tier": 2,
+      "prerequisites": [
+        "sam-religioner"
+      ],
+      "summary": "Buddhismen forklarer hvorfor livet er preget av lidelse, og viser en vei ut av den. Guder har en underordnet rolle.",
+      "lesson": [
+        "Siddhartha Gautama vokste ifølge tradisjonen opp i velstand nær grensen mellom dagens India og Nepal. Møtet med sykdom, alderdom og død fikk ham til å forlate familien og bli asket. Mens han mediterte under et fikentre, opplevde han en oppvåkning. Etter dette ble han kalt Buddha, «den oppvåknede». De eldste kildene ser ham ikke som en gud, men som en læremester.",
+        "Læren samles i de fire edle sannheter. Livet er preget av lidelse. Lidelsen skyldes begjær, eller «tørst». Den kan opphøre. Veien dit er den åttedelte veien, som omfatter etikk, meditasjon og visdom. Buddhister lærer også at det ikke finnes noen evig, uforanderlig sjel. Mennesket er satt sammen av deler som stadig forandrer seg.",
+        "Munkene og nonnene, sangha, har bevart læren og undervist i den, mens legfolket gir dem mat og gaver. Keiser Ashoka hjalp buddhismen å spre seg på 200-tallet f.Kr. I dag er det to hovedretninger. Theravada står sterkest på Sri Lanka og i Sørøst-Asia. Mahayana finnes blant annet i Kina, Japan og Tibet og framhever bodhisattvaen, som vil hjelpe alle levende vesener mot oppvåkning."
+      ],
+      "keyPoints": [
+        "Buddha betyr «den oppvåknede» og er en tittel, ikke et personnavn.",
+        "De fire edle sannheter forklarer hvorfor det finnes lidelse, og hvordan den kan opphøre.",
+        "Buddhismen lærer at mennesket ikke har noen evig, uforanderlig sjel.",
+        "Theravada dominerer på Sri Lanka og i Sørøst-Asia, mahayana i Øst-Asia og Tibet.",
+        "Sangha er munkene og nonnene, som har bevart og spredt læren."
+      ],
+      "sources": [
+        {
+          "title": "buddhisme – Store norske leksikon",
+          "url": "https://snl.no/buddhisme"
+        },
+        {
+          "title": "Buddha – Store norske leksikon",
+          "url": "https://snl.no/Buddha"
+        },
+        {
+          "title": "De fire edle sannheter – Store norske leksikon",
+          "url": "https://snl.no/De_fire_edle_sannheter"
+        },
+        {
+          "title": "den åttedelte veien – Store norske leksikon",
+          "url": "https://snl.no/den_%C3%A5ttedelte_veien"
+        },
+        {
+          "title": "nirvana – Store norske leksikon",
+          "url": "https://snl.no/nirvana"
+        },
+        {
+          "title": "theravada – Store norske leksikon",
+          "url": "https://snl.no/theravada"
+        },
+        {
+          "title": "mahayana – Store norske leksikon",
+          "url": "https://snl.no/mahayana"
+        },
+        {
+          "title": "bodhisattva – Store norske leksikon",
+          "url": "https://snl.no/bodhisattva"
+        },
+        {
+          "title": "sangha – Store norske leksikon",
+          "url": "https://snl.no/sangha"
+        },
+        {
+          "title": "Ashoka – Store norske leksikon",
+          "url": "https://snl.no/Ashoka"
+        },
+        {
+          "title": "Dalai Lama – Store norske leksikon",
+          "url": "https://snl.no/Dalai_Lama"
+        },
+        {
+          "title": "hinduisme – Store norske leksikon",
+          "url": "https://snl.no/hinduisme"
+        },
+        {
+          "title": "religion – Store norske leksikon",
+          "url": "https://snl.no/religion"
+        }
+      ],
+      "cards": [
+        {
+          "id": "rel-buddhismen-tittel",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva betyr tittelen Buddha?",
+          "answer": "Den oppvåknede",
+          "distractors": [
+            "Guds utsending",
+            "Den store kongen",
+            "Den fattige munken"
+          ],
+          "explain": "Ordet viser til erkjennelsen Siddhartha Gautama kom fram til. Buddhister regner ham som én i en rekke av buddhaer, fordi andre skal ha funnet den samme innsikten før ham. I mahayana blir han også sett som en evig, kosmisk skikkelse.",
+          "hint": "Tenk på hva som skjedde med ham under fikentreet."
+        },
+        {
+          "id": "rel-buddhismen-lidelse",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er årsaken til lidelsen, ifølge de fire edle sannheter?",
+          "answer": "Begjær, eller «tørst»",
+          "distractors": [
+            "Ulydighet mot Gud",
+            "Onde ånder og demoner",
+            "Mangel på offer"
+          ],
+          "explain": "Det gjelder ikke bare begjær etter ting, men også etter å leve videre eller å slippe å være til. Uvitenhet er en del av det samme: Mennesket klamrer seg til et varig «jeg» som buddhismen mener ikke finnes.",
+          "hint": "Tenk på følelsen av aldri å ha nok."
+        },
+        {
+          "id": "rel-buddhismen-sjel",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva lærer buddhismen om menneskets sjel?",
+          "answer": "At det ikke finnes noen evig sjel",
+          "distractors": [
+            "At den vandrer uforandret fra liv til liv",
+            "At den dømmes av Gud etter døden",
+            "At den vender tilbake til forfedrene"
+          ],
+          "explain": "Her skiller buddhismen seg fra mye av hinduismen, som regner med et evig selv, atman. Likevel lærer buddhister om gjenfødelse. Det som går videre, er virkningene av handlingene, ikke en uforanderlig person.",
+          "hint": "Buddhismen lærer at alt forandrer seg, også det vi kaller «jeg»."
+        },
+        {
+          "id": "rel-buddhismen-sangha-rolle",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvilken rolle har munkene og nonnene hatt i buddhismen?",
+          "answer": "De har bevart læren og undervist i den",
+          "distractors": [
+            "De har ofret dyr på vegne av folket",
+            "De har valgt hver nye Buddha",
+            "De har styrt de buddhistiske landene"
+          ],
+          "explain": "Fellesskapet deres kalles sangha. Legfolket gir mat og klær og får til gjengjeld god karma. Nonneordenen ble etablert senere enn munkeordenen, og ordinasjon av nonner er i dag omstridt i theravada.",
+          "hint": "Tenk på hvem som hadde tid til å lære tekstene utenat."
+        },
+        {
+          "id": "rel-buddhismen-theravada",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken retning innen buddhismen dominerer på Sri Lanka og i Thailand, Myanmar og Kambodsja?",
+          "answer": "Theravada",
+          "accept": [
+            "theravada-buddhismen",
+            "theravadabuddhisme",
+            "teravada",
+            "theravada-buddhisme"
+          ],
+          "explain": "Navnet betyr «de eldstes lære», og retningen mener selv at den har bevart Buddhas lære uten tillegg. Den andre hovedretningen spredte seg nordover. I Kina og Japan vokste det blant annet fram en skole med vekt på meditasjon, kjent som zen.",
+          "hint": "De hellige tekstene i denne retningen er skrevet på språket pali."
+        },
+        {
+          "id": "rel-buddhismen-bodhisattva",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles en som i mahayana-buddhismen lover å hjelpe alle levende vesener mot oppvåkning?",
+          "answer": "Bodhisattva",
+          "accept": [
+            "bodhisattvaen",
+            "bodhisatva",
+            "bodisattva"
+          ],
+          "explain": "Noen av dem blir æret som guddommelige hjelpere. Tibetanerne ser Dalai Lama som en manifestasjon av Avalokiteshvara, den mest kjente av dem. I Kina framstilles den samme skikkelsen ofte som en kvinne, Guanyin.",
+          "hint": "Første del av ordet betyr «oppvåkning»."
+        },
+        {
+          "id": "rel-buddhismen-ashoka",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken indisk keiser ble buddhist og hjalp læren å spre seg på 200-tallet f.Kr.?",
+          "answer": "Ashoka",
+          "accept": [
+            "Asoka",
+            "keiser Ashoka",
+            "Ashoka den store"
+          ],
+          "explain": "Etter det blodige felttoget mot Kalinga lot han hugge inn budskap om ikke-vold og toleranse på klipper og søyler. Historikerne har også legender om ham å ta hensyn til. Løvene fra en av søylene hans står i Indias riksvåpen.",
+          "hint": "Han var barnebarn av grunnleggeren av Maurya-riket."
+        },
+        {
+          "id": "rel-buddhismen-veien",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hvilke tre områder omfatter den åttedelte veien?",
+          "answer": "Etikk, meditasjon og visdom",
+          "distractors": [
+            "Faste, offer og pilegrimsferd",
+            "Tro, håp og kjærlighet",
+            "Fattigdom, kyskhet og lydighet"
+          ],
+          "explain": "De åtte delene er blant annet riktig tale, riktig levemåte og riktig oppmerksomhet. Veien er den fjerde av de fire edle sannheter, altså selve svaret på hvordan lidelsen kan ta slutt.",
+          "hint": "Det handler om hvordan man lever, hvordan man øver sinnet, og hva man forstår."
+        },
+        {
+          "id": "rel-buddhismen-forklar-nirvana",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar sammenhengen mellom begjær, gjenfødelse og nirvana i buddhismen.",
+          "answer": "Begjær, eller «tørst», og uvitenhet gjør at mennesket fødes på ny og fortsetter å lide. Den som følger den åttedelte veien, kan slukke begjæret. Da opphører lidelsen og gjenfødelsene, og denne tilstanden kalles nirvana.",
+          "checklist": [
+            "Begjær og uvitenhet driver gjenfødelsen",
+            "Veien handler om å slukke begjæret",
+            "Nirvana er at lidelsen og gjenfødelsene tar slutt"
+          ],
+          "explain": "Ordet nirvana betyr «utslukning». I Vesten brukes ordet ofte om et slags paradis, men det er ikke det buddhistiske innholdet.",
+          "hint": "Tenk på årsaken, veien ut og hva som venter til slutt."
+        },
+        {
+          "id": "rel-buddhismen-tre-juveler",
+          "step": 3,
+          "type": "match",
+          "prompt": "Buddhister tar sin tilflukt til «de tre juvelene». Koble hver av dem med det den står for.",
+          "pairs": [
+            {
+              "left": "Buddha",
+              "right": "Læremesteren og forbildet"
+            },
+            {
+              "left": "Dharma",
+              "right": "Læren"
+            },
+            {
+              "left": "Sangha",
+              "right": "Fellesskapet av munker og nonner"
+            }
+          ],
+          "explain": "Å ta sin tilflukt til de tre er felles for alle buddhistiske retninger. Sangha brukes noen ganger videre, om alle buddhister. Buddhismen lånte altså ord som dharma og karma fra indisk tradisjon, men ga dem nytt innhold.",
+          "hint": "Det midterste ordet betyr «den rette ordenen» i hinduismen, men noe annet her."
+        },
+        {
+          "id": "rel-buddhismen-hvorfor-india",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Buddhismen oppsto i India, men var nesten borte derfra på 1100-tallet. Hva er en viktig forklaring?",
+          "answer": "Invasjoner og en sterkere hinduisme",
+          "distractors": [
+            "Et forbud innført av keiser Ashoka",
+            "En felles utvandring til Tibet",
+            "Kristen misjon langs kysten"
+          ],
+          "explain": "Buddhismen var konsentrert i store klostre og derfor sårbar. Hinduismen hadde sitt grunnlag i familiene og overlevde. Da hadde buddhismen for lengst slått rot i store deler av Asia.",
+          "hint": "Tenk på hva som rammet klostrene, og på hvilken religion som er størst i India i dag."
+        },
+        {
+          "id": "rel-buddhismen-dalai-lama",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hvorfor har Dalai Lama en så spesiell stilling blant tibetanske buddhister?",
+          "answer": "Han ses som en manifestasjon av en bodhisattva",
+          "distractors": [
+            "Han ses som en direkte etterkommer av Buddha",
+            "Han er valgt av munker fra hele verden",
+            "Han har skrevet de hellige tekstene deres"
+          ],
+          "explain": "Når en Dalai Lama dør, leter man etter barnet han er gjenfødt i. Den nåværende flyktet til India i 1959 og fikk Nobels fredspris i 1989. Han er ikke leder for alle buddhister, og i 2011 ga han fra seg den politiske makten.",
+          "hint": "Tittelen går verken i arv eller avgjøres ved avstemning."
+        },
+        {
+          "id": "rel-buddhismen-zen",
+          "step": 4,
+          "type": "text",
+          "prompt": "Hva heter den japanske retningen som legger særlig vekt på meditasjon og plutselig oppvåkning?",
+          "answer": "Zen",
+          "accept": [
+            "zenbuddhisme",
+            "zen-buddhisme",
+            "zenbuddhismen",
+            "zen-buddhismen"
+          ],
+          "explain": "Den begynte i Kina, der den heter chan. Det første buddhistiske samfunnet i Norge, fra 1972, hørte til denne retningen. I dag har mange av buddhistene i landet bakgrunn fra Vietnam eller Thailand.",
+          "hint": "Navnet er den japanske formen av det kinesiske «chan»."
+        }
+      ]
+    },
+    {
+      "id": "rel-norron-mytologi",
+      "title": "Norrøn mytologi og religion",
+      "tier": 2,
+      "prerequisites": [
+        "nh-vikingtiden"
+      ],
+      "years": {
+        "from": 750,
+        "to": 1230
+      },
+      "summary": "Mytene om Odin, Tor og Ragnarok forteller hvordan folk i Norden så på verden før kristendommen, men vi kjenner dem mest gjennom kristne forfattere.",
+      "lesson": [
+        "I de norrøne mytene bor gudene, æsene, i Åsgard. Den mektigste er Odin. Vanene, som Njord, Frøy og Frøya, er en annen gudeslekt, knyttet til fruktbarhet. Menneskene bor i Midgard. Jotnene er gudenes motstandere og står for kaos, men mange guder er i slekt med dem. Midt i verden står asketreet Yggdrasil og binder den sammen.",
+        "Odin er gud for krig, visdom og diktning, og han ga sitt ene øye for å få kunnskap. Tor forsvarer guder og mennesker med hammeren Mjølner og rår over torden. Loke er både hjelper og forræder. Da han får guden Balder drept, nærmer Ragnarok seg. Da går verden under, og guder og jotner dreper hverandre. Siden stiger en ny verden opp av havet.",
+        "Religionen handlet mer om handlinger enn om personlig tro. I blotet ofret folk dyr, mat og drikke til maktene, for eksempel for godt år eller krigslykke, og holdt et felles måltid. De viktigste tekstene om mytene ble skrevet ned på Island på 1100- og 1200-tallet, etter kristningen. Derfor er det usikkert hvor mye som er preget av kristne tanker."
+      ],
+      "keyPoints": [
+        "Æser og vaner er de to gudeslektene, og jotnene er motstanderne deres.",
+        "Odin er gud for krig, visdom og diktning, mens Tor verner verden med hammeren Mjølner.",
+        "Ragnarok er verdens undergang, men også starten på en ny verden.",
+        "Blotet var et offer til maktene med et felles måltid.",
+        "Tekstene ble skrevet ned etter kristningen, så de må leses kritisk."
+      ],
+      "sources": [
+        {
+          "title": "norrøn mytologi – Store norske leksikon",
+          "url": "https://snl.no/norr%C3%B8n_mytologi"
+        },
+        {
+          "title": "norrøn religion – Store norske leksikon",
+          "url": "https://snl.no/norr%C3%B8n_religion"
+        },
+        {
+          "title": "Odin – Store norske leksikon",
+          "url": "https://snl.no/Odin"
+        },
+        {
+          "title": "Tor (i norrøn mytologi) – Store norske leksikon",
+          "url": "https://snl.no/Tor_-_i_norr%C3%B8n_mytologi"
+        },
+        {
+          "title": "Frøya – Store norske leksikon",
+          "url": "https://snl.no/Fr%C3%B8ya"
+        },
+        {
+          "title": "Balder – Store norske leksikon",
+          "url": "https://snl.no/Balder"
+        },
+        {
+          "title": "ragnarok – Store norske leksikon",
+          "url": "https://snl.no/ragnarok"
+        },
+        {
+          "title": "Yggdrasil – Store norske leksikon",
+          "url": "https://snl.no/Yggdrasil"
+        },
+        {
+          "title": "jotner (i norrøn mytologi) – Store norske leksikon",
+          "url": "https://snl.no/jotner_-_i_norr%C3%B8n_mytologi"
+        },
+        {
+          "title": "blot – Store norske leksikon",
+          "url": "https://snl.no/blot"
+        },
+        {
+          "title": "tirsdag – Store norske leksikon",
+          "url": "https://snl.no/tirsdag"
+        },
+        {
+          "title": "onsdag – Store norske leksikon",
+          "url": "https://snl.no/onsdag"
+        },
+        {
+          "title": "torsdag – Store norske leksikon",
+          "url": "https://snl.no/torsdag"
+        },
+        {
+          "title": "fredag – Store norske leksikon",
+          "url": "https://snl.no/fredag"
+        }
+      ],
+      "cards": [
+        {
+          "id": "rel-norron-mytologi-jotner",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvem er gudenes viktigste motstandere i de norrøne mytene?",
+          "answer": "Jotnene",
+          "distractors": [
+            "Vanene",
+            "Valkyrjene",
+            "Alvene"
+          ],
+          "explain": "Grensen er ikke skarp. Odins egen mor var av jotunætt, og Loke var jotun, men levde blant gudene. Jotnene hadde dessuten kunnskap og gjenstander som gudene trengte.",
+          "hint": "Tor bruker mye av tiden sin på å slåss mot dem."
+        },
+        {
+          "id": "rel-norron-mytologi-ragnarok",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva følger etter undergangen i Ragnarok?",
+          "answer": "En ny verden stiger opp",
+          "distractors": [
+            "Alt blir liggende øde for alltid",
+            "De døde blir dømt for syndene sine",
+            "Odin får evig makt over menneskene"
+          ],
+          "explain": "To mennesker overlever, og noen av gudene. Ragnarok er ikke en straff for synd slik dommedag er i kristendommen. Forskere mener likevel at kristne tanker kan ha påvirket fortellingen i de sene kildene.",
+          "hint": "Tenk på hva som kommer etter vinteren."
+        },
+        {
+          "id": "rel-norron-mytologi-blot",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva var et blot?",
+          "answer": "Et offer til maktene med et felles måltid",
+          "distractors": [
+            "En rettssak ledet av høvdingen",
+            "En spådom gitt av en volve",
+            "En gravferd i et brennende skip"
+          ],
+          "explain": "Sagaene nevner særlig hester som offerdyr, og kjøttet ble kokt og spist sammen. Den kristne presten Adam av Bremen skrev omkring 1070 om store blot i et tempel i Uppsala. Han var opprørt over det han fortalte, og beretningen må leses med det i tankene.",
+          "hint": "Snorre forteller at det ble holdt tre slike hvert år."
+        },
+        {
+          "id": "rel-norron-mytologi-kilder",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvorfor er det vanskelig å vite nøyaktig hva folk i Norden trodde før kristendommen?",
+          "answer": "Mytene ble skrevet ned etter kristningen",
+          "distractors": [
+            "Kirken brente alle de norrøne bøkene",
+            "Runene er fortsatt ikke tydet av forskere",
+            "Islendingene holdt tekstene hemmelig"
+          ],
+          "explain": "Derfor bruker forskerne også andre spor. Steder som Torshov og Onsøy har navn etter guder, og arkeologer har funnet små torshammere. Stedsnavn etter Odin finnes nesten ikke på Sørvestlandet og Island.",
+          "hint": "Snorre levde et par hundre år etter Olav den hellige."
+        },
+        {
+          "id": "rel-norron-mytologi-odin",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken gud ga det ene øyet sitt for å få visdom?",
+          "answer": "Odin",
+          "accept": [
+            "Allfader",
+            "Odin Allfader"
+          ],
+          "explain": "Han samlet falne krigere i Valhall, der de øvde til Ragnarok. De som døde av sykdom eller alderdom, kom ifølge mytene til dødsriket Hel. Flere kongeætter regnet Odin som sin stamfar, og slik kunne myten gi makt.",
+          "hint": "Han har to ravner som forteller ham alt de ser."
+        },
+        {
+          "id": "rel-norron-mytologi-tor",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken gud forsvarer verden mot kaoskreftene med hammeren Mjølner?",
+          "answer": "Tor",
+          "accept": [
+            "Thor",
+            "Ake-Tor",
+            "Åke-Tor"
+          ],
+          "explain": "Han var svært populær i vikingtiden, og hammeren hans ble brukt som amulett. I mytene blir det torden når han kjører over himmelen i en vogn trukket av to bukker.",
+          "hint": "Han er sterk og hissig, men ikke den klokeste."
+        },
+        {
+          "id": "rel-norron-mytologi-yggdrasil",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva heter asketreet som står midt i den norrøne verden?",
+          "answer": "Yggdrasil",
+          "accept": [
+            "Yggdrasill",
+            "Ygdrasil",
+            "Verdenstreet Yggdrasil"
+          ],
+          "explain": "Ved en av røttene holder skjebnegudinnene, nornene, til. De øser vann over treet hver dag, men dyr gnager på det hele tiden. Slik viser treet en verden som alltid er truet.",
+          "hint": "Første del av navnet er Ygg, et av navnene på Odin."
+        },
+        {
+          "id": "rel-norron-mytologi-froya",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken gudinne av vaneætt er knyttet til kjærlighet og fruktbarhet?",
+          "answer": "Frøya",
+          "accept": [
+            "Freyja",
+            "Freya",
+            "Frøja",
+            "Vanadis"
+          ],
+          "explain": "Hun kom til æsene som gissel etter krigen mellom gudeslektene. Halvparten av de falne krigerne er hennes og bor i Folkvang. Hun lærte også æsene seid, en form for magi.",
+          "hint": "Hun er datter av Njord og eier smykket Brisingamen."
+        },
+        {
+          "id": "rel-norron-mytologi-ukedager",
+          "step": 3,
+          "type": "match",
+          "prompt": "Koble ukedagen med guden den er oppkalt etter.",
+          "pairs": [
+            {
+              "left": "Tirsdag",
+              "right": "Ty"
+            },
+            {
+              "left": "Onsdag",
+              "right": "Odin"
+            },
+            {
+              "left": "Torsdag",
+              "right": "Tor"
+            },
+            {
+              "left": "Fredag",
+              "right": "Frigg eller Frøya"
+            }
+          ],
+          "explain": "Navnene er oversettelser av de romerske dagene, viet Mars, Merkur, Jupiter og Venus. Man valgte en gud som lignet: krigsguden Ty for Mars og tordenguden Tor for Jupiter.",
+          "hint": "Kjærlighetsgudinnens dag kom rett etter tordengudens."
+        },
+        {
+          "id": "rel-norron-mytologi-forklar-balder",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvorfor Balders død er et vendepunkt i de norrøne mytene.",
+          "answer": "Balder var den milde og kloke sønnen til Odin og Frigg. Loke lurte den blinde broren Hod til å drepe ham med misteltein. Drapet brøt freden blant gudene og varslet at Ragnarok nærmet seg. Ikke engang Odin kunne hindre det.",
+          "checklist": [
+            "Loke lå bak drapet",
+            "Drapet splittet gudene selv",
+            "Det varslet Ragnarok"
+          ],
+          "explain": "Etter Ragnarok kommer Balder og Hod tilbake og lever forsonet i den nye verdenen. Forskere er uenige om hva myten betyr. Noen har sett en påvirkning fra fortellingen om Kristus, andre legger vekt på skjebnen.",
+          "hint": "Tenk på hvem som sto bak, hvem som utførte det, og hva det varslet."
+        },
+        {
+          "id": "rel-norron-mytologi-skjebnen",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Gudene vet at Ragnarok kommer, men kan ikke hindre det. Hva sier det om synet på verden?",
+          "answer": "Også gudene er underlagt skjebnen",
+          "distractors": [
+            "Gudene straffer menneskene for syndene",
+            "Gudene styrer alt som skjer, alene",
+            "Gudene bryr seg ikke om menneskene"
+          ],
+          "explain": "I kristendommen, jødedommen og islam er Gud allmektig. De norrøne gudene er mektige, men sårbare. De kan bli eldre, lures og drepes, og nornene rår over skjebnen.",
+          "hint": "Tenk på hvem som sitter ved roten av verdenstreet."
+        },
+        {
+          "id": "rel-norron-mytologi-uppsala",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hvor lå tempelet der Adam av Bremen mente det ble holdt store blot omkring 1070?",
+          "answer": "I Uppsala",
+          "distractors": [
+            "På Lade",
+            "På Mære",
+            "I Jelling"
+          ],
+          "explain": "Ifølge ham sto Tor i midten med Odin og Frøy på hver side, og hvert niende år var det en stor offerfest. Også Mære i Trøndelag nevnes i sagaene som et sted for blot.",
+          "hint": "Stedet ligger i dagens Sverige."
+        },
+        {
+          "id": "rel-norron-mytologi-hel",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hvor kom de som døde av sykdom eller alderdom, ifølge mytene?",
+          "answer": "Hel",
+          "distractors": [
+            "Valhall",
+            "Folkvang",
+            "Midgard"
+          ],
+          "explain": "Hel er navnet både på dødsriket og på kvinnen som hersker der, en datter av Loke. Forestillingene var ikke samordnet. Man kunne også tenke seg at de døde bodde i gravhaugen, nær gården og ætten.",
+          "hint": "Valkyrjene hentet bare dem som falt i kamp."
+        }
+      ]
+    },
+    {
+      "id": "rel-gresk-mytologi",
+      "title": "Gresk mytologi og religion",
+      "tier": 2,
+      "prerequisites": [
+        "vh-antikkens-hellas"
+      ],
+      "years": {
+        "from": -700,
+        "to": 393
+      },
+      "summary": "De greske gudene ble dyrket med offer, fester og leker, og mytene om dem har gitt stoff til kunst og litteratur helt til i dag.",
+      "lesson": [
+        "Grekerne hadde mange guder, og de viktigste bodde på fjellet Olympos. Den mektigste var Zevs. Han hadde vunnet makten fra titanene, en eldre gudeslekt. Broren Poseidon rådde over havet, og Hades hersket i dødsriket. Athene var gudinne for kløkt og håndverk. Gudene var udødelige, men ellers lignet de mennesker: De elsket, løy, kranglet og var sjalu.",
+        "Grekerne hadde ingen hellig bok og ingen egen prestestand. Offer, prosesjoner og fester var kjernen i religionen. Lekene i Olympia ble holdt til ære for Zevs. I Delfi ga guden Apollon råd gjennom et orakel. Mytene kjenner vi fra diktere som Homer og Hesiod, fra tragediene og fra malte vaser.",
+        "Mange myter handler om møter mellom guder og mennesker. Prometeus ga menneskene ilden, og Zevs straffet ham hardt. Herakles utførte tolv nesten umulige storverk. Romerne koblet sine egne guder til de greske, så Zevs svarer til Jupiter og Afrodite til Venus. Fra renessansen av ble mytene et felles forråd av motiver for europeisk kunst."
+      ],
+      "keyPoints": [
+        "Zevs var den mektigste guden og hadde vunnet makten fra titanene.",
+        "Gresk religion hadde ingen hellig bok. Offer, fester og leker var kjernen.",
+        "I Delfi ga guden Apollon råd gjennom et orakel.",
+        "Prometeus ga menneskene ilden og ble straffet av Zevs.",
+        "Romerne koblet sine guder til de greske: Zevs ble Jupiter, og Afrodite ble Venus."
+      ],
+      "sources": [
+        {
+          "title": "gresk mytologi – Store norske leksikon",
+          "url": "https://snl.no/gresk_mytologi"
+        },
+        {
+          "title": "gresk religion – Store norske leksikon",
+          "url": "https://snl.no/gresk_religion"
+        },
+        {
+          "title": "Zevs – Store norske leksikon",
+          "url": "https://snl.no/Zevs"
+        },
+        {
+          "title": "titaner – Store norske leksikon",
+          "url": "https://snl.no/titaner"
+        },
+        {
+          "title": "Prometeus – Store norske leksikon",
+          "url": "https://snl.no/Prometeus"
+        },
+        {
+          "title": "Athene – Store norske leksikon",
+          "url": "https://snl.no/Athene"
+        },
+        {
+          "title": "Hades – Store norske leksikon",
+          "url": "https://snl.no/Hades"
+        },
+        {
+          "title": "Persefone – Store norske leksikon",
+          "url": "https://snl.no/Persefone"
+        },
+        {
+          "title": "elevsinske mysterier – Store norske leksikon",
+          "url": "https://snl.no/elevsinske_mysterier"
+        },
+        {
+          "title": "orakelet i Delfi – Store norske leksikon",
+          "url": "https://snl.no/orakelet_i_Delfi"
+        },
+        {
+          "title": "Herakles – Store norske leksikon",
+          "url": "https://snl.no/Herakles"
+        },
+        {
+          "title": "Hesiod – Store norske leksikon",
+          "url": "https://snl.no/Hesiod"
+        },
+        {
+          "title": "OL (olympiske leker) – Store norske leksikon",
+          "url": "https://snl.no/OL_-_olympiske_leker"
+        },
+        {
+          "title": "Afrodite – Store norske leksikon",
+          "url": "https://snl.no/Afrodite"
+        },
+        {
+          "title": "Ares – Store norske leksikon",
+          "url": "https://snl.no/Ares"
+        },
+        {
+          "title": "Minerva – Store norske leksikon",
+          "url": "https://snl.no/Minerva"
+        },
+        {
+          "title": "Pandora – Store norske leksikon",
+          "url": "https://snl.no/Pandora"
+        },
+        {
+          "title": "planeter – Store norske leksikon",
+          "url": "https://snl.no/planeter"
+        }
+      ],
+      "cards": [
+        {
+          "id": "rel-gresk-mytologi-ingen-bok",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva skiller gresk religion fra jødedommen, kristendommen og islam?",
+          "answer": "Den hadde ingen hellig bok",
+          "distractors": [
+            "Den hadde ingen offer",
+            "Den hadde ingen fester",
+            "Den hadde ingen templer"
+          ],
+          "explain": "Homers dikt var felles for alle grekere og formet bildet av gudene, men de var ikke lov eller lære. Statens gudsdyrkelse ble ledet av en borger som ble valgt på samme måte som andre embetsmenn.",
+          "hint": "Tenk på hva Toraen, Bibelen og Koranen er for de tre religionene."
+        },
+        {
+          "id": "rel-gresk-mytologi-olympia",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvorfor ble de olympiske lekene i antikken holdt?",
+          "answer": "Til ære for guden Zevs",
+          "distractors": [
+            "For å velge bystatenes konger",
+            "For å feire seieren over Troja",
+            "For å øve hæren til krig mot perserne"
+          ],
+          "explain": "Ifølge en gammel seierliste begynte lekene i 776 f.Kr., men de kan være eldre. De ble holdt hvert fjerde år. Keiser Theodosius, som var kristen, forbød dem i 393 fordi de var knyttet til den gamle religionen.",
+          "hint": "Idrett og gudsdyrkelse hørte sammen."
+        },
+        {
+          "id": "rel-gresk-mytologi-prometeus",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvorfor straffet Zevs Prometeus?",
+          "answer": "Han ga menneskene ilden",
+          "distractors": [
+            "Han forrådte grekerne i Troja",
+            "Han røvet Persefone fra moren",
+            "Han stjal lynet til Zevs"
+          ],
+          "explain": "Prometeus ble lenket til en klippe, der en ørn hakket i leveren hans hver dag. Menneskene ble straffet med Pandora, som åpnet krukken med alle plager, slik at bare håpet ble igjen. Siden er Prometeus blitt et bilde på opprør og kunnskap.",
+          "hint": "Gaven gjorde det mulig å koke mat og smi metall."
+        },
+        {
+          "id": "rel-gresk-mytologi-gudene",
+          "step": 1,
+          "type": "choice",
+          "prompt": "På hvilken måte var de greske gudene ulike menneskene?",
+          "answer": "De var udødelige",
+          "distractors": [
+            "De gjorde aldri noe galt",
+            "De var alle allmektige",
+            "De hadde ingen kropp"
+          ],
+          "explain": "Selv Zevs måtte bøye seg for skjebnen. Grensen kunne også krysses. Herakles, sønn av Zevs og en dødelig kvinne, drepte familien sin i galskap og måtte utføre tolv storverk som straff, men ble til slutt gud.",
+          "hint": "Tenk på hva Herakles fikk da han ble tatt opp til Olympos."
+        },
+        {
+          "id": "rel-gresk-mytologi-delfi",
+          "step": 2,
+          "type": "text",
+          "prompt": "I hvilken by lå orakelet der guden Apollon ga råd gjennom prestinnen Pythia?",
+          "answer": "Delfi",
+          "accept": [
+            "Delphi",
+            "Delfoi",
+            "orakelet i Delfi"
+          ],
+          "explain": "Bystater spurte om råd før de grunnla kolonier eller innførte reformer. Spørsmålene gjaldt gjerne valg man sto overfor, ikke framtiden i seg selv. På den måten fikk stedet stor politisk innflytelse på 600- og 500-tallet f.Kr.",
+          "hint": "Grekerne regnet stedet som verdens navle."
+        },
+        {
+          "id": "rel-gresk-mytologi-hades",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvem hersker over dødsriket i gresk mytologi?",
+          "answer": "Hades",
+          "accept": [
+            "Haides",
+            "Pluton",
+            "guden Hades"
+          ],
+          "explain": "Navnet ble også brukt om selve dødsriket. Dronningen hans er Persefone, og i kunsten er han ofte sammen med uhyret Kerberos. I senere tid ble han også sett som en gud som lot rikdom vokse fram av jorda.",
+          "hint": "Han er bror av Zevs og Poseidon, men regnes ikke blant gudene på Olympos."
+        },
+        {
+          "id": "rel-gresk-mytologi-athene",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken gudinne sto for kløkt, håndverk og strategi i krig, og vant en by ved å gi den oliventreet?",
+          "answer": "Athene",
+          "accept": [
+            "Atene",
+            "Athena",
+            "Pallas Athene",
+            "Pallas Athena"
+          ],
+          "explain": "Ifølge myten konkurrerte hun med Poseidon, som bare kunne by på en saltvannskilde. Ares sto for krigens råskap, mens hun ga planen som førte til seier. I Odysseen hjelper hun den slu Odyssevs hjem.",
+          "hint": "Hun ble født fullt bevæpnet fra hodet til faren sin."
+        },
+        {
+          "id": "rel-gresk-mytologi-titanene",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles den eldre gudeslekten som Zevs vant makten fra?",
+          "answer": "Titanene",
+          "accept": [
+            "titaner",
+            "titan",
+            "de greske titanene"
+          ],
+          "explain": "Lederen deres var Kronos, faren til Zevs, som slukte sine egne barn. Zevs ble gjemt i en hule på Kreta og slapp unna. Atlas, som bærer himmelen på skuldrene, var også av denne slekten.",
+          "hint": "De var barn av himmelen og jorda, Uranos og Gaia."
+        },
+        {
+          "id": "rel-gresk-mytologi-romerske-navn",
+          "step": 3,
+          "type": "match",
+          "prompt": "Koble den greske guden med den romerske.",
+          "pairs": [
+            {
+              "left": "Zevs",
+              "right": "Jupiter"
+            },
+            {
+              "left": "Athene",
+              "right": "Minerva"
+            },
+            {
+              "left": "Ares",
+              "right": "Mars"
+            },
+            {
+              "left": "Afrodite",
+              "right": "Venus"
+            }
+          ],
+          "explain": "Flere av de romerske navnene brukes på planetene. Romernes egen religion var opprinnelig mer opptatt av gudenes oppgaver enn av fortellinger, og mytene ble i stor grad hentet fra grekerne og etruskerne.",
+          "hint": "Romernes kjærlighetsgudinne har gitt navn til planeten mellom Jorda og Merkur."
+        },
+        {
+          "id": "rel-gresk-mytologi-forklar-persefone",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvordan myten om Demeter og Persefone gjør årstidene forståelige.",
+          "answer": "Hades førte Persefone ned til dødsriket. Moren Demeter, som får kornet til å gro, sørget så mye at ingenting vokste. Persefone fikk komme tilbake, men måtte være i dødsriket en del av hvert år. Da visner naturen, og når hun kommer opp igjen, gror det.",
+          "checklist": [
+            "Persefone blir ført til dødsriket",
+            "Demeters sorg gjør at ingenting gror",
+            "Hun kommer tilbake bare en del av året"
+          ],
+          "explain": "I Eleusis nær Athen ble de to gudinnene feiret med hemmelige innvielser, de elevsinske mysteriene. Der ble årets gang også knyttet til menneskets eget forhold til døden.",
+          "hint": "Tenk på hva som skjer med åkrene når datteren er borte, og når hun er hjemme."
+        },
+        {
+          "id": "rel-gresk-mytologi-filosofene",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Greske filosofer begynte å forklare verden med fornuft. Hva skjedde da med mytene?",
+          "answer": "De levde videre som en del av religionen",
+          "distractors": [
+            "De ble forbudt av bystatene",
+            "De ble regnet som falske av alle",
+            "De ble skrevet om til historiebøker"
+          ],
+          "explain": "Det er en vanlig misforståelse at filosofien avløste mytene. De hadde fortsatt oppgaver i samfunnet: De styrket fellesskapet og viste hva som var høyest verdsatt. Tragediene ble framført på festene for guden Dionysos.",
+          "hint": "Lekene i Olympia ble holdt i flere hundre år etter Sokrates."
+        },
+        {
+          "id": "rel-gresk-mytologi-hesiod",
+          "step": 4,
+          "type": "text",
+          "prompt": "Hvilken dikter samlet fortellingene om hvordan gudene ble til, i diktet «Theogonien»?",
+          "answer": "Hesiod",
+          "accept": [
+            "Hesiodos",
+            "Hesiodus"
+          ],
+          "explain": "Ifølge tradisjonen levde han samtidig med Homer, og han kalles den første forfatterpersonligheten i europeisk litteratur. I «Verk og dager» gir han råd om rettferd og arbeid på gården.",
+          "hint": "Han var bondesønn fra Boiotia og sa at musene gjorde ham til dikter."
+        },
+        {
+          "id": "rel-gresk-mytologi-herakles",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hvorfor måtte Herakles utføre de tolv storverkene?",
+          "answer": "Som straff for å ha drept familien sin",
+          "distractors": [
+            "Som betaling for ilden til menneskene",
+            "Som prøve for å bli konge i Athen",
+            "Som hevn for farens nederlag i Troja"
+          ],
+          "explain": "Det var den sjalu Hera, kona til Zevs, som hadde gjort ham gal. Blant oppgavene var å overvinne løven i Nemea og drepe en hydra med mange hoder. Romerne kalte ham Herkules.",
+          "hint": "Årsaken var noe han gjorde i et anfall av galskap."
+        }
+      ]
+    },
+    {
+      "id": "rel-norge",
+      "title": "Religion i Norge i dag",
+      "tier": 2,
+      "prerequisites": [
+        "sam-religioner",
+        "nh-samisk-historie"
+      ],
+      "summary": "Norge har gått fra én påbudt tro til religionsfrihet og mangfold, og den gamle samiske religionen er igjen blitt et tema.",
+      "lesson": [
+        "Den norske kirke er størst. Andelen medlemmer har sunket, men er fortsatt over halvparten: 61 prosent av befolkningen i 2025, mot 73 prosent ti år før. I andre tros- og livssynssamfunn er det rundt 800 000 medlemmer. Nesten halvparten av dem tilhører kristne kirker, som Den katolske kirke. En firedel tilhører islamske samfunn, og en femdel livssynssamfunn som Human-Etisk Forbund. Medlemskap og tro er likevel ikke det samme.",
+        "Religionsfriheten kom gradvis. Etter 1814 var luthersk kristendom statens religion, og jøder hadde ikke adgang til landet. Dissenterloven av 1845 lot andre kristne samfunn etablere seg, og forbudet mot jøder ble opphevet i 1851. Først i 1964 ble fri religionsutøvelse for alle skrevet inn i Grunnloven. I dag får registrerte tros- og livssynssamfunn støtte fra staten etter hvor mange medlemmer de har.",
+        "I den gamle samiske religionen var naturen besjelet, og hellige steder kunne være fjell eller steiner. Noaiden var bindeleddet til guder og ånder og brukte tromme. På 1600- og 1700-tallet ble religionen motarbeidet med misjon, straff og brenning av trommer. Siden ble læstadianismen, en luthersk vekkelse fra 1840-årene, viktig i nord. De siste tiårene har interessen for den gamle religionen vokst igjen."
+      ],
+      "keyPoints": [
+        "Omtrent seks av ti i Norge er medlemmer av Den norske kirke, men andelen synker.",
+        "De fleste medlemmene i andre trossamfunn er også kristne.",
+        "Religionsfriheten kom gradvis, og ble skrevet inn i Grunnloven for alle i 1964.",
+        "I den gamle samiske religionen var naturen besjelet, og noaiden var bindeleddet til åndene.",
+        "Misjonen på 1600- og 1700-tallet fortrengte samisk religion, blant annet med tvang."
+      ],
+      "sources": [
+        {
+          "title": "Religion i Norge – Store norske leksikon",
+          "url": "https://snl.no/Religion_i_Norge"
+        },
+        {
+          "title": "Den norske kirke – Statistisk sentralbyrå",
+          "url": "https://www.ssb.no/kultur-og-fritid/religion-og-livssyn/statistikk/den-norske-kirke"
+        },
+        {
+          "title": "Trus- og livssynssamfunn utanfor Den norske kyrkja – Statistisk sentralbyrå",
+          "url": "https://www.ssb.no/kultur-og-fritid/religion-og-livssyn/statistikk/trus-og-livssynssamfunn-utanfor-den-norske-kyrkja"
+        },
+        {
+          "title": "religionsfrihet – Store norske leksikon",
+          "url": "https://snl.no/religionsfrihet"
+        },
+        {
+          "title": "dissenterloven – Store norske leksikon",
+          "url": "https://snl.no/dissenterloven"
+        },
+        {
+          "title": "Henrik Wergeland – Store norske leksikon",
+          "url": "https://snl.no/Henrik_Wergeland"
+        },
+        {
+          "title": "Jødeparagrafen – Store norske leksikon",
+          "url": "https://snl.no/J%C3%B8deparagrafen"
+        },
+        {
+          "title": "trossamfunnsloven – Store norske leksikon",
+          "url": "https://snl.no/trossamfunnsloven"
+        },
+        {
+          "title": "Human-Etisk Forbund – Store norske leksikon",
+          "url": "https://snl.no/Human-Etisk_Forbund"
+        },
+        {
+          "title": "samisk religion – Store norske leksikon",
+          "url": "https://snl.no/samisk_religion"
+        },
+        {
+          "title": "noaide – Store norske leksikon",
+          "url": "https://snl.no/noaide"
+        },
+        {
+          "title": "runebomme (samiske trommer) – Store norske leksikon",
+          "url": "https://snl.no/runebomme_-_samiske_trommer"
+        },
+        {
+          "title": "seide – Store norske leksikon",
+          "url": "https://snl.no/seide"
+        },
+        {
+          "title": "Thomas von Westen – Store norske leksikon",
+          "url": "https://snl.no/Thomas_von_Westen"
+        },
+        {
+          "title": "læstadianere – Store norske leksikon",
+          "url": "https://snl.no/l%C3%A6stadianere"
+        }
+      ],
+      "cards": [
+        {
+          "id": "rel-norge-medlemstall",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvordan har andelen medlemmer i Den norske kirke utviklet seg de siste ti årene?",
+          "answer": "Den har sunket, men er over halvparten",
+          "distractors": [
+            "Den har sunket til under en firedel",
+            "Den har holdt seg helt stabil",
+            "Den har økt etter skillet fra staten"
+          ],
+          "explain": "Omtrent halvparten av de nyfødte blir døpt. Medlemskap sier ikke alt om tro: I 2020 svarte bare 47 prosent av de voksne at de tilhører en religion eller trosretning, langt færre enn dem som er medlem et sted.",
+          "hint": "Tenk på både retningen og hvor stor gruppen fortsatt er."
+        },
+        {
+          "id": "rel-norge-storst-utenfor",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvilken religion har flest medlemmer blant trossamfunnene utenfor Den norske kirke?",
+          "answer": "Kristendommen",
+          "distractors": [
+            "Islam",
+            "Buddhismen",
+            "Hinduismen"
+          ],
+          "explain": "I 2026 var over 390 000 medlem av andre kristne samfunn, og rundt 200 000 av islamske. Den katolske kirke er størst av de kristne samfunnene. Innvandring har altså gjort også kristenlivet i Norge mer sammensatt.",
+          "hint": "Tenk på katolikker, pinsevenner og baptister."
+        },
+        {
+          "id": "rel-norge-gradvis",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvordan ble religionsfriheten innført i Norge?",
+          "answer": "Gradvis, med flere lover etter 1814",
+          "distractors": [
+            "På én gang, med Grunnloven av 1814",
+            "På én gang, med reformasjonen",
+            "Etter skillet mellom kirke og stat i 2017"
+          ],
+          "explain": "På Eidsvoll ble det vedtatt at alle kristne retninger skulle ha fri religionsutøvelse, men setningen falt ut av den endelige teksten, trolig ved en feil. Jesuitter hadde ikke adgang til landet før i 1956.",
+          "hint": "Tenk på at dissenterne og jødene måtte vente ulikt lenge."
+        },
+        {
+          "id": "rel-norge-noaiden",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvilken oppgave hadde noaiden i den gamle samiske religionen?",
+          "answer": "Å være bindeledd til guder og ånder",
+          "distractors": [
+            "Å undervise i den kristne læren",
+            "Å kreve inn skatt til kongen",
+            "Å dømme i saker på tinget"
+          ],
+          "explain": "Noaiden ga råd, spådde og hjalp syke, og kunne i transe reise til andre verdener med trommen som redskap. Det var åndene som valgte ut noaiden, ikke omvendt. Folk flest ofret også selv, hjemme eller ved hellige steiner, kalt sieidier.",
+          "hint": "Tenk på hva man gjorde når noen var syke, eller når man ville vite noe skjult."
+        },
+        {
+          "id": "rel-norge-hef",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken organisasjon samler mange ikke-religiøse i Norge og tilbyr blant annet konfirmasjon og gravferd?",
+          "answer": "Human-Etisk Forbund",
+          "accept": [
+            "HEF",
+            "Human Etisk Forbund",
+            "Humanetisk Forbund",
+            "Human-Etisk Forbund i Norge"
+          ],
+          "explain": "Forbundet ble stiftet i 1956 av blant andre biologen Kristian Horn, som ville begrunne moralen i mennesket og ikke i Gud. Det har rundt 180 000 medlemmer og har siden 1981 fått statsstøtte på linje med trossamfunnene.",
+          "hint": "Navnet sier at moralen bygger på mennesket."
+        },
+        {
+          "id": "rel-norge-dissenterloven",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilken lov fra 1845 gjorde det mulig for andre kristne samfunn enn statskirken å etablere seg?",
+          "answer": "Dissenterloven",
+          "accept": [
+            "dissenter-loven",
+            "dissenterlova",
+            "loven om dissentere"
+          ],
+          "explain": "Kvekere, katolikker og metodister var blant dem som nå kunne danne egne menigheter. Tre år før var Konventikkelplakaten opphevet. Den hadde hindret vanlige folk i å holde religiøse møter uten prestens godkjenning.",
+          "hint": "Loven har navn etter et gammelt ord for kristne utenfor statskirken."
+        },
+        {
+          "id": "rel-norge-laestadianismen",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva heter den lutherske vekkelsen fra 1840-årene som fikk stor betydning i Nord-Norge?",
+          "answer": "Læstadianismen",
+          "accept": [
+            "læstadianisme",
+            "læstadianerne",
+            "læstadianere",
+            "lestadianismen",
+            "laestadianismen"
+          ],
+          "explain": "Den spredte seg i samiske og finskspråklige områder på tvers av grensene i nord. Tilhengerne har tradisjonelt vært medlemmer av Den norske kirke, men samles i egne bedehus, der lekpredikanter står sterkt.",
+          "hint": "Den har navn etter en svensk-samisk prest i Karesuando."
+        },
+        {
+          "id": "rel-norge-statsstotte",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hvordan fordeler staten støtten til registrerte tros- og livssynssamfunn?",
+          "answer": "Etter hvor mange medlemmer de har",
+          "distractors": [
+            "Etter hvor lenge de har vært i landet",
+            "Etter hvor mange bygg de eier",
+            "Etter om de er kristne eller ikke"
+          ],
+          "explain": "Et samfunn må ha minst 50 medlemmer for å bli registrert. Ordningen gjelder også livssyn uten gudstro. At staten likebehandler på denne måten, er uvanlig i verden. Den norske kirke har samtidig en egen plass i Grunnloven som folkekirke.",
+          "hint": "Tenk på hvorfor samfunnene må holde god orden på hvem som hører til hos dem."
+        },
+        {
+          "id": "rel-norge-forklar-samisk",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvorfor den gamle samiske religionen i stor grad forsvant på 1700-tallet.",
+          "answer": "Dansk-norske myndigheter og kirken satte i gang organisert misjon i samiske områder, ledet av Thomas von Westen fra 1716. Religionen ble stemplet som overtro og avgudsdyrkelse. Folk som fortsatte, kunne bli straffet, trommer ble samlet inn og brent, og hellige steder ble ødelagt.",
+          "checklist": [
+            "Organisert misjon støttet av staten",
+            "Straff for dem som holdt fast ved den gamle religionen",
+            "Trommer og hellige steder ble ødelagt"
+          ],
+          "explain": "De viktigste skriftlige kildene er skrevet av misjonærene selv. De må derfor leses kritisk. Noen forestillinger og skikker levde videre, ofte side om side med kristen tro.",
+          "hint": "Tenk på hvem som sto bak, og på hva som skjedde med trommene."
+        },
+        {
+          "id": "rel-norge-tidslinje",
+          "step": 3,
+          "type": "order",
+          "prompt": "Sett trinnene mot religionsfrihet i Norge i riktig rekkefølge.",
+          "items": [
+            {
+              "label": "Grunnloven gjør luthersk tro til statens religion",
+              "year": 1814
+            },
+            {
+              "label": "Dissenterloven åpner for andre kristne samfunn",
+              "year": 1845
+            },
+            {
+              "label": "Forbudet mot jøder oppheves",
+              "year": 1851
+            },
+            {
+              "label": "Fri religionsutøvelse for alle grunnlovsfestes",
+              "year": 1964
+            },
+            {
+              "label": "Den norske kirke skilles fra staten",
+              "year": 2017
+            }
+          ],
+          "explain": "Dikteren Henrik Wergeland kjempet for jødenes adgang, men døde i 1845 og fikk ikke se resultatet. Skillet fra staten ble forberedt med grunnlovsendringer i 2012.",
+          "hint": "Andre kristne fikk slippe til før jødene."
+        },
+        {
+          "id": "rel-norge-runebomme",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Hvorfor sier mange i dag «samisk tromme» i stedet for «runebomme»?",
+          "answer": "Tegnene på trommen er ikke runer",
+          "distractors": [
+            "Trommen ble ikke brukt av samer",
+            "Trommen er en moderne oppfinnelse",
+            "Trommen var et leketøy for barn"
+          ],
+          "explain": "Figurene er samiske symboler, og noen viser også kristne motiver. Ordet «rune» ga dessuten tanker om trolldom, som var forbudt. Den kjente trommen til noaiden Anders Poulsen ble tatt fra ham i 1691, og først i 2022 fikk et samisk museum eierskapet fra Danmark.",
+          "hint": "Tenk på hva første del av det gamle ordet viser til."
+        },
+        {
+          "id": "rel-norge-aar-1964",
+          "step": 4,
+          "type": "year",
+          "prompt": "Hvilket år kom retten til fri religionsutøvelse for alle innbyggere inn i Grunnloven?",
+          "answer": "1964",
+          "explain": "Før dette hadde Grunnloven bare slått fast hva som var statens religion. I 1969 kom en egen lov om trossamfunn, og ordet «dissenter» gikk ut av lovverket.",
+          "hint": "Endringen kom da Grunnloven feiret et rundt jubileum."
+        },
+        {
+          "id": "rel-norge-tromme-2022",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hva skjedde i 2022 med trommen som ble tatt fra noaiden Anders Poulsen i 1691?",
+          "answer": "Et samisk museum fikk eierskapet til den",
+          "distractors": [
+            "Den ble funnet igjen i et fjell i Finnmark",
+            "Den ble solgt til en privat samler",
+            "Den ble brent i en brann i København"
+          ],
+          "explain": "Trommen hadde vært i dansk eie siden 1690-årene, men var utlånt til Karasjok fra 1979. Av flere hundre trommer er rundt 80 bevart, de fleste på museer. Derfor er tilbakeføring blitt en viktig sak.",
+          "hint": "Tenk på hva som skjer med mange kulturskatter som en gang ble hentet ut av områdene sine."
+        }
+      ]
+    }
+  ]
+}
