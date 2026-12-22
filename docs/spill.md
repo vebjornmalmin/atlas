@@ -36,6 +36,7 @@ Delene som er felles for spillene, ligger i `src/lib/games/`:
 | `onwin()` | Kalles etter at en seier er lagret, så kisten regnes ut. |
 | `onpractise(kort, tittel)` | Starter en vanlig quiz med kortene. |
 | `onunit(emne)` | Åpner emnet i Atlas. |
+| `onread(side)` | Åpner et hvilket som helst oppslag i Atlas, også et emne som `unit:<emne>`. |
 | `onfail(feil)` | Lagring gikk ikke. Forbindelsen åpnes igjen, og feilen logges. |
 | `onstate({playing, card, …})` | Hva som vises. `playing` skjuler fanelinjen; resten følger med tilbakemeldingen. |
 | `onclose()` | Tilbake til startsiden. |
@@ -66,7 +67,7 @@ Delene som er felles for spillene, ligger i `src/lib/games/`:
 
 Hvert steg lagres før noe beveger seg på skjermen. Posten leses felt for felt; en skadet del droppes, og resten beholdes. Et påbegynt spill kontrolleres av spillet selv (`readRun`). Kan det ikke brukes, sier spillet fra. En post fra en nyere utgave røres ikke.
 
-**Sammenslåing** av to telefoner: alle seire og resultater beholdes, det beste er det beste av begge, og spillet som ble spilt sist, fortsetter. Et spill som er ferdig på den ene, kommer ikke tilbake fra den andre. Regelen gjelder alle poster som begynner med `game:`, også for spill som kommer senere.
+**Sammenslåing** av to telefoner: alle seire og resultater beholdes, det beste er det beste av begge, og spillet som ble spilt sist, fortsetter. Et spill som er ferdig på den ene, kommer ikke tilbake fra den andre. Et spill som har flere ting i gang samtidig, legger dem i `run.open` som `{n, updatedAt, …}`. Da beholdes delene fra begge telefonene, unntatt dem som står som ferdige i `best`. Regelen gjelder alle poster som begynner med `game:`, også for spill som kommer senere.
 
 ## Kister
 

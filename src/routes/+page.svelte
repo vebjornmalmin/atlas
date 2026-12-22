@@ -5,6 +5,8 @@
   import {selectLearningPath,selectConnectedSession,objectiveStatus,safeLearningQueue} from '../lib/connected-learning.js';
   import {backLabel,emptyTrail,goBack,openPage,topPage} from '../lib/leksikon/place.js';
   import {openQuestions,waitingQuestion} from '../lib/leksikon/guard.js';
+  import {gateStatus} from '../lib/gate/status.js';
+  import GateLine from '../lib/gate/TodayLine.svelte';
   import {sourceQueries,loadSourceContent,mergeSourceContent,downloadSourceImage} from '../lib/source-loading.js';
   import StructuredQuiz from '../lib/StructuredQuiz.svelte';
   import PanZoomMap from '../lib/PanZoomMap.svelte';
@@ -97,6 +99,9 @@
   // The memory trainer (lib/hukommelse): its stored record as read at the start, the loaded module, and an exercise on the screen.
   let memorySaved = $state.raw(null), mem = $state.raw(null), memFailed = $state(false), memoryLine = $state.raw(null);
   let training = $state(false), trainingInfo = $state.raw(null), trainingFrom = 0;
+  // Dagens gåte: whether today's is waiting, and which riddles are open. Read again when a clue is used, and at midnight.
+  let gate = $state.raw(null);
+  $effect(()=>{chestDay;gameInfo;if(db && !loading)void gateStatus(db,new Date()).then(next=>{gate=next;},()=>{});});
   let progressTab = $state('overview');
   // Where the learner was (tabs, open page, search, timeline, quiz choices, scroll), kept between visits.
   let timelineState = $state({zoom:'',domain:'',selectedId:''});
@@ -137,7 +142,7 @@
   let lex = $state.raw(null), lexFailed = $state(false), lastGame = $state.raw(null);
   let entry = $derived(topPage(trail));
   // A game that is paused still has its question open, so what it last reported counts.
-  let openNow = $derived(openQuestions({session,current,revealed,introduction,quizoff:quizoffInfo,game:gameInfo || lastGame,training:trainingInfo}));
+  let openNow = $derived(openQuestions({session,current,revealed,introduction,quizoff:quizoffInfo,game:gameInfo || lastGame,training:trainingInfo,riddles:gate?.open || null}));
   let lookup = $derived(waitingQuestion(openNow,passed));
   let storageInfo = $state.raw({});
   let offlineReady = $state(false);
@@ -516,8 +521,8 @@
     scrollBack(step.y);
   }
   // Swiping back and the button do the same: the button uses the phone's own history while this visit has any.
-  function leaveEntry(){if(pushed>0){history.back();return;}stepTo(trail.pages.length-1);history.replaceState(history.state,'',`#${view==='atlas' && trail.pages.length?`atlas/${trail.pages.length}`:view}`);}
-  function returnToQuestion(kind){if(kind==='trening'){training=true;openMemory();}else if(kind==='quiz')void run(()=>resumeSession());else{if(kind==='spill')gameOpen=lastGame?.game || '';navigate(kind);}}
+  function leaveEntry(){if(pushed>0){history.back();return;}stepTo(trail.pages.length-1);history.replaceState(history.state,'',`#${view==='atlas' && trail.pages.length?`atlas/${trail.pages.length}`:view}`);window.dispatchEvent(new Event('atlas-route'));}
+  function returnToQuestion(kind){if(kind==='trening'){training=true;openMemory();}else if(kind==='quiz')void run(()=>resumeSession());else{if(kind==='spill')gameOpen=lastGame?.game || '';if(kind==='gate')gameOpen='dagens-gate';navigate(kind==='gate'?'spill':kind);}}
   async function prepareQuestion(draft = null) {
     const saved=restoreDraft(current,draft);
     answer = saved?.answer || ''; formatDraft = saved?.formatDraft || {}; correct = saved?.correct ?? null; revealed = saved?.revealed || false;
@@ -1039,6 +1044,7 @@
             </section>
           {/if}
         </div>
+        <GateLine status={gate} onopen={()=>{gameOpen='dagens-gate';navigate('spill');}} />
         {#if otherOpen.length && !resumeFirst}{@render resumeCard(otherOpen[0])}{/if}
         {#if !reviews.length && !prefs.introSeen}<div class="t-intro"><details><summary>Slik fungerer Atlas</summary><ul><li>Hver dag er et kapittel i én historie gjennom tid: en epoke, og hva som skjedde andre steder samtidig.</li><li>Hvert emne begynner med en kort innføring. Spørsmålene kommer litt etter, så du henter fram i stedet for å kopiere.</li><li>Det du holder på å glemme, kommer tilbake til riktig tid. Noen minutter om dagen er nok.</li></ul></details><button class="quiet" onclick={()=>run(async()=>{prefs.introSeen=true;await savePreferences(true);})}>Skjønner</button></div>{/if}
         {#if coreProgress}
@@ -1107,7 +1113,7 @@
     {#snippet gameChest(key)}{#if chestsOn && chestKit}<chestKit.Notice record={chestRecord} chestId={`chest:${key}`} onopen={id=>openChestId=id} />{/if}{/snippet}
     {#await import('../lib/games/Spill.svelte')}<p class="muted" aria-busy="true">Åpner spillene …</p>{:then {default: Spill}}
       <Spill {db} {data} {maps} {reviews} {knownNames} index={recognitionIndex} look={prefs.look} sound={prefs.gameSound!==false} bind:open={gameOpen} {chestsOn} reward={gameChest} onsound={on=>prefs.gameSound=on} onstate={next=>{gameInfo=next;if(next)lastGame=next;}}
-        onwin={()=>{gameWins++;keepSafe(true);}} onpractise={(ids,title)=>run(()=>beginSession('mixed',{targetIds:ids,level:0,title:`Fra ${title}`}))} onunit={openUnit} onfail={failure=>{if(isConnectionError(failure))void reconnect();else void logEvent(db,'games',failure?.message || String(failure),'error').catch(()=>{});}} />
+        onwin={()=>{gameWins++;keepSafe(true);}} onpractise={(ids,title)=>run(()=>beginSession('mixed',{targetIds:ids,level:0,title:`Fra ${title}`}))} onunit={openUnit} onread={openEntry} onfail={failure=>{if(isConnectionError(failure))void reconnect();else void logEvent(db,'games',failure?.message || String(failure),'error').catch(()=>{});}} />
     {:catch}<h1>Spill</h1><p>Spillene kunne ikke hentes. Åpne Atlas med nett én gang, og prøv igjen.</p>{/await}
   {:else if view === 'me' && training}
     {#if mem}<mem.Training memory={mem.store} workshop={mem.store.workshop({data,targets,maps,knownNames})} {data} {maps} due={target=>stateForTarget(target,targets,states,reviews)?.due || null} onstate={info=>trainingInfo=info} onclose={leaveTraining} ondone={leaveTraining} />

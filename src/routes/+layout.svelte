@@ -40,10 +40,13 @@
     // Tells public/start.js that the app is on the screen; from here faults are handled by the rescue screen below.
     window.dispatchEvent(new Event('atlas-up'));
     window.addEventListener('hashchange', syncRoute);
+    // Going back from an article after a restart replaces the address, which gives no event of its own.
+    window.addEventListener('atlas-route', syncRoute);
     window.addEventListener('atlas-status', updateStatus);
     window.addEventListener('atlas-quizoff-live', updateQuizoff);
     return () => {
       window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('atlas-route', syncRoute);
       window.removeEventListener('atlas-status', updateStatus);
       window.removeEventListener('atlas-quizoff-live', updateQuizoff);
     };

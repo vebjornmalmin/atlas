@@ -75,6 +75,13 @@ export function mergeGames(mineSaved, theirsSaved) {
   }
   const over = new Set(finished.map(item => item.id));
   const runs = [mine.run, theirs.run].filter(run => run && !over.has(run.id)).sort((a, b) => text(b.updatedAt).localeCompare(text(a.updatedAt)));
-  return {...mine, run: runs[0] || null, wins: [...wins.values()], best, finished,
+  // A run that is made of parts of its own (the riddles in progress in Dagens gåte) keeps the parts from both phones, except the finished ones.
+  let run = runs[0] || null;
+  if (Array.isArray(run?.open)) {
+    const open = new Map();
+    for (const part of runs.flatMap(item => list(item.open))) { const known = open.get(part.n); if (!(part.n in best) && (!known || text(known.updatedAt) < text(part.updatedAt))) open.set(part.n, part); }
+    run = open.size ? {...run, open: [...open.values()]} : null;
+  }
+  return {...mine, run, wins: [...wins.values()], best, finished,
     recent: [...new Set([...theirs.recent, ...mine.recent])].slice(-RECENT_KEPT), updatedAt: mine.updatedAt > theirs.updatedAt ? mine.updatedAt : theirs.updatedAt};
 }

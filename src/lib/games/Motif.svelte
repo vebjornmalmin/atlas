@@ -13,6 +13,10 @@
   {:else if name === 'stones'}
     <rect class="wood" width="96" height="96" rx="14" /><path class="grid" d="M14 0V96M37 0V96M60 0V96M83 0V96M0 14H96M0 37H96M0 60H96M0 83H96" />
     <g class="ink"><circle cx="37" cy="37" r="10.5" /><circle cx="60" cy="60" r="10.5" /><circle cx="37" cy="60" r="10.5" /><circle cx="83" cy="37" r="10.5" /></g><g class="chalk"><circle cx="60" cy="37" r="10.5" /><circle cx="60" cy="14" r="10.5" /><circle cx="37" cy="83" r="10.5" /></g>
+  {:else if name === 'riddle'}
+    <rect class="a" width="96" height="96" rx="14" /><path class="b" d="M0 70c20-8 34 2 54-3s28-6 42-3v18c0 8-6 14-14 14H14C6 96 0 90 0 82Z" />
+    <circle class="f" cx="48" cy="44" r="29" /><path class="q" d="M38.500 38.500c0-6.500 4-10.500 9.800-10.500s9.900 3.700 9.900 9c0 7.600-9.700 7.400-9.700 15" /><circle class="e" cx="48.500" cy="61" r="3.600" />
+    <path class="h" d="M13 22h9m-9 9h5m56-9h9m-5 9h5" />
   {/if}
 </svg>
 
@@ -26,6 +30,8 @@
   :global([data-look="boring"]) .motif .g{stroke:var(--line-strong)}
   .wood{fill:light-dark(#f2c572,#8a6636)}.grid{fill:none;stroke:light-dark(#6b4f28,#2c1f0e);stroke-width:1.6}.ink{fill:#1d1a22}.chalk{fill:#fbf8f0;stroke:light-dark(#6f6450,#2a241c);stroke-width:1.4}
   :global([data-look="boring"]) .motif .wood{fill:var(--surface-2)}
+  .q{fill:none;stroke:light-dark(#d4573f,#c4523c);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.h{fill:none;stroke:light-dark(#b99c62,#8a7146);stroke-width:4;stroke-linecap:round}
+  :global([data-look="boring"]) .motif :is(.q,.h){stroke:var(--line-strong)}
   :global([data-look="boring"]) .motif :is(.a,.b){fill:var(--surface-2)}
   :global([data-look="boring"]) .motif :is(.c,.e){fill:var(--line-strong)}
   :global([data-look="boring"]) .motif .d{stroke:var(--line-strong)}

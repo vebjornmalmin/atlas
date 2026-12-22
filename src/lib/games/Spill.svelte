@@ -23,7 +23,7 @@
   function choose(id) { open = id; window.scrollTo(0, 0); }
   function close() { open = ''; window.scrollTo(0, 0); }
   onMount(() => () => onstate(null));
-  const wins = item => { const count = records[item.id]?.wins.length || 0; return count ? `${count} ${count === 1 ? 'seier' : 'seire'}` : ''; };
+  const wins = item => { if (item.tally) return records[item.id] ? item.tally(records[item.id]) : ''; const count = records[item.id]?.wins.length || 0; return count ? `${count} ${count === 1 ? 'seier' : 'seire'}` : ''; };
 </script>
 
 {#if current}

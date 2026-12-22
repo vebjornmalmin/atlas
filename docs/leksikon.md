@@ -35,7 +35,7 @@ Alt Atlas vet, kan finnes og leses: 145 emner, 18 fag og alle personer, steder, 
 5. Oppslag påvirker verken repetisjonene eller hvordan svaret lagres.
 6. Kort i Samlingen som brukeren ikke har funnet, nevnes ikke i søket.
 
-**Et nytt spill** får beskyttelsen gratis når det melder `card: {id}` og `answered` gjennom `onstate`, slik Ekspedisjonen gjør. `card` må være null når ingen spørsmål er åpne.
+**Et nytt spill** får beskyttelsen gratis når det melder `card: {id}` og `answered` gjennom `onstate`, slik Ekspedisjonen gjør. `card` må være null når ingen spørsmål er åpne. Dagens gåte kan stå åpen i flere dager, så den leses i tillegg fra den lagrede posten (`riddles` i `openQuestions`).
 
 ## Artiklene
 
