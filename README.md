@@ -4,7 +4,46 @@ Offline kunnskapstrening på norsk, laget for iPhone 17 Pro.
 
 Live app: https://atlas-first-app.atlas-memory.workers.dev
 
-## Gjeldende utgave — 1.20.0: Dagens gåte
+## Gjeldende utgave — 1.21.0: Lytt og gå
+
+Atlas kan brukes uten å se på skjermen, på tur eller mens du lager mat.
+
+- **Få det lest opp.** Artikler og dagens emner leses på norsk med stemmen telefonen alt har. Setningen du hører, er markert. Du kan hoppe en setning eller en del fram og tilbake, trykke på et sted i teksten, velge blant fire farter og fortsette der du var.
+- **Spørsmål på øret.** Du hører spørsmålet, får 3 til 20 sekunder til å tenke, og så kommer svaret og forklaringen. Trykk «Kunne det» eller «Kunne ikke», eller gjør ingenting. En runde har 5, 10 eller 20 spørsmål fra det du har øvd på, dagens emner, et fag eller litt av alt.
+- **Mørk skjerm** er svart og dempet, med knapper som er lette å treffe uten å se, og en lås mot trykk i lomma.
+- **Teksten er laget for øret.** «1814» leses atten fjorten, «400 f.Kr.» fire hundre før Kristus, «Mehmet II» Mehmet den andre og «−89,2 °C» minus åttini komma to grader celsius.
+- **Alt skjer på telefonen,** uten nett, og stedet huskes når appen lukkes.
+
+Du finner det med knappen «Lytt til artikkelen» på artiklene og i linjen «Lytt og gå» nederst på I dag. Musikkspørsmålene er noe annet, og merkelappen over dem heter nå «Hør musikken».
+
+**Det som ikke går,** står også i appen: Telefonen kan stoppe stemmen når skjermen låses eller en annen app åpnes, så Atlas holder skjermen på. Knappene på øreproppene og låseskjermen styrer ikke opplesingen. Atlas kan bare bruke stemmene iPhone gir til nettapper, og finere stemmer du har lastet ned, er ofte ikke med. Utenlandske navn leses med norsk uttale.
+
+Beslutninger som skal holde:
+
+- **En runde endrer ikke repetisjonsplanen, svarene, fremgangen eller kistene.** Å si at man kunne det etter å ha hørt svaret, er svak kunnskap. Vil du øve på dem du ikke kunne, starter runden en vanlig quiz.
+- Kort som skal repeteres innen to døgn, eller som nettopp er besvart, er ikke med i en runde. Å høre svaret rett før ville gjort repetisjonen for lett.
+- Omskrivingen til tale sier det teksten alt betyr, og ingenting mer. Skjermen viser teksten som den er.
+- Opplesingen starter aldri av seg selv igjen etter et avbrudd.
+- Et spørsmål i en runde er åpent til stemmen begynner på svaret, og da spør Atlas før et oppslag.
+- Ingen nettjeneste, lydfiler eller nye avhengigheter.
+
+Reglene, kildene og det som er målt, står i `docs/lytt-og-ga.md`.
+
+50 nye automatiske tester (779 i alt), og produksjonsbygget lages uten feil. De nye testene kjører alle setningene i emnene og alle artikler som kan leses, og ser etter at ingen tall eller tegn blir igjen, at vanlige ord er uendret, og at årstall beholder verdien. De spiller også gjennom feilene som er meldt om opplesing i Safari: slutten som aldri kommer, stemmen som aldri begynner, hendelser som går tapt, avbrudd midt i en setning og en app som har ligget i dvale. Resten dekker valget av kort, runden, skadde og nyere poster, og sammenslåing fra to telefoner.
+
+Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygget kjørt lokalt: dagens emner lest med markert setning, trykk i teksten, hopp og fart; opplesing videre med låst skjerm; en hel artikkel til slutt på høyeste fart; en runde med «Kunne det», «Kunne ikke», hopp og ingen svar, resultatet, og en vanlig quiz med dem som ikke ble kunnet; en runde fra en artikkel; appen lukket helt midt i en runde og åpnet på samme spørsmål; beskjeden om et åpent spørsmål begge veier; mørk skjerm med lås; en runde avsluttet; at en hel runde ikke ga ett eneste svar i Fremgang; oppdateringsbanneret og tilbakemelding med skjermbilde. Morsom i lyst og mørkt, og Kjedelig i lyst.
+
+Der ble det funnet og rettet at stripen bak klokka lyste på den mørke skjermen, at knappene til slutt var sterke der, at spørsmål man hoppet over, ble regnet som hørt, at et fjerde trykk gikk gjennom låsen, og at I dag flyttet seg når Lytt ble lukket.
+
+**Simulatoren viser at stemmen starter, går og slutter. Den sier ingenting om hvordan det høres ut.** Ingen har hørt på resultatet. At tall og tegn leses riktig, er kontrollert ved å sammenligne lydfiler fra den norske stemmen på Mac, ikke ved å lytte. I simulatoren fortsatte stemmen i over et minutt med låst skjerm; om en ekte telefon gjør det samme, er ikke kjent, og Atlas er laget for begge deler.
+
+Med den ferdige utgaven ble låsen prøvd på nytt: ett trykk gjorde ingenting, og fire raske låste opp uten at det siste nådde knappen under. En runde satt på pause sto på samme spørsmål etter at appen var lukket helt og åpnet igjen.
+
+Ikke kontrollert: tellingen av spørsmål man hopper over, etter at den ble rettet (dekket av en test), en ekte telefon, lydløsbryteren, øreproppene, en samtale midt i opplesingen, en annen app med lyd, stemmer utover den ene norske i simulatoren, en telefon uten norsk stemme, artikler om personer og steder lest opp, «Hør stemmen», å bringe inn en kopi, uten nett, Normal, Kjedelig i mørkt, redusert bevegelse og VoiceOver i bruk. Skjermbildet i en tilbakemelding fra en lang tekst viser toppen av teksten, ikke stedet der man var; setningen følger med som tekst.
+
+**Prøv dette på telefonen:** lås skjermen mens noe leses, og se om stemmen fortsetter. Slå på lydløs. Lytt etter navn og ord som høres feil ut, og send dem som tilbakemelding.
+
+## 1.20.0: Dagens gåte
 
 Én gåte om dagen, den samme for alle. Et svar er skjult, og seks ledetråder kommer én om gangen, fra vag til tydelig. Den tar to–tre minutter og er laget for å snakke om etterpå.
 

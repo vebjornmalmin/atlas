@@ -186,3 +186,7 @@
 .lx-front>.lx-row+.domain-card{border-top:0}
 :where([data-look="fun"]) :is(.lx-row,.lx-two) mark{background:var(--hl)}
 @media(prefers-reduced-motion:no-preference){.lx-read{transition:transform .12s linear}}
+
+/* ---------- Listening (lib/lytt) ---------- */
+.lx-listen{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 18px;justify-content:center;min-height:48px;font-size:16px}
+.lx-listen svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

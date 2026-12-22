@@ -24,6 +24,8 @@ export const uiDefaults = () => ({
   game: '',
   // The memory trainer: whether its exercise is on the screen, and the question it left open.
   training: false, trainingCard: null,
+  // Lytt og gå (lib/lytt): the screen that is open over the app, and the question of a round that has not been answered yet.
+  listen: {mode: '', ids: [], card: ''},
   scrollY: 0
 });
 
@@ -60,9 +62,11 @@ export function readUiState(storage, now = Date.now()) {
   state.training = saved.training === true;
   const asked = saved.trainingCard;
   state.trainingCard = asked && typeof asked === 'object' && text(asked.key, 120) && text(asked.card?.id, 200) ? {key: text(asked.key, 120), answered: asked.answered === true, card: {id: text(asked.card.id, 200)}} : null;
+  const listen = saved.listen || {};
+  state.listen = {mode: oneOf(listen.mode, ['home', 'read', 'round'], ''), ids: (Array.isArray(listen.ids) ? listen.ids : []).filter(id => typeof id === 'string').slice(0, 6), card: text(listen.card, 200)};
   state.scrollY = Number.isFinite(saved.scrollY) && saved.scrollY > 0 ? Math.round(saved.scrollY) : 0;
   const fresh = Number.isFinite(saved.at) && now - saved.at >= 0 && now - saved.at < UI_FRESH_HOURS * 3600e3;
-  if (!fresh) Object.assign(state, {view: 'today', query: '', trail: emptyTrail(), quizSetup: false, scrollY: 0, album: {set: '', card: ''}, game: '', training: false, timeline: {...state.timeline, selectedId: ''}});
+  if (!fresh) Object.assign(state, {view: 'today', query: '', trail: emptyTrail(), quizSetup: false, scrollY: 0, album: {set: '', card: ''}, game: '', training: false, listen: {...state.listen, mode: '', ids: []}, timeline: {...state.timeline, selectedId: ''}});
   return state;
 }
 

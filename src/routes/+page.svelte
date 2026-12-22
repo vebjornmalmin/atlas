@@ -7,6 +7,7 @@
   import {openQuestions,waitingQuestion} from '../lib/leksikon/guard.js';
   import {gateStatus} from '../lib/gate/status.js';
   import GateLine from '../lib/gate/TodayLine.svelte';
+  import {todaysUnits} from '../lib/lytt/today.js';
   import {sourceQueries,loadSourceContent,mergeSourceContent,downloadSourceImage} from '../lib/source-loading.js';
   import StructuredQuiz from '../lib/StructuredQuiz.svelte';
   import PanZoomMap from '../lib/PanZoomMap.svelte';
@@ -102,13 +103,16 @@
   // Dagens gåte: whether today's is waiting, and which riddles are open. Read again when a clue is used, and at midnight.
   let gate = $state.raw(null);
   $effect(()=>{chestDay;gameInfo;if(db && !loading)void gateStatus(db,new Date()).then(next=>{gate=next;},()=>{});});
+  // Lytt og gå (lib/lytt): what its screen was opened for, and what it last reported. A round that is put away still has its question open.
+  let listen = $state.raw(null), listenInfo = $state.raw(null);
+  let listenUnits = $derived(todaysUnits({queue:todaysDaily?.queue,units:selection.units,known:id=>data?.curriculum?.units.some(u=>u.id===id)}));
   let progressTab = $state('overview');
   // Where the learner was (tabs, open page, search, timeline, quiz choices, scroll), kept between visits.
   let timelineState = $state({zoom:'',domain:'',selectedId:''});
   let scrollY = $state(0);
   let uiReady = $state(false);
   let restoreScroll = 0;
-  const uiSnapshot = () => ({view,atlasTab,meTab,progressTab,query,trail,lexicon:{...lexicon},passed,gameCard:lastGame?.card?{game:lastGame.game,step:lastGame.step,answered:lastGame.answered,card:{id:lastGame.card.id}}:null,quizSetup,quiz:{collection:quizCollection,level:quizLevel,mode:quizMode},timeline:{...timelineState},album:{...album},game:gameOpen,training,trainingCard:trainingInfo?.card?{key:trainingInfo.key,answered:trainingInfo.answered,card:{id:trainingInfo.card.id}}:null,scrollY});
+  const uiSnapshot = () => ({view,atlasTab,meTab,progressTab,query,trail,lexicon:{...lexicon},passed,gameCard:lastGame?.card?{game:lastGame.game,step:lastGame.step,answered:lastGame.answered,card:{id:lastGame.card.id}}:null,quizSetup,quiz:{collection:quizCollection,level:quizLevel,mode:quizMode},timeline:{...timelineState},album:{...album},game:gameOpen,training,trainingCard:trainingInfo?.card?{key:trainingInfo.key,answered:trainingInfo.answered,card:{id:trainingInfo.card.id}}:null,listen:{mode:listen?listenInfo?.mode || listen.mode:'',ids:listenInfo?.ids || listen?.ids || [],card:listenInfo && !listenInfo.answered?listenInfo.card?.id || '':''},scrollY});
   function keepUiState(){try{saveUiState(localStorage,uiSnapshot());}catch{/* The app still works; it just opens at the start next time. */}}
   $effect(()=>{const state=uiSnapshot();if(uiReady && state)keepUiState();});
   let journalWarning = false;
@@ -142,7 +146,7 @@
   let lex = $state.raw(null), lexFailed = $state(false), lastGame = $state.raw(null);
   let entry = $derived(topPage(trail));
   // A game that is paused still has its question open, so what it last reported counts.
-  let openNow = $derived(openQuestions({session,current,revealed,introduction,quizoff:quizoffInfo,game:gameInfo || lastGame,training:trainingInfo,riddles:gate?.open || null}));
+  let openNow = $derived(openQuestions({session,current,revealed,introduction,quizoff:quizoffInfo,game:gameInfo || lastGame,training:trainingInfo,riddles:gate?.open || null,listen:listenInfo}));
   let lookup = $derived(waitingQuestion(openNow,passed));
   let storageInfo = $state.raw({});
   let offlineReady = $state(false);
@@ -163,7 +167,7 @@
   const ratingLabels = ['Igjen', 'Vanskelig', 'Bra', 'Lett'];
   const ratingNotes = ['Husket ikke', 'Husket med innsats', 'Husket riktig', 'Husket lett'];
   const reasonLabel = reason => reason===PERSPECTIVE_REASON?'Perspektiv':reason==='Connected introduction'?'Nytt holdepunkt':reason==='Connected recall'?'Neste sammenheng': reason === 'Due review' ? 'Repetisjon' : reason === 'New knowledge' ? 'Ny kunnskap' : reason === 'Session retry' ? 'Nytt forsøk i denne quizen' : reason === 'Extra practice' ? 'Ekstraøving' : reason;
-  const modeLabel = mode => ({theme:'KJENN IGJEN TEMAET',listen:'LYTT',distance:'NÆRMEST I TID',estimate:'NÅR SKJEDDE DET?',recall:'SKRIV SVARET',recognition:'FLERVALG',outline:'GJENKJENN OMRISS',map:'KART',timeline:'TIDSLINJE',matching:'KOBLE SAMMEN','before-after':'HVA KOM FØRST?',arrows:'HISTORISKE PILER',pick:'VELG FLAGG','border-walk':'NABOREISE'}[mode] || mode);
+  const modeLabel = mode => ({theme:'KJENN IGJEN TEMAET',listen:'HØR MUSIKKEN',distance:'NÆRMEST I TID',estimate:'NÅR SKJEDDE DET?',recall:'SKRIV SVARET',recognition:'FLERVALG',outline:'GJENKJENN OMRISS',map:'KART',timeline:'TIDSLINJE',matching:'KOBLE SAMMEN','before-after':'HVA KOM FØRST?',arrows:'HISTORISKE PILER',pick:'VELG FLAGG','border-walk':'NABOREISE'}[mode] || mode);
   const subjectLabel = subject => ({history:'Historie',geography:'Geografi',politics:'Politikk',literature:'Litteratur',art:'Kunst',science:'Vitenskap',philosophy:'Filosofi',economics:'Økonomi',language:'Språk',religion:'Religion',nobel:'Nobelpriser',historiography:'Historiesyn','current-affairs':'Aktuelt'}[subject] || subject);
   const typeLabel = type => ({'topic':'Emne','document':'Dokument','space-mission':'Romoppdrag','military-operation':'Militær operasjon','fictional-character':'Litterær figur',person:'Person','country-area':'Land eller område','municipality':'Kommune','award-event':'Pristildeling',country:'Land',city:'By',region:'Region',event:'Hendelse',work:'Verk',concept:'Begrep',organization:'Organisasjon',award:'Pris',discovery:'Oppdagelse',movement:'Bevegelse',office:'Embete',period:'Periode',artwork:'Kunstverk',scientific_discovery:'Vitenskapelig oppdagelse',historical_event:'Historisk hendelse',literary_work:'Litterært verk','literary-work':'Litterært verk','political-office':'Politisk embete','former-county':'Tidligere fylke',county:'Fylke',lens:'Historiesyn','scholarly-work':'Faglig verk',threshold:'Terskel i Big History','news-event':'Nyhet'}[type] || type);
   const relationLabel = type => ({'born-in':'Født i','died-in':'Døde i','located-in':'Ligger i','part-of':'Del av','located-in-country':'Ligger i landet','birthplace-in-current-country':'Fødested ligger i dagens land','award-time-affiliation':'Tilknytning da prisen ble tildelt','awarded-prize':'Pristildeling','award-category':'Priskategori','recognized-contribution':'Anerkjente bidraget',awarded:'Ble tildelt','held-office':'Hadde embetet','succeeded':'Etterfulgte','capital-of':'Hovedstad i','in-region':'Ligger i','formerly-part-of':'Tidligere del av',received:'Mottok','recognized-for':'Anerkjent for','written-by':'Skrevet av','created-by':'Skapt av','prepared-for-visit':'Laget før besøk av','depicts-place':'Viser stedet','concerns-document':'Gjelder dokumentet','involves-person':'Omfatter personen','took-place-in':'Fant sted i',adopted:'Vedtok',drafted:'Skrev utkast til',commanded:'Ledet',established:'Opprettet','founded-under':'Grunnlagt under','crew-member':'Medlem av besetningen','author-of':'Forfatter av','features-character':'Har figuren','uses-device':'Bruker virkemiddelet','work-type':'Verkstype',borders:'Grenser til','knowledge-flow':'Kunnskapsflyt','shaped-lens':'Stemme i historiesynet','key-work-for':'Nøkkelverk for','uses-concept':'Bruker begrepet',proposed:'Knyttet til begrepet',influenced:'Påvirket','emplotted-as':'Lest som',precedes:'Kom før','views-through':'Ser på',mentions:'Omtaler'}[type] || type);
@@ -484,7 +488,7 @@
     return next;
   }
   // Moving elsewhere (a quiz-off that starts, too) leaves an open chest; it waits on I dag as before.
-  function navigate(route) { openChestId = ''; const next = resolveRoute(route); setHash(next); pushed = 0; if (next === 'atlas') trail = emptyTrail(); view = next; sessionScreen = false; window.scrollTo(0,0); }
+  function navigate(route) { openChestId = ''; listen = null; const next = resolveRoute(route); setHash(next); pushed = 0; if (next === 'atlas') trail = emptyTrail(); view = next; sessionScreen = false; window.scrollTo(0,0); }
   // The relevance weights live in one place, next to the map that shows what they do.
   async function openWeights() { atlasTab = 'kart'; navigate('atlas'); await tick(); requestAnimationFrame(()=>{ const panel=document.querySelector('#world-weights'); if (panel) { panel.open=true; panel.scrollIntoView({block:'start'}); } }); }
   // Deg → Fremgang → Hukommelse. The module is fetched when it is opened, or a little after the start for the line on I dag.
@@ -510,7 +514,7 @@
     const inside=view==='atlas' && entry;
     if(!inside)pushed=0;
     trail=openPage(inside?trail:emptyTrail(),id,{y:window.scrollY,card,from:{view,tab:view==='atlas'?(searching || query.trim()?'sok':atlasTab):'',y:window.scrollY,session:view==='today' && sessionScreen}});
-    openChestId='';view='atlas';sessionScreen=false;pushed++;scrollTurn++;setHash(`atlas/${trail.pages.length}`);window.scrollTo(0,0);
+    openChestId='';listen=null;view='atlas';sessionScreen=false;pushed++;scrollTurn++;setHash(`atlas/${trail.pages.length}`);window.scrollTo(0,0);
   }
   const openUnit = id => openEntry(`unit:${id}`);
   // The page behind can still be loading its parts, so the position is set once there is room for it.
@@ -522,7 +526,7 @@
   }
   // Swiping back and the button do the same: the button uses the phone's own history while this visit has any.
   function leaveEntry(){if(pushed>0){history.back();return;}stepTo(trail.pages.length-1);history.replaceState(history.state,'',`#${view==='atlas' && trail.pages.length?`atlas/${trail.pages.length}`:view}`);window.dispatchEvent(new Event('atlas-route'));}
-  function returnToQuestion(kind){if(kind==='trening'){training=true;openMemory();}else if(kind==='quiz')void run(()=>resumeSession());else{if(kind==='spill')gameOpen=lastGame?.game || '';if(kind==='gate')gameOpen='dagens-gate';navigate(kind==='gate'?'spill':kind);}}
+  function returnToQuestion(kind){listen=kind==='lytt'?{mode:'round',ids:[]}:null;if(kind==='lytt')return;if(kind==='trening'){training=true;openMemory();}else if(kind==='quiz')void run(()=>resumeSession());else{if(kind==='spill')gameOpen=lastGame?.game || '';if(kind==='gate')gameOpen='dagens-gate';navigate(kind==='gate'?'spill':kind);}}
   async function prepareQuestion(draft = null) {
     const saved=restoreDraft(current,draft);
     answer = saved?.answer || ''; formatDraft = saved?.formatDraft || {}; correct = saved?.correct ?? null; revealed = saved?.revealed || false;
@@ -558,7 +562,7 @@
     const startedAt=new Date().toISOString();
     session = {id:'active',difficultyPolicy:'2026-10-11',sessionId:crypto.randomUUID(),startedAt,updatedAt:startedAt,title:scope?.title || (practiceObjective?'Fri quiz':DAILY_TITLE),chapter:!scope && !practiceObjective && data.curriculum?todayChapter:null,scope,objective:practiceObjective,queue,practice,index:0,results:[],status:'active'};
     await put(db,'sessions',session);
-    sessionScreen = true; quizSetup = false; view = 'today'; setHash('today'); pushed = 0;
+    listen = null; sessionScreen = true; quizSetup = false; view = 'today'; setHash('today'); pushed = 0;
     await prepareQuestion(); await refresh(); window.scrollTo(0,0);
   }
   async function finishLesson() {
@@ -739,6 +743,8 @@
     const route=()=>{
       const [hash,depth]=window.location.hash.slice(1).split('/'),before=view,swiped=!stepping && pushed>0;
       stepping=false;
+      // Swiping back leaves the listening screen, which puts itself on pause.
+      if(uiReady)listen=null;
       // Swiped back or forward through the pages of the encyclopedia.
       if(swiped && before==='atlas' && entry){
         const to=hash==='atlas'?Number(depth) || 0:0;
@@ -756,7 +762,7 @@
     let ui=null;
     try{ui=readUiState(localStorage);}catch{/* No saved place; start on I dag. */}
     if(ui){
-      ({atlasTab,meTab,progressTab,query,trail,lexicon,passed}=ui);lastGame=ui.gameCard;training=ui.training;trainingInfo=ui.trainingCard;
+      ({atlasTab,meTab,progressTab,query,trail,lexicon,passed}=ui);lastGame=ui.gameCard;training=ui.training;trainingInfo=ui.trainingCard;if(ui.listen.mode)listen={mode:ui.listen.mode,ids:ui.listen.ids};if(ui.listen.card)listenInfo={mode:ui.listen.mode,ids:ui.listen.ids,card:{id:ui.listen.card},answered:false};
       quizCollection=ui.quiz.collection;quizLevel=ui.quiz.level;quizMode=ui.quiz.mode;timelineState=ui.timeline;album=ui.album;gameOpen=ui.game;
       if(!window.location.hash.slice(1))history.replaceState(null,'',`#${ui.view}`);
     }
@@ -1059,6 +1065,7 @@
         {#if otherOpen.length && !resumeFirst}{@render resumeCard(otherOpen[0])}{/if}
       {/if}
       <div class="t-practice"><div><h2>Øv fritt</h2><p>Velg tema, nivå og form: kart, piler, tidslinjer, flervalg eller skriving.</p></div><button class="secondary" onclick={()=>{quizSetup=true;window.scrollTo(0,0);}}>Lag en quiz</button></div>
+      {#if data.curriculum}{#await import('../lib/lytt/Entry.svelte') then {default: Entry}}<Entry {db} away={Boolean(listen)} onopen={next=>listen=next} />{:catch}{''}{/await}{/if}
       {/if}
       {#if quizSetup}<div class="t-back"><button class="s-back" onclick={()=>quizSetup=false}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg><span>I dag</span></button></div><header class="t-head"><h1>Lag en quiz</h1></header>
         <div class="t-builder">
@@ -1080,7 +1087,7 @@
         question={lookup} closed={openNow.map(question=>question.card)} {busy} focusUnitId={chosenUnit?.id || ''} canMap={id=>unitMapTargets(id).length>2} hasGraph={Boolean(worldGraph)} fetchNote={sourceProgress || sourceStatus} bind:view={lexicon}
         onback={leaveEntry} onopen={openEntry} oncard={card=>{album={set:'',card};query='';searching=false;atlasTab='samlingen';window.scrollTo(0,0);}} onquery={text=>{query=text;}} onreturn={returnToQuestion} onpass={()=>{if(lookup)passed=[...passed,lookup.key].slice(-10);}}
         onstart={id=>run(()=>beginSession(null,{unitId:id,unitMode:'learn',title:unitTitle(id)}))} onreview={id=>run(()=>beginSession(null,{unitId:id,unitMode:'review',title:unitTitle(id)}))}
-        onmap={id=>run(()=>beginSession('geography',{targetIds:unitMapTargets(id),level:0,title:`Kart: ${unitTitle(id)}`}))} onfocus={chooseChapter} onpractise={(id,title)=>run(()=>beginSession('mixed',{entityId:id,title,level:0}))} onfetch={id=>run(()=>loadMoreSources(id))}
+        onmap={id=>run(()=>beginSession('geography',{targetIds:unitMapTargets(id),level:0,title:`Kart: ${unitTitle(id)}`}))} onfocus={chooseChapter} onpractise={(id,title)=>run(()=>beginSession('mixed',{entityId:id,title,level:0}))} onfetch={id=>run(()=>loadMoreSources(id))} onlisten={id=>listen={mode:'read',ids:[id]}}
         onlens={id=>{try{const saved=JSON.parse(localStorage.getItem('atlas-world')||'{}');localStorage.setItem('atlas-world',JSON.stringify({...saved,focusId:id}));}catch{/* The map opens without a chosen place. */}query='';navigate('world');}} />
       {:else if lexFailed}<p>Leksikonet kunne ikke hentes. Åpne Atlas med nett én gang, og prøv igjen.</p>{#if entry}<button class="secondary" onclick={leaveEntry}>Tilbake</button>{/if}
       {:else}<p class="muted" aria-busy="true">Åpner leksikonet …</p>{/if}
@@ -1206,7 +1213,9 @@
   {/if}
   {#if data && !loading && quizoffOpen}<div hidden={view!=='quizoff'}><QuizOff pack={data} {knownNames} index={recognitionIndex} appVersion={APP_VERSION} invite={quizoffInvite} active={view==='quizoff'} onstate={next=>quizoffInfo=next} /></div>{/if}
   {#if openingChest}{#key openingChest.id}<chestKit.Opening chest={openingChest} catalogue={chestCatalogue} {maps} look={prefs.look} sound={prefs.chestSound!==false} waiting={chestsLeft.length} onopen={async id=>(await changeChests(chestKit.openChest(db,id,chestCatalogue))).chest} ondone={(id,card)=>run(()=>leaveChest(id,card))} onnext={id=>run(()=>nextChest(id))} onsound={on=>prefs.chestSound=on} onstate={next=>chestInfo=next} />{/key}{/if}
+  {#if listen && data?.curriculum && !loading}{#await import('../lib/lytt/Lytt.svelte') then {default: Lytt}}{#key listen}<Lytt {db} {data} media={artworkMedia} {targets} {states} {reviews} units={listenUnits} closed={openNow.filter(item=>item.kind!=='lytt').map(item=>item.card)} question={lookup} request={listen} onclose={()=>listen=null} onreturn={returnToQuestion} onpass={()=>{if(lookup)passed=[...passed,lookup.key].slice(-10);}} onstate={next=>listenInfo=next}
+    onpractise={(ids,title)=>run(()=>beginSession('mixed',{targetIds:ids,level:0,title:`Fra Lytt: ${title}`}))} onfail={failure=>{if(isConnectionError(failure))void reconnect();else void logEvent(db,'lytt',failure?.message || String(failure),'error').catch(()=>{});}} />{/key}{:catch}<div class="banner error" role="alert"><p>Lytt kunne ikke hentes. Åpne Atlas med nett én gang, og prøv igjen.</p><button class="quiet" onclick={()=>listen=null}>Lukk</button></div>{/await}{/if}
   {#if pendingDestruction==='logs'}<div class="card confirm" role="alert"><h2>Tømme diagnostikkloggen?</h2><p>Læringshistorikken beholdes. Den lokale diagnostikkloggen slettes.</p><button class="primary" onclick={()=>run(async()=>{await safety?.copy(db,{kind:'before',label:'Før loggen ble tømt',force:true}).catch(()=>{});await clearLogs(db);pendingDestruction='';await refresh();})}>Tøm diagnostikkloggen</button><button class="secondary" onclick={()=>pendingDestruction=''}>Avbryt</button></div>{/if}
 </main>
-<Feedback context={()=>({appVersion:APP_VERSION,view,packageId:data?.id,packageVersion:data?.version,target:view==='spill'?gameInfo?.card || null:view==='me' && training?trainingInfo?.card || null:current && view!=='quizoff'?{id:current.id,prompt:current.prompt,mode:current.mode,entityId:current.entityId}:null,session:sessionScreen && view==='today'?{index:session?.index,total:session?.queue.length,revealed,correct,usedHint}:null,focus:JSON.parse(JSON.stringify(prefs)),selfApproved:selfApprovals(targets,reviews),offlineTest,error,quizoff:view==='quizoff' && quizoffInfo?{code:quizoffInfo.code,phase:quizoffInfo.phase,question:quizoffInfo.question,total:quizoffInfo.total,status:quizoffInfo.status}:null,game:view==='spill'?gameInfo:null,training:view==='me' && training?trainingInfo:null,entry:view==='atlas'?entry?.id || (query.trim()?`søk: ${query.trim()}`:null):null,chest:openingChest?chestInfo:null,album:view==='atlas' && atlasTab==='samlingen'?{...album}:null})}/>
+<Feedback context={()=>({appVersion:APP_VERSION,view,packageId:data?.id,packageVersion:data?.version,target:view==='spill'?gameInfo?.card || null:view==='me' && training?trainingInfo?.card || null:current && view!=='quizoff'?{id:current.id,prompt:current.prompt,mode:current.mode,entityId:current.entityId}:null,session:sessionScreen && view==='today'?{index:session?.index,total:session?.queue.length,revealed,correct,usedHint}:null,focus:JSON.parse(JSON.stringify(prefs)),selfApproved:selfApprovals(targets,reviews),offlineTest,error,quizoff:view==='quizoff' && quizoffInfo?{code:quizoffInfo.code,phase:quizoffInfo.phase,question:quizoffInfo.question,total:quizoffInfo.total,status:quizoffInfo.status}:null,game:view==='spill'?gameInfo:null,training:view==='me' && training?trainingInfo:null,listen:listen?listenInfo:null,entry:view==='atlas'?entry?.id || (query.trim()?`søk: ${query.trim()}`:null):null,chest:openingChest?chestInfo:null,album:view==='atlas' && atlasTab==='samlingen'?{...album}:null})}/>
 {#if toast}<div id="toast" class="toast" role="status" aria-live="polite"><span>{toast}</span><button class="quiet" aria-label="Lukk melding" onclick={()=>toast=''}>×</button></div>{/if}

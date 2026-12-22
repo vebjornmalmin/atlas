@@ -172,7 +172,7 @@ const LENS_FORMATS = {
   religion: ['distance', 'lens-question', 'perspective-switch']
 };
 export const PERSPECTIVE_REASON = 'Perspective';
-export const perspectiveLabel = target => target?.format === 'simultaneity' ? 'Samtidig i verden' : target?.mode === 'distance' ? 'Nærmest i tid' : target?.mode === 'theme' ? 'Lytt' : target?.mode === 'arrows' ? 'Historisk pil' : target?.mode === 'map' ? 'På kartet' : 'Et annet blikk';
+export const perspectiveLabel = target => target?.format === 'simultaneity' ? 'Samtidig i verden' : target?.mode === 'distance' ? 'Nærmest i tid' : target?.mode === 'theme' ? 'Musikk' : target?.mode === 'arrows' ? 'Historisk pil' : target?.mode === 'map' ? 'På kartet' : 'Et annet blikk';
 
 /**
  * Weave up to `count` perspective questions into today's session: the same era from another subject,

@@ -1,0 +1,131 @@
+/* Lytt og gå: one screen over the whole app, loaded with lib/lytt. Everything is large and stays where it is, so it can be hit
+   without looking. The dark screen is black and dim whatever look is chosen, because it is meant for pockets and evenings. */
+.lytt{--ly-bg:var(--bg);--ly-ink:var(--ink);--ly-muted:var(--muted);--ly-line:var(--line-strong);--ly-key:var(--surface);--ly-now:var(--accent-soft);
+  position:fixed;z-index:40;inset:0;display:flex;flex-direction:column;padding:calc(6px + env(safe-area-inset-top)) max(var(--gutter),calc((100vw - 480px)/2 + var(--gutter))) calc(10px + env(safe-area-inset-bottom));background:var(--ly-bg);color:var(--ly-ink)}
+:where([data-look="fun"]) .lytt{--ly-now:var(--hl);--ly-line:var(--edge)}
+html.lytt-open{overflow:hidden}
+html.lytt-open body .feedback-trigger.feedback-trigger.feedback-trigger{position:fixed;top:calc(4px + env(safe-area-inset-top));z-index:45}
+.ly-top{display:flex;align-items:center;gap:2px;flex:none;min-height:46px;margin:0 44px 0 -8px}
+.ly-top .ly-plain:last-child{margin-left:auto}
+.ly-plain{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:8px 10px;border:0;background:transparent;color:var(--accent);font-size:16px;font-weight:600;box-shadow:none}
+.ly-plain svg{width:22px;height:22px;margin-left:-6px}
+.lytt>h1{flex:none;margin:4px 0 10px;color:var(--ly-ink);font-family:var(--serif);font-size:28px;font-weight:400;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;outline:none}
+:where([data-look="fun"]) .lytt>h1{font-weight:750}
+.lytt[data-mode="read"]>h1{font-size:23px;margin:2px 0 8px}
+.ly-wait{color:var(--ly-muted)}
+
+/* ---------- Choosing ---------- */
+.ly-home{flex:1;min-height:0;margin:0 calc(var(--gutter)*-1) calc(-10px - env(safe-area-inset-bottom));padding:0 var(--gutter) calc(24px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+.ly-lead{margin:0 0 16px;font-size:17px;line-height:1.5;color:var(--ly-muted)}
+.ly-card{margin:0 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface)}
+:where([data-look="fun"]) .ly-card{border:2px solid var(--edge);box-shadow:var(--shadow)}
+.ly-card .eyebrow{margin:0 0 4px}
+.ly-card h2,.ly-part h2{margin:0 0 4px;font-size:20px;font-weight:650;line-height:1.25;letter-spacing:-.01em}
+.ly-card p,.ly-part>p{margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--ly-muted)}
+.ly-card .quiet{width:100%;margin-top:4px;font-size:15px}
+.ly-part{padding:18px 0;border-top:1px solid var(--line)}
+.ly-part>.secondary{width:100%;min-height:52px}
+.ly-part>.ly-label{margin:14px 0 6px;font-size:14px;font-weight:600;color:var(--ly-ink)}
+.ly-part>.ly-small,.ly-small{margin:10px 0 14px;font-size:13.5px;line-height:1.5;color:var(--ly-muted)}
+.ly-part>.ly-small:last-child{margin-bottom:0}
+.ly-field{display:grid;gap:6px;margin:0 0 4px;font-size:14px;font-weight:600}
+.ly-field .select{width:100%;min-height:48px;font-size:16px}
+.ly-choices{display:flex;gap:6px}
+.ly-choices button{flex:1;min-width:0;min-height:46px;padding:6px 4px;border:1px solid var(--ly-line);background:transparent;color:var(--ly-ink);font-size:15px;font-weight:600;box-shadow:none}
+.ly-choices button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.ly-part .ly-speed{margin-bottom:12px}
+.ly-facts ul{margin:0;padding:0 0 0 18px}
+.ly-facts li{margin:0 0 9px;font-size:15px;line-height:1.5;color:var(--ly-muted)}
+.ly-facts strong{color:var(--ly-ink)}
+.ly-note{margin:0 0 14px;padding:12px 14px;border:1px solid var(--warm);border-radius:var(--r-m);font-size:15px;line-height:1.5}
+.ly-note p{margin:0 0 6px}.ly-note p:last-child{margin:0}
+
+/* ---------- The text ---------- */
+.ly-text{flex:1;min-height:0;margin:0 calc(var(--gutter)*-1);padding:8px var(--gutter) 40vh;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--line)}
+.ly-text p{margin:0 0 1em;font-family:var(--serif);font-size:19px;line-height:1.6}
+:where([data-look="fun"]) .ly-text p{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;font-size:18.5px}
+.ly-text h2{width:fit-content;margin:.6em 0 .5em;font-size:20px;font-weight:650;line-height:1.3}
+.ly-text h2.ly-new{margin:1.6em 0 .5em;font-size:23px}
+.ly-text h2.ly-new:first-child{margin-top:.3em}
+.ly-text .now{border-radius:3px;background:var(--ly-now);color:var(--ly-ink);box-shadow:0 0 0 3px var(--ly-now);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:where([data-look="boring"]) .ly-text .now{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* ---------- The controls ---------- */
+.ly-deck{flex:none;display:grid;gap:10px;margin:0 calc(var(--gutter)*-1);padding:12px var(--gutter) 0;border-top:1px solid var(--line);background:var(--ly-bg)}
+.ly-notice{margin:0;padding:10px 12px;border-radius:var(--r-m);background:var(--ly-now);color:var(--ly-ink);font-size:14.5px;line-height:1.45}
+.ly-now{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;font-size:15px;line-height:1.35}
+.ly-now strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ly-now span{flex:none;color:var(--ly-muted);font-variant-numeric:tabular-nums}
+.ly-track{height:5px;border-radius:3px;background:color-mix(in srgb,var(--ly-ink) 16%,transparent);overflow:hidden}
+.ly-track i{display:block;height:100%;background:var(--accent);transform-origin:left}
+.ly-count{animation:ly-count linear both}
+@keyframes ly-count{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.ly-keys{display:grid;grid-template-columns:1fr 1fr 1.7fr 1fr 1fr;gap:8px}
+.ly-three{grid-template-columns:1fr 1.7fr 1fr}
+.ly-keys button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:72px;padding:4px;border:1px solid var(--ly-line);background:var(--ly-key);color:var(--ly-ink);font-size:13px;font-weight:600}
+.ly-keys svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ly-keys svg .full{fill:currentColor;stroke:none}
+.ly-keys small{font-size:12.5px;font-weight:600}
+.ly-keys button:disabled{opacity:.4}
+.ly-keys .ly-play{border-color:var(--accent);background:var(--accent);color:var(--accent-ink);font-size:16px}
+.ly-play svg{width:34px;height:34px}
+:where([data-look="fun"]) .lytt .ly-keys button{border:2px solid var(--edge);box-shadow:2px 2px 0 var(--edge)}
+:where([data-look="fun"]) .lytt .ly-keys .ly-play{background:var(--orange);color:var(--bar-ink);border-color:var(--edge)}
+:where([data-look="fun"]) .ly-choices button{border:2px solid var(--edge)}
+:where([data-look="fun"]) .ly-choices button[aria-pressed="true"]{border-color:var(--edge);background:var(--yellow);color:var(--bar-ink)}
+.ly-end{display:grid;gap:10px;margin:0 0 6px}
+.ly-end .secondary{min-height:52px}
+
+/* ---------- A round ---------- */
+.ly-ask{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.ly-card-text{flex:1;min-height:0;margin:0 calc(var(--gutter)*-1);padding:8px var(--gutter) 16px;overflow-y:auto}
+.ly-prompt{margin:0 0 14px;font-family:var(--serif);font-size:25px;line-height:1.32;letter-spacing:-.01em;text-wrap:pretty}
+.ly-answer{margin:0 0 12px;padding:10px 0 0;border-top:1px solid var(--line);font-size:20px;font-weight:650;line-height:1.4}
+.ly-why{margin:0;font-size:17px;line-height:1.55;color:var(--ly-muted)}
+.ly-areas{display:flex;gap:10px}
+.ly-area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:clamp(130px,21vh,190px);padding:10px;border:2px solid var(--ly-line);background:var(--ly-key);color:var(--ly-ink);font-size:22px;line-height:1.2}
+.ly-area small{font-size:15px;font-weight:500;color:var(--ly-muted)}
+.ly-area[aria-pressed="true"]{border-color:var(--ly-ink);background:var(--ly-ink);color:var(--ly-bg)}
+:where([data-look="fun"]) .ly-area{box-shadow:var(--shadow)}
+:where([data-look="fun"]) .ly-area.ly-yes[aria-pressed="false"]{background:var(--ok-soft)}
+:where([data-look="fun"]) .ly-area.ly-no[aria-pressed="false"]{background:var(--bad-soft)}
+.ly-list{margin:0;padding:0;list-style:none}
+.ly-list li{display:grid;gap:3px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.ly-list li:first-child{border-top:0}
+
+/* ---------- The dark screen ---------- */
+.lytt.is-dark{--ly-bg:#000;--ly-ink:#a9a6a0;--ly-muted:#87847e;--ly-line:#3a3834;--ly-key:#0b0b0a;--ly-now:#1c1b19;color-scheme:dark}
+.ly-strip{position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top),16px);background:var(--ly-bg);pointer-events:none}
+.is-dark .ly-plain,.is-dark>h1{color:#a9a6a0}
+html.lytt-dark,html.lytt-dark body{background:#000!important}
+html.lytt-open:has(.ly-shield) body .feedback-trigger.feedback-trigger.feedback-trigger{display:none}
+html.lytt-open:has(.is-dark) body .feedback-trigger.feedback-trigger.feedback-trigger{color:#87847e}
+html.lytt-open[data-look="fun"]:has(.is-dark) body .feedback-trigger.feedback-trigger.feedback-trigger:before{border-color:#3a3834;background:#0b0b0a;box-shadow:none}
+.is-dark .ly-deck{flex:1;min-height:0;grid-auto-rows:auto;align-content:stretch;border-top:0}
+.is-dark .ly-ask{flex:none}
+.is-dark .ly-track i{background:#87847e}
+.is-dark .ly-now strong{white-space:normal}
+.lytt.is-dark .ly-keys button,.lytt.is-dark .ly-area,.lytt.is-dark .ly-choices button{border:2px solid #3a3834;background:#0b0b0a;color:#a9a6a0;box-shadow:none}
+.lytt.is-dark .ly-choices button[aria-pressed="true"],.lytt.is-dark .ly-area[aria-pressed="true"]{border-color:#87847e;background:#2a2825;color:#c9c5bd}
+.is-dark[data-mode="read"] .ly-keys{grid-template:3fr 2fr 2fr/1fr 1fr;min-height:46vh}
+.is-dark[data-mode="read"] .ly-keys .ly-play{grid-area:1/1/2/3;font-size:24px}
+.is-dark[data-mode="read"] .ly-keys button:nth-child(1){grid-area:3/1}
+.is-dark[data-mode="read"] .ly-keys button:nth-child(2){grid-area:2/1}
+.is-dark[data-mode="read"] .ly-keys button:nth-child(4){grid-area:2/2}
+.is-dark[data-mode="read"] .ly-keys button:nth-child(5){grid-area:3/2}
+.is-dark .ly-keys small{font-size:16px}
+.is-dark .ly-play svg{width:52px;height:52px}
+.is-dark .ly-hands{grid-template-rows:auto 1fr auto}
+.is-dark .ly-hands:not(:has(.ly-notice)){grid-template-rows:1fr auto}
+.is-dark .ly-area{min-height:34vh;font-size:28px}
+.is-dark .ly-area small{color:#87847e}
+.is-dark .ly-three button{min-height:104px}
+.lytt.is-dark :is(.primary,.secondary){border:2px solid #3a3834;background:#0b0b0a;color:#c9c5bd;box-shadow:none}
+.lytt.is-dark .primary{border-color:#87847e}
+.is-dark .ly-end{align-content:end;grid-auto-rows:minmax(84px,auto)}
+.lytt.is-dark .lx-guard{border:2px solid #3a3834;background:#0b0b0a;color:#a9a6a0;box-shadow:none}
+.is-dark :is(.ly-part,.ly-list li,.ly-card-text,.ly-answer){border-color:#3a3834}
+.ly-lock{flex:none;justify-content:center;width:100%;margin-top:6px}
+.ly-shield{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0;border-radius:0;background:#000;color:#87847e;font-size:21px}
+.ly-shield small{font-size:16px}
+.lytt button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}

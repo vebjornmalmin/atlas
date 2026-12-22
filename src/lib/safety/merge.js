@@ -4,6 +4,7 @@ import {PERSONAL_STORES} from '../storage.js';
 import {mergeRecords as mergeChests} from '../chests/record.js';
 import {mergeRecords as mergeLexicon} from '../leksikon/record.js';
 import {mergeRecords as mergeMemory} from '../hukommelse/record.js';
+import {mergeRecords as mergeListening} from '../lytt/record.js';
 import {isGameRecord, mergeGames} from '../games/record.js';
 import {CHECK_RECORD, FETCHED_RECORD, hasHistory} from './records.js';
 
@@ -64,7 +65,8 @@ export const RECORD_RULES = {
   [FETCHED_RECORD]: mergeFetched,
   chests: (mine, theirs) => mergeChests(mine, theirs),
   leksikon: mergeLexicon,
-  hukommelse: mergeMemory
+  hukommelse: mergeMemory,
+  lytt: mergeListening
 };
 // Every game keeps its record in the same form, so one rule covers them all, also games this version does not have.
 const ruleFor = id => RECORD_RULES[id] || (isGameRecord(id) ? mergeGames : byVersion);

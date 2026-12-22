@@ -12,7 +12,7 @@
   import {randomPage} from './kit.js';
   import {sourceQueries} from '../source-loading.js';
   let {mode, kit, shelf, page = null, back = 'Atlas', query = '', now, progress, states = [], reviews = [], targets = [], maps = [], owned = null, question = null, closed = [], busy = false, focusUnitId = '', canMap, hasGraph = false, fetchNote = '',
-    view = $bindable({letter: 'A', group: '', filter: '', domain: ''}), onback, onopen, oncard, onquery, onreturn, onpass, onstart, onreview, onmap, onfocus, onpractise, onfetch, onlens} = $props();
+    view = $bindable({letter: 'A', group: '', filter: '', domain: ''}), onback, onopen, oncard, onquery, onreturn, onpass, onstart, onreview, onmap, onfocus, onpractise, onfetch, onlens, onlisten = null} = $props();
   let record = $derived(shelf.record), library = $derived(kit.library);
   let today = $derived(new Date(now));
   let open = $derived(openAnswers({evidence: progress?.evidence, states, reviews, targets: library.targets, closed, now: today}));
@@ -53,6 +53,6 @@
   {:else if isList(page.id)}<Lists id={page.id} {kit} {record} now={today} bind:letter={view.letter} bind:group={view.group} {busy} {fetchNote} {onopen} onrecord={change} onclear={clear} {onfetch} />
   {:else if article}
     {#key page.id}<Article {article} {library} {maps} {open} focus={page.card} {resume} {progress} {busy} {focusUnitId} {targetCount} canFetch={article.kind === 'entity' && sourceQueries(library.byId.get(article.id), kit.data.sources).length > 0} {fetchNote} {canMap} {hasGraph}
-      {onopen} onplace={(id, place) => void shelf.change(value => noteRead(value, id, place))} onsection={(id, part) => { section = id; share = part; }} {onstart} {onreview} {onmap} {onfocus} {onpractise} {onfetch} {onlens} />{/key}
+      {onopen} onplace={(id, place) => void shelf.change(value => noteRead(value, id, place))} onsection={(id, part) => { section = id; share = part; }} {onstart} {onreview} {onmap} {onfocus} {onpractise} {onfetch} {onlens} {onlisten} />{/key}
   {:else}<div class="lx-empty"><h1>Finner ikke siden</h1><p>Oppslaget er ikke med i det innholdet som er installert nå.</p><button class="secondary" onclick={onback}>Tilbake</button></div>{/if}
 {/if}

@@ -13,8 +13,9 @@
   import {pageTitle, pageLine} from './article.js';
   import {STEP_LABELS} from '../core-curriculum.js';
   import {UNIT_STATUS} from '../progression.js';
+  import {minutesFor, wordsIn, worthHearing} from '../lytt/parts.js';
   let {article, library, maps = [], open, focus = '', resume = null, progress = null, busy = false, focusUnitId = '', targetCount = 0, canFetch = false, fetchNote = '', canMap = () => false, hasGraph = false,
-    onopen, onplace, onstart, onreview, onmap, onfocus, onpractise, onfetch, onlens, onsection = () => {}} = $props();
+    onopen, onplace, onstart, onreview, onmap, onfocus, onpractise, onfetch, onlens, onsection = () => {}, onlisten = null} = $props();
   // Answers asked for stay open while the app is, also when another page has been read in between.
   let shown = $state(kept.get(article.id) || new Set());
   $effect(() => { kept.set(article.id, shown); });
@@ -75,6 +76,8 @@
   </header>
 
   {#if resume && !resumed}<button class="lx-resume" onclick={carryOn}><span>Fortsett der du slapp</span><small>{sectionTitle(resume.section) || `${Math.round(resume.share * 100)} % lest`}</small></button>{/if}
+
+  {#if onlisten && worthHearing(article)}<button class="secondary lx-listen" onclick={() => onlisten(article.id)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.500a8 8 0 0 1 16 0M4 13.500v3.500a2 2 0 0 0 2 2h1.500v-6H4.500M20 13.500v3.500a2 2 0 0 1-2 2h-1.500v-6h3"/></svg>Lytt til artikkelen · {minutesFor(wordsIn(article))} min</button>{/if}
 
   {#if article.kind === 'topic' && row}
     <div class="lx-status">
