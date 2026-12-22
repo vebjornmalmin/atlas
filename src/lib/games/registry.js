@@ -14,6 +14,15 @@ export const GAMES = [
     minutes: '10–15 minutter',
     load: () => import('../expedition/Expedition.svelte'),
     resume: run => typeof run?.resume === 'string' && run.resume ? run.resume : 'Du er på reise'
+  },
+  {
+    id: 'erobringen',
+    title: 'Erobringen',
+    line: 'Et strategispill på verdenskartet. Åpne biblioteker i land etter land, og hold på dem mot tre andre.',
+    motif: 'globe',
+    minutes: '10–20 minutter',
+    load: () => import('../erobringen/Erobringen.svelte'),
+    resume: run => typeof run?.resume === 'string' && run.resume ? run.resume : 'Du er midt i et spill'
   }
 ];
 export const gameById = id => GAMES.find(game => game.id === id) || null;

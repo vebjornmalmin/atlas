@@ -1,0 +1,30 @@
+// The countries and areas on the board: the code of each on the world map, its two letters and its Norwegian name.
+// The names are those Atlas uses elsewhere. Kosovo, Nord-Kypros, Taiwan and Somaliland are areas of their own in the map data.
+export const COUNTRIES = {
+  nor: ['no', 'Norge'], swe: ['se', 'Sverige'], fin: ['fi', 'Finland'], dnk: ['dk', 'Danmark'], isl: ['is', 'Island'], est: ['ee', 'Estland'], lva: ['lv', 'Latvia'], ltu: ['lt', 'Litauen'],
+  gbr: ['gb', 'Storbritannia'], irl: ['ie', 'Irland'], fra: ['fr', 'Frankrike'], bel: ['be', 'Belgia'], nld: ['nl', 'Nederland'], lux: ['lu', 'Luxemburg'], esp: ['es', 'Spania'],
+  prt: ['pt', 'Portugal'], deu: ['de', 'Tyskland'], aut: ['at', 'Østerrike'], che: ['ch', 'Sveits'], pol: ['pl', 'Polen'], cze: ['cz', 'Tsjekkia'], svk: ['sk', 'Slovakia'],
+  hun: ['hu', 'Ungarn'], ita: ['it', 'Italia'], ukr: ['ua', 'Ukraina'], blr: ['by', 'Belarus'], mda: ['md', 'Moldova'], rou: ['ro', 'Romania'], grc: ['gr', 'Hellas'],
+  alb: ['al', 'Albania'], mkd: ['mk', 'Nord-Makedonia'], kos: ['xk', 'Kosovo'], mne: ['me', 'Montenegro'], srb: ['rs', 'Serbia'], bih: ['ba', 'Bosnia-Hercegovina'], hrv: ['hr', 'Kroatia'],
+  svn: ['si', 'Slovenia'], bgr: ['bg', 'Bulgaria'], cyp: ['cy', 'Kypros'], cyn: ['', 'Nord-Kypros'], tur: ['tr', 'Tyrkia'], syr: ['sy', 'Syria'], lbn: ['lb', 'Libanon'],
+  isr: ['il', 'Israel'], pse: ['ps', 'Det palestinske området'], jor: ['jo', 'Jordan'], irq: ['iq', 'Irak'], kwt: ['kw', 'Kuwait'], irn: ['ir', 'Iran'], sau: ['sa', 'Saudi-Arabia'],
+  yem: ['ye', 'Jemen'], omn: ['om', 'Oman'], are: ['ae', 'De forente arabiske emirater'], qat: ['qa', 'Qatar'], rus: ['ru', 'Russland'], kaz: ['kz', 'Kasakhstan'],
+  uzb: ['uz', 'Usbekistan'], tkm: ['tm', 'Turkmenistan'], kgz: ['kg', 'Kirgisistan'], tjk: ['tj', 'Tadsjikistan'], geo: ['ge', 'Georgia'], arm: ['am', 'Armenia'],
+  aze: ['az', 'Aserbajdsjan'], mng: ['mn', 'Mongolia'], pak: ['pk', 'Pakistan'], afg: ['af', 'Afghanistan'], ind: ['in', 'India'], npl: ['np', 'Nepal'], btn: ['bt', 'Bhutan'],
+  bgd: ['bd', 'Bangladesh'], lka: ['lk', 'Sri Lanka'], chn: ['cn', 'Kina'], jpn: ['jp', 'Japan'], kor: ['kr', 'Sør-Korea'], prk: ['kp', 'Nord-Korea'], twn: ['tw', 'Taiwan'],
+  mmr: ['mm', 'Myanmar'], tha: ['th', 'Thailand'], lao: ['la', 'Laos'], khm: ['kh', 'Kambodsja'], vnm: ['vn', 'Vietnam'], idn: ['id', 'Indonesia'], mys: ['my', 'Malaysia'],
+  phl: ['ph', 'Filippinene'], brn: ['bn', 'Brunei'], tls: ['tl', 'Øst-Timor'], mar: ['ma', 'Marokko'], esh: ['eh', 'Vest-Sahara'], dza: ['dz', 'Algerie'], tun: ['tn', 'Tunisia'],
+  lby: ['ly', 'Libya'], egy: ['eg', 'Egypt'], mrt: ['mr', 'Mauritania'], mli: ['ml', 'Mali'], bfa: ['bf', 'Burkina Faso'], ner: ['ne', 'Niger'], tcd: ['td', 'Tsjad'],
+  sen: ['sn', 'Senegal'], gmb: ['gm', 'Gambia'], gnb: ['gw', 'Guinea-Bissau'], gin: ['gn', 'Guinea'], sle: ['sl', 'Sierra Leone'], lbr: ['lr', 'Liberia'], civ: ['ci', 'Elfenbenskysten'],
+  gha: ['gh', 'Ghana'], tgo: ['tg', 'Togo'], ben: ['bj', 'Benin'], nga: ['ng', 'Nigeria'], sdn: ['sd', 'Sudan'], ssd: ['ss', 'Sør-Sudan'], eth: ['et', 'Etiopia'], eri: ['er', 'Eritrea'],
+  dji: ['dj', 'Djibouti'], som: ['so', 'Somalia'], sol: ['', 'Somaliland'], ken: ['ke', 'Kenya'], uga: ['ug', 'Uganda'], tza: ['tz', 'Tanzania'], rwa: ['rw', 'Rwanda'],
+  bdi: ['bi', 'Burundi'], cod: ['cd', 'Den demokratiske republikken Kongo'], cog: ['cg', 'Republikken Kongo'], gab: ['ga', 'Gabon'], gnq: ['gq', 'Ekvatorial-Guinea'],
+  cmr: ['cm', 'Kamerun'], caf: ['cf', 'Den sentralafrikanske republikk'], zaf: ['za', 'Sør-Afrika'], lso: ['ls', 'Lesotho'], swz: ['sz', 'Eswatini'], bwa: ['bw', 'Botswana'],
+  nam: ['na', 'Namibia'], zwe: ['zw', 'Zimbabwe'], zmb: ['zm', 'Zambia'], ago: ['ao', 'Angola'], moz: ['mz', 'Mosambik'], mwi: ['mw', 'Malawi'], mdg: ['mg', 'Madagaskar'],
+  can: ['ca', 'Canada'], grl: ['gl', 'Grønland'], usa: ['us', 'USA'], mex: ['mx', 'Mexico'], gtm: ['gt', 'Guatemala'], blz: ['bz', 'Belize'], slv: ['sv', 'El Salvador'],
+  hnd: ['hn', 'Honduras'], nic: ['ni', 'Nicaragua'], cri: ['cr', 'Costa Rica'], pan: ['pa', 'Panama'], cub: ['cu', 'Cuba'], jam: ['jm', 'Jamaica'], hti: ['ht', 'Haiti'],
+  dom: ['do', 'Den dominikanske republikk'], pri: ['pr', 'Puerto Rico'], bhs: ['bs', 'Bahamas'], tto: ['tt', 'Trinidad og Tobago'], col: ['co', 'Colombia'], ven: ['ve', 'Venezuela'],
+  guy: ['gy', 'Guyana'], sur: ['sr', 'Surinam'], guf: ['gf', 'Fransk Guyana'], per: ['pe', 'Peru'], bol: ['bo', 'Bolivia'], ecu: ['ec', 'Ecuador'], bra: ['br', 'Brasil'],
+  arg: ['ar', 'Argentina'], chl: ['cl', 'Chile'], ury: ['uy', 'Uruguay'], pry: ['py', 'Paraguay'], aus: ['au', 'Australia'], nzl: ['nz', 'New Zealand'], png: ['pg', 'Papua Ny-Guinea'],
+  slb: ['sb', 'Salomonøyene'], vut: ['vu', 'Vanuatu'], ncl: ['nc', 'Ny-Caledonia'], fji: ['fj', 'Fiji']
+};

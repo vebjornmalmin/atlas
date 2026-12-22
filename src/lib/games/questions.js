@@ -36,10 +36,11 @@ export function givesAway(target, text) {
 
 /**
  * Everything a game needs to ask questions, worked out once per opening.
- * `recent` is the IDs asked in the last games, so a new game is not a repeat of the previous one.
+ * `recent` is the IDs asked in the last games, so a new game is not a repeat of the previous one. `extra` is more cards
+ * that only this game uses, already in one of the two forms (four choices or a short answer).
  */
-export function createDeck({targets, reviews = [], recent = [], knownNames = null, index = null, now = Date.now()}) {
-  const pool = gamePool(targets), byId = new Map(pool.map(target => [target.id, target]));
+export function createDeck({targets, extra = [], reviews = [], recent = [], knownNames = null, index = null, now = Date.now()}) {
+  const pool = [...gamePool(targets), ...extra], byId = new Map(pool.map(target => [target.id, target]));
   const history = cardHistory(reviews), latest = new Set(recent);
   const entry = id => ({id, mode: quizoffMode(byId.get(id))});
   const weight = (target, theme) => {
@@ -54,6 +55,7 @@ export function createDeck({targets, reviews = [], recent = [], knownNames = nul
     has: id => byId.has(id),
     card: id => byId.get(id) || null,
     met: id => history.has(id),
+    recent: id => latest.has(id),
     /** How many cards a topic has left, so a guardian never runs out. */
     left: (unitId, exclude = new Set()) => pool.filter(target => target.unitId === unitId && !exclude.has(target.id)).length,
     /** The words a card shows once it is answered; kept out of later questions in the same game. */
@@ -61,14 +63,15 @@ export function createDeck({targets, reviews = [], recent = [], knownNames = nul
     /**
      * One card, or null when the pool is empty. The wishes are given up in this order: the way of answering, the
      * level, texts that give the answer away, the subject, and last that a card is asked only once.
+     * `among` is a set of cards to choose between; nothing outside it is ever given, so the answer can be null.
      */
-    pick({random, steps = null, mode = '', domainId = '', unitId = '', theme = [], exclude = new Set(), shown = ''}) {
+    pick({random, among = null, steps = null, mode = '', domainId = '', unitId = '', theme = [], exclude = new Set(), shown = ''}) {
       const inTheme = new Set(theme);
       const place = target => (!unitId || target.unitId === unitId) && (!domainId || target.domainId === domainId);
       const level = target => !steps || steps.includes(target.step);
       const fresh = target => !exclude.has(target.id), kept = target => !givesAway(target, shown), way = target => !mode || target.mode === mode;
       for (const tests of [[place, level, fresh, kept, way], [place, level, fresh, kept], [place, fresh, kept], [place, fresh], [fresh, kept], [fresh], [place], []]) {
-        const found = pool.filter(target => tests.every(test => test(target)));
+        const found = pool.filter(target => (!among || among.has(target.id)) && tests.every(test => test(target)));
         if (!found.length) continue;
         const met = found.filter(target => history.has(target.id)), rest = found.filter(target => !history.has(target.id));
         const group = met.length && rest.length ? (random() < MET_SHARE ? met : rest) : found;

@@ -4,7 +4,41 @@ Offline kunnskapstrening på norsk, laget for iPhone 17 Pro.
 
 Live app: https://atlas-first-app.atlas-memory.workers.dev
 
-## Gjeldende utgave — 1.16.0: Søk og leksikon
+## Gjeldende utgave — 1.17.0: Erobringen
+
+Et strategispill på verdenskartet, der riktige svar gir land.
+
+- **Erobringen** ligger i Spill-fanen. Du åpner biblioteker rundt om i verden, og den som kan mest om et sted, får ha biblioteket der. Kartet har 41 land i ti regioner, med ekte naboer og 19 sjøruter.
+- **Hver runde er et valg.** Du har to forsøk, og to riktige gir ett til. Du velger hvor du vil gå, om du tar et hardt spørsmål som teller dobbelt, hvilke land du styrker, og når du bruker det du har spart.
+- **Spørsmålene hører til stedet.** Først kommer kort om stedet selv, så hovedsteder og emner fra den delen av verden, og ellers faget landet hjelper i.
+- **Tre motspillere** spiller på hver sin måte: Karavanen vil langt og bredt, Observatoriet samler hele regioner, og Trykkeriet går etter den som leder. De følger de samme reglene som du. Hvor ofte de svarer riktig, og hvor de vil gå neste gang, ser du i spillet.
+- **Kort du bommer på, kommer igjen** senere i spillet, og da teller de dobbelt. Forklaringen vises alltid.
+- **Et spill tar 10–20 minutter.** Det har ti runder, eller slutter når noen har over halvparten av landene. Du kan legge det bort når som helst og fortsette på samme sted.
+- **Fem trinn** åpnes ett om gangen. Første seier på et trinn gir en trekiste, etter den vanlige regelen for spill.
+- **Du trenger ikke treffe et lite land.** Alt du kan gå til, står også i en liste, og et trykk i nærheten av et merke er nok.
+
+Svarene i spillet påvirker ikke repetisjonene og teller ikke i fremgangen. Reglene, balansen og kildene står i `docs/erobringen.md`.
+
+Beslutninger som skal holde:
+
+- Spillet handler om å spre kunnskap, ikke om land som tar hverandre. Motspillerne er oppdiktede lag.
+- Landene er grupper laget for spillet. Grensene er de som finnes i kartdataene, og reglene i appen sier at de ikke tar stilling til omstridte grenser.
+- Kort om massedrap, slavehandel og kriger som fortsatt er åpne sår, brukes ikke her.
+- De andre får ingen skjulte fordeler. Sjansen deres og planene deres vises.
+- Farge er aldri det eneste skillet mellom lagene. Hvert lag har sin egen form.
+- Å bruke et kort man bommet på om igjen skal lønne seg.
+
+Balansen er simulert med 700 spill for hvert tall. På trinn 1 vinner den som svarer riktig på 70 %, to av tre spill. Med 90 % riktig er det 88 %, og med 50 % er det 40 %. På trinn 5 er tallene 32, 56 og 15 %. Med tilfeldige valg vinner 70 % bare 15 % av spillene.
+
+597 automatiske tester består, og produksjonsbygget lages uten feil. De nye testene dekker blant annet at naboene er de samme som grensene i kunnskapspakken, at alle land kan nås og har spørsmål på alle trinn, at ingen spørsmål besvares av navnet på landet, at et spill lest tilbake i alle tilstander fortsetter likt, skadde og nyere lagringsposter, kort som forsvinner, to telefoner, én kiste per trinn, og at balansen holder seg der den skal.
+
+Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygget kjørt lokalt: valg av sted, hele første runde spilt for hånd med riktig, galt og hardt spørsmål, bokkasse og styrking, avspillingen av de andre, listen over land, stillingen og kortet om et land; et kort som kom igjen; appen lukket helt midt i et skrevet svar med hint og midt i avspillingen, og åpnet igjen på samme sted; oppdateringsbanneret med påbegynt spill; siste runde spilt til seier; tap; flytting og kniping i kartet; tilbakemelding med skjermbilde av kartet. Morsom i lyst og mørkt, Normal og Kjedelig i lyst. Tilstander langt ut i spillet ble lagt inn med et lokalt hjelpeskript som ikke er med i utgaven.
+
+Ved gjennomgangen etterpå ble det rettet at spørsmål om steder som begynner på Æ, Ø eller Å, som Østerrike og Øst-Afrika, ikke ble regnet som spørsmål om stedet. Starten av et nytt spill og et spørsmål lukket helt og åpnet igjen ble sett på nytt med den ferdige utgaven.
+
+Ikke kontrollert i simulatoren: at siden starter øverst når man går fra resultatet til nytt spill, og hvordan et spill avsluttes når et besvart kort er borte, et helt spill spilt for hånd fra start til slutt, tiden et spill tar for et menneske (anslått fra 29 spørsmål), kisten når den faktisk blir gitt (en seier tidligere samme dag gjorde at den kommer senere), trinn 3 til 5 utover ett spørsmål på trinn 3, sammenslåing fra to telefoner og skadde spill (dekket av tester), lydene, redusert bevegelse, VoiceOver i bruk, og flyten i kartet på en ekte telefon. Balansen er simulert, ikke prøvd med ekte spillere. Atlas har få kort om Afrikas horn, Øst- og Sentral-Afrika, New Zealand og Karibia, så der handler flere av spørsmålene om verdensdelen og faget enn om stedet.
+
+## 1.16.0: Søk og leksikon
 
 Alt Atlas vet, kan nå finnes og leses.
 

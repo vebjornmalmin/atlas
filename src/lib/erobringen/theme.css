@@ -1,0 +1,8 @@
+/* Erobringen: the colours of the four sides, soft on the map and strong on what stands there. The shapes carry the same meaning. */
+.e-theme{
+  --e-free:light-dark(#f6eed9,#39423a);
+  --e-du:light-dark(#f0977a,#a14a30);--e-du-deep:light-dark(#b93a1e,#d9573a);
+  --e-karavanen:light-dark(#efd07a,#80691f);--e-karavanen-deep:light-dark(#dfae2c,#d3a432);
+  --e-observatoriet:light-dark(#8fb8e0,#2f567f);--e-observatoriet-deep:light-dark(#2a649f,#3b7cbd);
+  --e-trykkeriet:light-dark(#bba3d6,#56407a);--e-trykkeriet-deep:light-dark(#6b4597,#8660b5);
+}

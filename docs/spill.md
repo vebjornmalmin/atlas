@@ -41,10 +41,11 @@ Delene som er felles for spillene, ligger i `src/lib/games/`:
 
 ## Spørsmålene
 
-`createDeck({targets, reviews, recent, knownNames, index})` lages én gang når spillet åpnes.
+`createDeck({targets, reviews, recent, knownNames, index})` lages én gang når spillet åpnes. Et spill som trenger andre kort enn kjernekortene, gir dem med som `extra`. De må ha fire faste svar eller et kort skrevet svar.
 
 - **Kortene** er kjernekort med fire faste alternativer eller et kort skrevet svar, de samme som quiz-off bruker. Forklaringskort er ikke med. Emnet Holocaust er ikke med i spill.
 - **`pick`** trekker ett kort. Ønskene er fag, emne, trinn, svarform, tema, kort som er brukt, og tekst som alt er lest. Finnes det ikke noe som passer, slippes ønskene i denne rekkefølgen: svarform, trinn, tekst som avslører svaret, fag, og til sist at kortet ikke skal komme to ganger.
+- **`among`** begrenser trekningen til et sett med kort-ID-er, for eksempel kortene om et sted i Erobringen. Det ønsket slippes aldri, så svaret kan bli `null`.
 - **Kort man har møtt** trekkes i sju av ti tilfeller når det finnes både kjente og nye. Blant de kjente teller et kort man bommet på sist fire ganger, og et kort som er lenge siden, opptil tre. Et kort fra i dag teller en femtedel.
 - **Kort fra de siste spillene** (`recent`, 120 stykker) teller en tolvdel, så to spill på rad ikke blir like.
 - **Avsløringer.** `shown` er all tekst spilleren kan ha lest i spillet. Et kort som får svaret sitt derfra, blir ikke stilt.
