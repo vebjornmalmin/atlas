@@ -1,0 +1,2155 @@
+{
+  "domain": {
+    "id": "sprak",
+    "title": "Språk og skrift",
+    "subject": "language",
+    "order": 17,
+    "description": "Hvordan språk er bygd, hvor skriften og alfabetet kommer fra, og hvordan norsk, samisk og verdens andre språk lever, endrer seg og forsvinner."
+  },
+  "units": [
+    {
+      "id": "spr-hva-er-sprak",
+      "title": "Hva språk er",
+      "tier": 1,
+      "prerequisites": [],
+      "summary": "Et språk er bygd av lyder, orddeler, ord og setninger, og med få byggesteiner kan vi si noe ingen har sagt før.",
+      "lesson": [
+        "Språk er evnen til å lage og forstå ytringer med mening, og et system av regler som en gruppe deler. Ytringene kan være tale, tegn eller skrift. Norsk tegnspråk er et eget språk med egen grammatikk. Verden har mellom 6000 og 7500 språk. Tallet er usikkert fordi grensen mellom språk og dialekt er uklar. Norsk, svensk og dansk regnes av politiske grunner som tre språk, selv om vi stort sett forstår hverandre.",
+        "Et språk er bygd i lag. Nederst ligger språklydene, som ikke betyr noe alene. Et fonem er en lyd som kan skille ord fra hverandre, slik l og r skiller «lus» fra «rus». Lydene danner morfemer, de minste delene med egen betydning. Reglene for hvordan ord settes sammen til setninger, kalles syntaks. Semantikk handler om hva ord og setninger betyr.",
+        "Forbindelsen mellom ord og ting er vilkårlig: Det samme heter «bok» på norsk og «livre» på fransk. Sveitseren Ferdinand de Saussure gjorde dette til et hovedpunkt i språkvitenskapen. Med få lyder og faste regler kan vi lage uendelig mange setninger. Amerikaneren Noam Chomsky mener at barn er født med en universalgrammatikk, felles for alle språk. Andre forskere er uenige, og spørsmålet er ikke avgjort."
+      ],
+      "keyPoints": [
+        "Et språk er et regelsystem som en gruppe deler, og det kan komme til uttrykk i tale, tegn eller skrift.",
+        "Fonemer skiller ord fra hverandre, og morfemer er de minste delene med egen betydning.",
+        "Syntaks er reglene for setningsbygning, og semantikk handler om betydning.",
+        "Forbindelsen mellom et ord og det ordet betyr, er vilkårlig.",
+        "Det er omstridt om mennesket er født med en egen grammatikk."
+      ],
+      "sources": [
+        {
+          "title": "språk – Store norske leksikon",
+          "url": "https://snl.no/spr%C3%A5k"
+        },
+        {
+          "title": "språkvitenskap – Store norske leksikon",
+          "url": "https://snl.no/spr%C3%A5kvitenskap"
+        },
+        {
+          "title": "fonem – Store norske leksikon",
+          "url": "https://snl.no/fonem"
+        },
+        {
+          "title": "morfem – Store norske leksikon",
+          "url": "https://snl.no/morfem"
+        },
+        {
+          "title": "syntaks – Store norske leksikon",
+          "url": "https://snl.no/syntaks"
+        },
+        {
+          "title": "semantikk – Store norske leksikon",
+          "url": "https://snl.no/semantikk"
+        },
+        {
+          "title": "tegnspråk – Store norske leksikon",
+          "url": "https://snl.no/tegnspr%C3%A5k"
+        },
+        {
+          "title": "etymologi – Store norske leksikon",
+          "url": "https://snl.no/etymologi"
+        },
+        {
+          "title": "Ferdinand de Saussure – Store norske leksikon",
+          "url": "https://snl.no/Ferdinand_de_Saussure"
+        },
+        {
+          "title": "Noam Chomsky – Store norske leksikon",
+          "url": "https://snl.no/Noam_Chomsky"
+        }
+      ],
+      "cards": [
+        {
+          "id": "spr-hva-er-sprak-antall-usikkert",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvorfor kan ingen si nøyaktig hvor mange språk som finnes i verden?",
+          "answer": "Grensen mellom språk og dialekt er uklar",
+          "distractors": [
+            "Bare språk med egen skrift blir regnet med",
+            "Forskerne har bare kartlagt Europa og Asia",
+            "Språk uten egen stat blir ikke regnet med"
+          ],
+          "explain": "Anslagene ligger mellom 6000 og 7500. I tillegg er bruken svært ujevn: De hundre største språkene dekker om lag 95 prosent av verdens befolkning, og mange av de andre har bare noen få brukere igjen.",
+          "hint": "Tenk på forholdet mellom norsk, svensk og dansk."
+        },
+        {
+          "id": "spr-hva-er-sprak-skandinavisk",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Nordmenn, svensker og dansker forstår stort sett hverandre. Hvorfor regnes norsk, svensk og dansk likevel som tre språk?",
+          "answer": "Av politiske grunner: Landene har hver sine skriftspråk",
+          "distractors": [
+            "Av historiske grunner: De har ulikt opphav",
+            "Av grammatiske grunner: Setningene bygges helt ulikt",
+            "Av geografiske grunner: De har aldri hatt kontakt"
+          ],
+          "explain": "Det samme ser vi lenger sør. Nordtyske dialekter har på mange måter mer til felles med nederlandsk enn med dialektene sør i Tyskland, men regnes likevel som tysk. Statsgrenser og skriftspråk kan altså telle mer enn likhet.",
+          "hint": "Tenk på hva som følger med å være en egen stat."
+        },
+        {
+          "id": "spr-hva-er-sprak-tegnsprak",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva slags språk er norsk tegnspråk?",
+          "answer": "Et eget språk med egen grammatikk",
+          "distractors": [
+            "Norsk tale gjengitt med hendene",
+            "Et felles språk for døve i hele verden",
+            "Et hjelpespråk uten faste regler"
+          ],
+          "explain": "På norsk tegnspråk kan to tegn utføres samtidig, ett med hver hånd, og derfor betyr rekkefølgen mindre enn i tale. Hvert land har sitt tegnspråk. Britiske og amerikanske døve har ulike tegnspråk, selv om de hørende rundt dem snakker engelsk.",
+          "hint": "Det har vokst fram blant døve selv, ikke som en oversettelse av tale."
+        },
+        {
+          "id": "spr-hva-er-sprak-vilkarlig",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Det samme heter «bok» på norsk, «livre» på fransk og «kirja» på finsk. Hva viser det om språk?",
+          "answer": "Forbindelsen mellom ord og ting er vilkårlig",
+          "distractors": [
+            "Fransk er et eldre språk enn norsk og finsk",
+            "Ord får først mening når de blir skrevet ned",
+            "Finsk og fransk er nærmere i slekt enn norsk"
+          ],
+          "explain": "Innenfor ett språk er forbindelsen likevel fast, ellers ville vi ikke forstå hverandre. Et unntak fra regelen er lydhermende ord, som «plaske» og «brumme», der ordet ligner på det det beskriver.",
+          "hint": "Spør deg om det er noe ved selve gjenstanden som krever akkurat den lyden."
+        },
+        {
+          "id": "spr-hva-er-sprak-fonem",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles en språklyd som kan skille ett ord fra et annet, slik l og r gjør i «lus» og «rus»?",
+          "answer": "Fonem",
+          "accept": [
+            "Fonemet",
+            "Fonemer"
+          ],
+          "explain": "Skarre-r og rulle-r er derimot ett og samme fonem på norsk, for ordet betyr det samme uansett hvordan r-en uttales. Læren om språklydene og hva de gjør i språket, heter fonologi.",
+          "hint": "Begrepet ligner på navnet på den minste orddelen som har egen betydning."
+        },
+        {
+          "id": "spr-hva-er-sprak-morfem",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hvilke betydningsbærende deler består ordet «ubrukbar» av?",
+          "answer": "u + bruk + bar",
+          "distractors": [
+            "ub + ruk + bar",
+            "u + bru + kbar",
+            "ubruk + b + ar"
+          ],
+          "explain": "Hver del har sin egen oppgave: «u» nekter, «bruk» er kjernen, og «bar» forteller at noe lar seg gjøre. Slike deler kalles morfemer, og læren om dem og om bøyning heter morfologi. De samme delene går igjen i ord som «uklar» og «brennbar».",
+          "hint": "Se etter deler som går igjen i andre ord, som «uklar» og «brennbar»."
+        },
+        {
+          "id": "spr-hva-er-sprak-syntaks",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hva handler syntaks om?",
+          "answer": "Hvordan ord settes sammen til setninger",
+          "distractors": [
+            "Hvordan lydene i et språk uttales",
+            "Hvordan ord skifter betydning over tid",
+            "Hvordan bokstaver gjengir tale"
+          ],
+          "explain": "På norsk må det bøyde verbet stå på andreplass i en vanlig setning: «I går holdt hun tale», ikke «I går hun holdt tale». Engelsk har ikke den regelen. Der heter det «Yesterday she gave a speech».",
+          "hint": "Regelen om at verbet skal stå på andreplass på norsk, hører hjemme her."
+        },
+        {
+          "id": "spr-hva-er-sprak-semantikk",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles læren om hva ord og setninger betyr?",
+          "answer": "Semantikk",
+          "accept": [
+            "Semantikken",
+            "Semantik"
+          ],
+          "explain": "Faget skiller mellom det vi forstår med et ord, og det ordet viser til i verden. En nabogren, pragmatikken, undersøker hvordan meningen avhenger av situasjonen. «Det er kaldt her» kan være en opplysning, men også en bønn om å lukke vinduet.",
+          "hint": "Ordet brukes også når noen mener at en uenighet bare handler om ordvalg."
+        },
+        {
+          "id": "spr-hva-er-sprak-nye-setninger",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Hvorfor kan vi forstå en setning vi aldri har hørt før?",
+          "answer": "Vi kjenner ordene og reglene de settes sammen etter",
+          "distractors": [
+            "Vi har hørt de fleste mulige setninger som barn",
+            "Vi gjetter innholdet ut fra stemmen til den som snakker",
+            "Vi har de samme ordene i alle språk i verden"
+          ],
+          "explain": "En leddsetning kan inneholde en ny leddsetning, og slik kan setninger bygges ut uten en fast grense. Det kalles rekursjon. Noen forskere mener at dette finnes bare i menneskespråk, mens andre bestrider det.",
+          "hint": "Tenk på hvordan et lite antall byggeklosser kan bli til mange ulike hus."
+        },
+        {
+          "id": "spr-hva-er-sprak-fagomrader",
+          "step": 3,
+          "type": "match",
+          "prompt": "Koble grenen av språkvitenskapen med et spørsmål den kan svare på.",
+          "pairs": [
+            {
+              "left": "Fonologi",
+              "right": "Er l og r to ulike lyder på norsk?"
+            },
+            {
+              "left": "Morfologi",
+              "right": "Hvilke deler består «uvennlig» av?"
+            },
+            {
+              "left": "Syntaks",
+              "right": "Hvor i setningen skal verbet stå?"
+            },
+            {
+              "left": "Semantikk",
+              "right": "Hva er forskjellen på «hus» og «hjem»?"
+            }
+          ],
+          "explain": "Grenene følger lagene i språket, fra lyd til mening. I praksis henger de sammen: En liten endring i lyd eller ordstilling kan gi en helt annen betydning.",
+          "hint": "Begynn med den minste enheten, som er lyden."
+        },
+        {
+          "id": "spr-hva-er-sprak-medfodt",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hva forskere er uenige om når det gjelder hvordan barn lærer å snakke.",
+          "answer": "Barn lærer morsmålet raskt og lager setninger de aldri har hørt. Chomsky forklarer det med en medfødt universalgrammatikk som er felles for alle språk. Andre mener at barn klarer det med mer generelle evner, og at hjernen ikke trenger en egen språkdel.",
+          "checklist": [
+            "Barn lærer raskt og lager nye setninger",
+            "Chomsky mener at grunnlaget er medfødt",
+            "Andre mener at generelle evner er nok"
+          ],
+          "explain": "Uenigheten gjelder også hva som skiller oss fra dyrene: en egen språkevne eller summen av andre evner. Begge sider regner med at barn må møte et språk i omgivelsene for å lære akkurat det.",
+          "hint": "Tenk både på hva barn kan uten å ha lært det, og på hva som kan være medfødt."
+        },
+        {
+          "id": "spr-hva-er-sprak-chomsky",
+          "step": 4,
+          "type": "text",
+          "prompt": "Hvilken amerikansk språkforsker er kjent for teorien om en medfødt universalgrammatikk?",
+          "answer": "Noam Chomsky",
+          "accept": [
+            "Chomsky",
+            "Avram Noam Chomsky"
+          ],
+          "explain": "I 1959 tok han et oppgjør med behaviorismen, som så på språklæring som all annen innlæring. Teorien er langt fra allment godtatt, men mye av dagens språkforskning er blitt til enten i forlengelsen av den eller i opposisjon til den.",
+          "hint": "Han er også kjent som skarp kritiker av amerikansk utenrikspolitikk."
+        },
+        {
+          "id": "spr-hva-er-sprak-saussure",
+          "step": 4,
+          "type": "text",
+          "prompt": "Hvilken sveitsisk språkforsker så språket som et system av vilkårlige tegn og la grunnlaget for strukturalismen?",
+          "answer": "Ferdinand de Saussure",
+          "accept": [
+            "Saussure",
+            "de Saussure",
+            "F. de Saussure"
+          ],
+          "explain": "Hovedverket hans, «Kurs i allmenn språkvitenskap», kom i 1916, tre år etter at han døde. Det ble satt sammen av kolleger på grunnlag av notatene til studentene hans.",
+          "hint": "Han underviste i Genève, og boka som gjorde ham berømt, skrev han ikke selv."
+        }
+      ]
+    },
+    {
+      "id": "spr-sprakfamilier",
+      "title": "Språkfamilier",
+      "tier": 2,
+      "prerequisites": [
+        "spr-hva-er-sprak"
+      ],
+      "summary": "Norsk er i slekt med både engelsk, russisk og hindi, og faste mønstre i lydene viser hvordan språkene har skilt lag.",
+      "lesson": [
+        "En språkfamilie er en gruppe språk som har utviklet seg fra det samme grunnspråket. Norsk hører til den germanske grenen av den indoeuropeiske familien, sammen med blant andre svensk, engelsk og tysk. Andre grener er de romanske språkene, som fransk og spansk, de slaviske, som russisk og polsk, og de indoiranske, som hindi og persisk. Over 40 prosent av verdens befolkning snakker et indoeuropeisk språk.",
+        "Slektskapet ble tydelig da europeiske lærde ble kjent med sanskrit, et gammelt indisk språk. William Jones hevdet i 1786 at sanskrit, gresk og latin måtte ha felles opphav. Tidlig på 1800-tallet beskrev Rasmus Rask og Jacob Grimm faste mønstre: Der latin har p, har germanske språk f, som i «piscis» og «fisk». Slike lydlover gjør det mulig å rekonstruere et grunnspråk som aldri ble skrevet ned.",
+        "Hvor og når dette grunnspråket ble snakket, er omstridt. Mange peker på steppene nord for Svartehavet, andre på tidlige jordbrukere i Anatolia. Ikke alle språk i Europa er indoeuropeiske. Finsk, estisk, ungarsk og samisk er uralske, og baskisk har ingen kjente slektninger. Ellers i verden finnes store familier som niger-kongo i Afrika og sino-tibetansk, der kinesisk hører til."
+      ],
+      "keyPoints": [
+        "En språkfamilie er språk som har utviklet seg fra samme grunnspråk.",
+        "Norsk er et germansk språk i den indoeuropeiske familien.",
+        "Likhetene mellom sanskrit, gresk og latin avslørte at språk i Europa og Asia er i slekt.",
+        "Lydlover, faste mønstre i lydene, brukes til å påvise slektskap.",
+        "Urhjemmet er omstridt, og finsk, ungarsk, samisk og baskisk er ikke indoeuropeiske."
+      ],
+      "sources": [
+        {
+          "title": "språkfamilie – Store norske leksikon",
+          "url": "https://snl.no/spr%C3%A5kfamilie"
+        },
+        {
+          "title": "indoeuropeiske språk – Store norske leksikon",
+          "url": "https://snl.no/indoeuropeiske_spr%C3%A5k"
+        },
+        {
+          "title": "indoeuropeere – Store norske leksikon",
+          "url": "https://snl.no/indoeuropeere"
+        },
+        {
+          "title": "sanskrit – Store norske leksikon",
+          "url": "https://snl.no/sanskrit"
+        },
+        {
+          "title": "lydforskyvning – Store norske leksikon",
+          "url": "https://snl.no/lydforskyvning_-_spr%C3%A5kvitenskap"
+        },
+        {
+          "title": "etymologi – Store norske leksikon",
+          "url": "https://snl.no/etymologi"
+        },
+        {
+          "title": "Brødrene Grimm – Store norske leksikon",
+          "url": "https://snl.no/Br%C3%B8drene_Grimm"
+        },
+        {
+          "title": "germanske språk – Store norske leksikon",
+          "url": "https://snl.no/germanske_spr%C3%A5k"
+        },
+        {
+          "title": "romanske språk – Store norske leksikon",
+          "url": "https://snl.no/romanske_spr%C3%A5k"
+        },
+        {
+          "title": "uralske språk – Store norske leksikon",
+          "url": "https://snl.no/uralske_spr%C3%A5k"
+        },
+        {
+          "title": "baskisk – Store norske leksikon",
+          "url": "https://snl.no/baskisk"
+        },
+        {
+          "title": "arabisk – Store norske leksikon",
+          "url": "https://snl.no/arabisk"
+        },
+        {
+          "title": "New insights into the origin of the Indo-European languages – Max-Planck-Gesellschaft",
+          "url": "https://www.mpg.de/20666229/0725-evan-origin-of-the-indo-european-languages-150495-x"
+        },
+        {
+          "title": "Landmark studies track source of Indo-European languages – Harvard Gazette",
+          "url": "https://news.harvard.edu/gazette/story/2025/02/landmark-studies-track-source-of-indo-european-languages-spoken-by-40-of-world/"
+        }
+      ],
+      "cards": [
+        {
+          "id": "spr-sprakfamilier-familie",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva betyr det at to språk hører til samme språkfamilie?",
+          "answer": "De har utviklet seg fra et felles opphav",
+          "distractors": [
+            "De snakkes i land som grenser til hverandre",
+            "De skrives med det samme alfabetet",
+            "De har lånt mange ord av hverandre"
+          ],
+          "explain": "Lån og slektskap er to forskjellige ting. Engelsk er fullt av franske ord, men regnes likevel som germansk, fordi grammatikken veier tyngre enn ordforrådet når språk skal plasseres.",
+          "hint": "Tenk på hva ordet familie betyr når vi bruker det om mennesker."
+        },
+        {
+          "id": "spr-sprakfamilier-norsk-gren",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvilken gren av de indoeuropeiske språkene hører norsk til?",
+          "answer": "Den germanske",
+          "distractors": [
+            "Den romanske",
+            "Den slaviske",
+            "Den baltiske"
+          ],
+          "explain": "Grenen deles i en nordlig del med norsk, svensk, dansk, islandsk og færøysk, og en vestlig del med blant andre engelsk, tysk og nederlandsk. En østlig del, med gotisk, er dødd ut.",
+          "hint": "Engelsk og tysk hører til den samme grenen."
+        },
+        {
+          "id": "spr-sprakfamilier-slekt-asia",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvilket språk i Asia er norsk i fjern slekt med?",
+          "answer": "Hindi",
+          "distractors": [
+            "Kinesisk",
+            "Japansk",
+            "Tyrkisk"
+          ],
+          "explain": "Slektskapet synes blant annet i tallordene. «To» og «tre» heter «do» og «tin» på hindi, og på det eldre indiske språket sanskrit heter bror «bhratar». Hindi hører til den indoiranske grenen. Familien har ni levende grener, og to er dødd ut: den tokariske og den anatoliske.",
+          "hint": "På 1700-tallet ble europeiske lærde kjent med et gammelt språk fra det samme landet."
+        },
+        {
+          "id": "spr-sprakfamilier-ikke-slekt-norden",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvilke språk i Norden er ikke i slekt med norsk?",
+          "answer": "Finsk og samisk",
+          "distractors": [
+            "Islandsk og færøysk",
+            "Svensk og dansk",
+            "Dansk og islandsk"
+          ],
+          "explain": "De er uralske språk, sammen med estisk og ungarsk. Familien har fått navn etter Uralfjellene. Slektskapet kan være fjernt: Finsk og ungarsk er like uforståelige for hverandre som norsk og russisk.",
+          "hint": "Familien deres har navn etter en fjellkjede i Russland."
+        },
+        {
+          "id": "spr-sprakfamilier-sanskrit",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilket gammelt indisk språk satte europeiske lærde på sporet av den indoeuropeiske språkfamilien?",
+          "answer": "Sanskrit",
+          "accept": [
+            "Sanskritt",
+            "Vedisk"
+          ],
+          "explain": "De eldste hinduistiske tekstene er på dette språket, og lærde bruker det fortsatt, omtrent som latin i middelalderens Europa. Vi har også lånt ord derfra, blant annet yoga, karma og nirvana.",
+          "hint": "Ordene yoga, karma og nirvana kommer fra dette språket."
+        },
+        {
+          "id": "spr-sprakfamilier-latin",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilket språk stammer fransk, spansk, italiensk og rumensk fra?",
+          "answer": "Latin",
+          "accept": [
+            "Latinsk",
+            "Vulgærlatin"
+          ],
+          "explain": "Det var ikke skriftspråket til Cicero og Cæsar som levde videre, men talen til folk flest. Den varierte fra sted til sted i Romerriket, ble påvirket av andre språk og utviklet seg til de romanske språkene.",
+          "hint": "Det var administrasjonsspråk i et rike som strakte seg fra Skottland til Egypt."
+        },
+        {
+          "id": "spr-sprakfamilier-baskisk",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilket språk i Spania og Frankrike har ingen kjente slektninger?",
+          "answer": "Baskisk",
+          "accept": [
+            "Euskara",
+            "Baskiska"
+          ],
+          "explain": "Et slikt språk kalles et språkisolat. Det kan være den siste resten av språkene som ble snakket i området før de indoeuropeiske kom. Under Franco var det forbudt å bruke det offisielt.",
+          "hint": "Folket som snakker det, har i dag selvstyre i et område nord i Spania."
+        },
+        {
+          "id": "spr-sprakfamilier-lydlov",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Latin «piscis» svarer til norsk «fisk», og latin «pater» til engelsk «father». Hva er forklaringen på dette mønsteret?",
+          "answer": "En lydlov: p ble til f i germanske språk",
+          "distractors": [
+            "Et lån: germanske språk hentet ordene fra latin",
+            "En tilfeldighet: ordene er ikke i slekt med hverandre",
+            "En skriveregel: lyden er den samme i alle språkene"
+          ],
+          "explain": "Mønsteret ble beskrevet av dansken Rasmus Rask og tyskeren Jacob Grimm, den ene av de to eventyrbrødrene. På samme måte svarer latin «cornu» til «horn». Ordet «katt» har derimot beholdt k-en, og det viser at det er lånt inn senere.",
+          "hint": "Når den samme forskjellen går igjen i mange ord, er det neppe tilfeldig."
+        },
+        {
+          "id": "spr-sprakfamilier-urhjem",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Hva strides forskerne om når det gjelder det indoeuropeiske grunnspråket?",
+          "answer": "Hvor og når det ble snakket",
+          "distractors": [
+            "Om sanskrit og gresk er i slekt",
+            "Om norsk nedstammer fra det",
+            "Om det ble skrevet med kileskrift"
+          ],
+          "explain": "Steppeteorien peker på områdene nord for Svartehavet for rundt 6000 år siden, jordbruksteorien på Anatolia for rundt 9000 år siden. En studie fra 2023 foreslo et opphav sør for Kaukasus, mens en DNA-studie fra 2025 pekte på folk mellom Kaukasus og nedre Volga.",
+          "hint": "Forskerne er enige om at språket har funnes, men ingen har funnet en innskrift på det."
+        },
+        {
+          "id": "spr-sprakfamilier-familier",
+          "step": 3,
+          "type": "match",
+          "prompt": "Koble språkfamilien med et språk som hører til den.",
+          "pairs": [
+            {
+              "left": "Indoeuropeisk",
+              "right": "Russisk"
+            },
+            {
+              "left": "Uralsk",
+              "right": "Ungarsk"
+            },
+            {
+              "left": "Sino-tibetansk",
+              "right": "Kinesisk"
+            },
+            {
+              "left": "Afroasiatisk",
+              "right": "Arabisk"
+            }
+          ],
+          "explain": "Arabisk er et semittisk språk, og de semittiske språkene er en gren av den afroasiatiske familien. Hebraisk hører til samme gren. Den største familien i Afrika er likevel niger-kongo, som har over 1500 språk.",
+          "hint": "Ungarsk omgis av indoeuropeiske språk, men er selv i slekt med finsk."
+        },
+        {
+          "id": "spr-sprakfamilier-rekonstruksjon",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvordan forskere kan vite noe om et språk som aldri ble skrevet ned.",
+          "answer": "De sammenligner de eldste formene av beslektede språk. Når lydene svarer til hverandre etter faste mønstre, kan ordene føres tilbake til en felles form i grunnspråket. Resultatet er en rekonstruksjon, ikke et funn, og derfor er den usikker.",
+          "checklist": [
+            "Sammenligning av beslektede språk",
+            "Faste mønstre i lydene, lydlover",
+            "Resultatet er en rekonstruksjon og er usikkert"
+          ],
+          "explain": "Ordene kan også fortelle om livet. De eldste indoeuropeiske språkene har felles ord for hest, sau og hund og for kobber, men ikke for jern. Derfor antar man at folkene levde før jernalderen.",
+          "hint": "Tenk på hva du kan sammenligne, og på hvor sikkert svaret kan bli."
+        },
+        {
+          "id": "spr-sprakfamilier-jones",
+          "step": 4,
+          "type": "text",
+          "prompt": "Hvem hevdet i 1786 at sanskrit, gresk og latin har felles opphav?",
+          "answer": "William Jones",
+          "accept": [
+            "Jones",
+            "Sir William Jones"
+          ],
+          "explain": "Han mente at også gotisk, keltisk og persisk hørte til samme slekt. Tanken fikk et vitenskapelig grunnlag først noen tiår senere, da lydlovene ble beskrevet og språkene kunne sammenlignes systematisk.",
+          "hint": "Han hadde et svært vanlig britisk etternavn."
+        },
+        {
+          "id": "spr-sprakfamilier-anatolisk",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hvilken gren av de indoeuropeiske språkene er dødd ut?",
+          "answer": "Den anatoliske, med hettittisk",
+          "distractors": [
+            "Den baltiske, med litauisk",
+            "Den keltiske, med walisisk",
+            "Den iranske, med kurdisk"
+          ],
+          "explain": "Hettittisk ble snakket i dagens Tyrkia i bronsealderen og skrevet med kileskrift. Grenen skilte seg trolig ut tidlig, og derfor er den viktig i striden om urhjemmet. Også tokarisk, som ble brukt vest i dagens Kina, er dødd ut.",
+          "hint": "Språket ble skrevet på leirtavler i Lilleasia for over 3000 år siden."
+        }
+      ]
+    },
+    {
+      "id": "spr-skriftens-oppkomst",
+      "title": "Skriftens oppkomst",
+      "tier": 2,
+      "prerequisites": [
+        "vh-forste-sivilisasjoner"
+      ],
+      "years": {
+        "from": -3200,
+        "to": -1000
+      },
+      "summary": "Skrift er oppfunnet flere ganger, og det avgjørende steget var at tegn for ting også kunne stå for lyder.",
+      "lesson": [
+        "Skrift gjør språk synlig, så det kan lagres og flyttes i tid og rom. Kileskriften ble til i Mesopotamia omkring 3200 f.Kr. og vokste fram av regnskap. Egypternes hieroglyfer er omtrent like gamle. De eldste kjente kinesiske tegnene er risset i bein og skilpaddeskall som ble brukt til spådom. I Mellom-Amerika fikk mayaene sin egen skrift. Skrift er altså oppfunnet flere ganger, uavhengig av hverandre.",
+        "De første tegnene var bilder. Men bilder kan vanskelig gjengi navn, bøyning og abstrakte ord. Det avgjørende steget kom da et tegn også kunne stå for en lyd. Kileskriften, hieroglyfene og mayaskriften ble derfor blandinger av ordtegn og lydtegn. Også de fleste kinesiske tegn i vanlig bruk har én del som viser til betydningen og én som viser til uttalen.",
+        "Flere av skriftene ble glemt. I 1822 klarte Jean-François Champollion å lese hieroglyfene ved hjelp av Rosettasteinen, som har samme tekst på gresk og på egyptisk. Kileskriften ble tydet utover 1800-tallet, med en innskrift på tre språk i en klippevegg i Behistun i Iran som nøkkel. Kinesisk skrift er den eneste av de gamle skriftene uten alfabet som fortsatt er i bruk."
+      ],
+      "keyPoints": [
+        "Skrift er oppfunnet flere ganger, blant annet i Mesopotamia, Kina og Mellom-Amerika.",
+        "Skriften begynte med bilder, og det avgjørende steget var tegn som sto for lyder.",
+        "Champollion tydet hieroglyfene i 1822 ved hjelp av Rosettasteinen.",
+        "De eldste kinesiske tegnene ble brukt til spådom, og skriften er fortsatt i bruk.",
+        "De fleste kinesiske tegn har én del for betydning og én del for uttale."
+      ],
+      "sources": [
+        {
+          "title": "skrift – Store norske leksikon",
+          "url": "https://snl.no/skrift"
+        },
+        {
+          "title": "kileskrift – Store norske leksikon",
+          "url": "https://snl.no/kileskrift"
+        },
+        {
+          "title": "hieroglyfer – Store norske leksikon",
+          "url": "https://snl.no/hieroglyfer"
+        },
+        {
+          "title": "Rosettasteinen – Store norske leksikon",
+          "url": "https://snl.no/Rosettasteinen"
+        },
+        {
+          "title": "kinesisk – Store norske leksikon",
+          "url": "https://snl.no/kinesisk"
+        },
+        {
+          "title": "jiaguwen – Store norske leksikon",
+          "url": "https://snl.no/jiaguwen"
+        },
+        {
+          "title": "maya (skriftsystem) – Store norske leksikon",
+          "url": "https://snl.no/maya_-_skriftsystem"
+        },
+        {
+          "title": "hangul – Store norske leksikon",
+          "url": "https://snl.no/hangul_-_koreansk_skrift"
+        },
+        {
+          "title": "The Evolution of Writing – Denise Schmandt-Besserat, University of Texas at Austin",
+          "url": "https://sites.utexas.edu/dsb/tokens/the-evolution-of-writing/"
+        },
+        {
+          "title": "How Humans Invented Writing – Four Different Times – Discover Magazine",
+          "url": "https://www.discovermagazine.com/how-humans-invented-writing-four-different-times-135"
+        }
+      ],
+      "cards": [
+        {
+          "id": "spr-skriftens-oppkomst-uavhengig",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvordan ble skriften til, sett i verdenssammenheng?",
+          "answer": "Den ble oppfunnet flere steder, uavhengig av hverandre",
+          "distractors": [
+            "Den ble oppfunnet i Mesopotamia og spredt til alle andre",
+            "Den ble oppfunnet i Egypt og spredt til alle andre",
+            "Den ble oppfunnet i Kina og spredt til alle andre"
+          ],
+          "explain": "Kina og Mellom-Amerika utviklet skrift uten kjent påvirkning fra Midtøsten. Om egypterne fant på skriften selv eller fikk ideen fra Mesopotamia, er mindre sikkert, for der var det kort vei mellom kulturene.",
+          "hint": "Tenk på hvor langt det er mellom Mesopotamia, Kina og Mellom-Amerika."
+        },
+        {
+          "id": "spr-skriftens-oppkomst-lydtegn",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva var det avgjørende steget fra bildeskrift til en skrift som kan gjengi språk?",
+          "answer": "At tegn også kunne stå for lyder",
+          "distractors": [
+            "At tegn ble malt i farger",
+            "At tegn ble hugget i stein",
+            "At tegn ble lest fra venstre mot høyre"
+          ],
+          "explain": "I Mesopotamia begynte det med navn på personer. Skriverne brukte tegnet for ett ord til å skrive et annet som lød likt, omtrent som i en rebus. Dermed kunne også ord uten noe bilde skrives ned.",
+          "hint": "Tenk på hvordan du ville tegnet navnet til en venn."
+        },
+        {
+          "id": "spr-skriftens-oppkomst-spadom",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva ble de eldste kjente kinesiske skrifttegnene brukt til?",
+          "answer": "Spådom på bein og skilpaddeskall",
+          "distractors": [
+            "Regnskap på tavler av leire",
+            "Lover på støtter av stein",
+            "Dikt på ruller av silke"
+          ],
+          "explain": "Kongen stilte et spørsmål, og svaret ble lest ut av sprekkene som oppsto da beinet ble varmet opp. Tegnene er fra Shang-dynastiet. De ble først oppdaget rundt 1900, da beina ble solgt som medisin under navnet dragebein.",
+          "hint": "Kongene i Shang-dynastiet ville vite hva som kom til å skje."
+        },
+        {
+          "id": "spr-skriftens-oppkomst-kinesisk-i-bruk",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva skiller kinesisk skrift fra kileskrift og hieroglyfer?",
+          "answer": "Den er fortsatt i bruk",
+          "distractors": [
+            "Den er ennå ikke tydet",
+            "Den har aldri hatt lydtegn",
+            "Den ble laget av én keiser"
+          ],
+          "explain": "Tegnene gjengir ikke uttalen direkte. Derfor kan folk i Beijing og Hongkong lese den samme teksten høyt på vidt forskjellige måter. Det felles skriftspråket er en grunn til at kinesiske talemål kalles dialekter, selv om noen er like ulike som norsk og tysk.",
+          "hint": "Tenk på hva som møter deg på et gateskilt i Shanghai."
+        },
+        {
+          "id": "spr-skriftens-oppkomst-rosetta",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilket funn fra Napoleons felttog i Egypt ble nøkkelen til å lese hieroglyfene?",
+          "answer": "Rosettasteinen",
+          "accept": [
+            "Rosetta-steinen",
+            "Rosetta",
+            "Rosettastenen",
+            "Rosettesteinen"
+          ],
+          "explain": "Teksten er en kunngjøring fra egyptiske prester i 196 f.Kr. Den ble skrevet på både gresk og egyptisk fordi landet hadde gresktalende konger. Britene tok over funnet da de slo franskmennene, og siden 1802 har det stått i British Museum.",
+          "hint": "Funnet har navn etter en by i Nildeltaet og står i British Museum."
+        },
+        {
+          "id": "spr-skriftens-oppkomst-champollion",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvem klarte i 1822 å tyde hieroglyfene?",
+          "answer": "Jean-François Champollion",
+          "accept": [
+            "Champollion",
+            "Jean-Francois Champollion",
+            "J.F. Champollion"
+          ],
+          "explain": "Han kunne koptisk, den yngste formen av egyptisk, og forsto at tegnene både kunne være bilder og lyder. Engelskmannen Thomas Young hadde alt lest kongenavnet Ptolemaios, men trodde at lydtegnene bare ble brukt i fremmede navn.",
+          "hint": "Han var fransk, og hans viktigste rival var den engelske legen Thomas Young."
+        },
+        {
+          "id": "spr-skriftens-oppkomst-maya",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilket folk i Mellom-Amerika utviklet en skrift med både ordtegn og stavelsestegn?",
+          "answer": "Mayaene",
+          "accept": [
+            "Maya",
+            "Mayaer",
+            "Mayafolket",
+            "Mayaindianerne"
+          ],
+          "explain": "Spanjolene forbød skriften på 1500-tallet, og på 1700-tallet var kunnskapen om den borte. Først mot slutten av 1900-tallet klarte forskere å lese den. Innskriftene forteller blant annet om konger og slektene deres.",
+          "hint": "Folket bygde byer med pyramider i dagens Guatemala og på Yucatánhalvøya."
+        },
+        {
+          "id": "spr-skriftens-oppkomst-kinesisk-tegn",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hvordan er de fleste kinesiske tegn i vanlig bruk bygd opp?",
+          "answer": "Én del for betydning og én del for uttale",
+          "distractors": [
+            "Ett bilde av tingen som ordet betyr",
+            "Flere bokstaver samlet i en firkant",
+            "To bilder som gir betydningen sammen"
+          ],
+          "explain": "Tegnet for «mamma», mā, er satt sammen av tegnet for kvinne og tegnet for hest, mǎ, som bare er med for lydens skyld. Bokstaver samlet i firkanter finnes derimot i den koreanske skriften hangul, som ble offentliggjort i 1446.",
+          "hint": "Tegnet for «mamma» inneholder både «kvinne» og «hest», men har ingenting med hester å gjøre."
+        },
+        {
+          "id": "spr-skriftens-oppkomst-rekkefolge",
+          "step": 3,
+          "type": "order",
+          "prompt": "Sett hendelsene i skriftens historie i rekkefølge, eldst først.",
+          "items": [
+            {
+              "label": "Kileskriften oppstår i Mesopotamia",
+              "year": -3200
+            },
+            {
+              "label": "Kinesiske tegn risses i spådomsbein",
+              "year": -1300
+            },
+            {
+              "label": "Teksten på Rosettasteinen hugges inn",
+              "year": -196
+            },
+            {
+              "label": "Den siste kjente innskriften med hieroglyfer",
+              "year": 394
+            },
+            {
+              "label": "Champollion leser hieroglyfene",
+              "year": 1822
+            }
+          ],
+          "explain": "De to første årstallene er omtrentlige. Hieroglyfene var i bruk i over 3000 år, lenger enn det latinske alfabetet har vært til nå.",
+          "hint": "Rosettasteinen ble laget mens Egypt ennå hadde prester som kunne skrive hieroglyfer."
+        },
+        {
+          "id": "spr-skriftens-oppkomst-hvorfor-lyd",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvorfor en ren bildeskrift ikke er nok til å skrive ned alt vi kan si.",
+          "answer": "Bilder kan vise ting som sol, okse og korn, men ikke navn, bøyning og abstrakte ord. Når et tegn også kan stå for en lyd, kan skriften gjengi alle ordene i språket.",
+          "checklist": [
+            "Bilder passer til ting som kan tegnes",
+            "Navn, bøyning og abstrakte ord er vanskelige å tegne",
+            "Lydtegn kan gjengi alle ord"
+          ],
+          "explain": "Lydtegn gjør også at man klarer seg med færre tegn. Den fullt utviklede kileskriften hadde rundt 600 tegn, mens et alfabet greier seg med noen titalls.",
+          "hint": "Prøv å tenke deg hvordan du ville tegnet «hvis», «i går» eller et personnavn."
+        },
+        {
+          "id": "spr-skriftens-oppkomst-glemt",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Hvorfor måtte forskerne på 1800-tallet tyde hieroglyfene fra bunnen av?",
+          "answer": "Skriften hadde vært glemt i over tusen år",
+          "distractors": [
+            "Prestene i Egypt holdt skriften hemmelig",
+            "Napoleon hadde forbudt bruken av skriften",
+            "Innskriftene var altfor slitte til å kunne leses"
+          ],
+          "explain": "Den siste kjente innskriften er fra 394 e.Kr. Selve språket levde videre som koptisk, skrevet med et tilpasset gresk alfabet. Det var nettopp koptisk som hjalp Champollion med lydene.",
+          "hint": "Den siste kjente innskriften er fra slutten av antikken."
+        },
+        {
+          "id": "spr-skriftens-oppkomst-behistun",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hva ble nøkkelen til å tyde kileskriften på 1800-tallet?",
+          "answer": "En innskrift på tre språk i en klippevegg i Iran",
+          "distractors": [
+            "En ordbok på leirtavler fra biblioteket i Ninive",
+            "En gresk oversettelse av eposet om Gilgamesj",
+            "En avskrift av Hammurabis lover på hebraisk"
+          ],
+          "explain": "Teksten var laget for perserkongen Dareios 1. Briten Henry Rawlinson la fram en tolkning av den gammelpersiske delen i 1846. Derfra kunne han og andre arbeide seg fram til akkadisk, språket i Assyria og Babylon.",
+          "hint": "Metoden var den samme som med Rosettasteinen."
+        },
+        {
+          "id": "spr-skriftens-oppkomst-hangul",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hvilket land fikk i 1446 en egen skrift, kunngjort som «de riktige lydene for opplæring av folket»?",
+          "answer": "Korea",
+          "distractors": [
+            "Japan",
+            "Vietnam",
+            "Mongolia"
+          ],
+          "explain": "Skriften, hangul, har bokstaver som viser hvordan munnen formes når lyden uttales, og de settes sammen til én blokk for hver stavelse. Før det skrev landet med kinesiske tegn.",
+          "hint": "I dag er landet delt i to stater, og begge bruker skriften."
+        }
+      ]
+    },
+    {
+      "id": "spr-alfabetet",
+      "title": "Alfabetet",
+      "tier": 2,
+      "prerequisites": [
+        "spr-skriftens-oppkomst"
+      ],
+      "years": {
+        "from": -1700,
+        "to": -600
+      },
+      "summary": "Fra semittiske folk via fønikere, grekere og romere til oss: Alfabetet gjorde det mulig å skrive alt med noen titalls tegn.",
+      "lesson": [
+        "I et alfabet står hvert tegn i hovedsak for én språklyd. Derfor trengs bare noen titalls tegn. Den eldste bokstavskriften ble til hos semittiske folk i området mellom Sinai og Syria i det andre årtusenet f.Kr. En del forskere mener at bokstavene er formet etter egyptiske hieroglyfer, men den eldste historien er omstridt.",
+        "Handelsfolket fønikerne, med byer som Tyros og Sidon, spredte et alfabet med 22 konsonanter rundt Middelhavet. Vokalene måtte leseren selv legge til. Grekerne overtok alfabetet en gang mellom 1000 og 750 f.Kr. og ga tegn de ikke hadde bruk for, til vokalene. Ordet alfabet kommer av alfa og beta, de to første greske bokstavene.",
+        "Fra grekerne kom alfabetet til etruskerne i Italia og videre til romerne på 600-tallet f.Kr. Det latinske alfabetet er i dag det mest utbredte i verden. Fra gresk kommer også det kyrilliske, som brukes til blant annet russisk og bulgarsk. Arabisk og hebraisk skrift skrives fra høyre mot venstre, vanligvis uten de fleste vokalene. Norsk har lagt til æ, ø og å, den siste først i 1917."
+      ],
+      "keyPoints": [
+        "I et alfabet står hvert tegn i hovedsak for én språklyd.",
+        "Fønikerne spredte et alfabet med bare konsonanter rundt Middelhavet.",
+        "Grekerne laget egne tegn for vokalene.",
+        "Romerne fikk alfabetet via etruskerne, og det latinske er i dag det mest utbredte.",
+        "Arabisk og hebraisk skrives vanligvis uten de fleste vokalene."
+      ],
+      "sources": [
+        {
+          "title": "alfabet – Store norske leksikon",
+          "url": "https://snl.no/alfabet"
+        },
+        {
+          "title": "fønikisk – Store norske leksikon",
+          "url": "https://snl.no/f%C3%B8nikisk"
+        },
+        {
+          "title": "gresk alfabet – Store norske leksikon",
+          "url": "https://snl.no/gresk_alfabet"
+        },
+        {
+          "title": "latinsk alfabet – Store norske leksikon",
+          "url": "https://snl.no/latinsk_alfabet"
+        },
+        {
+          "title": "kyrillisk (alfabet) – Store norske leksikon",
+          "url": "https://snl.no/kyrillisk_-_alfabet"
+        },
+        {
+          "title": "A (bokstav) – Store norske leksikon",
+          "url": "https://snl.no/A_-_bokstav"
+        },
+        {
+          "title": "Å (bokstav) – Store norske leksikon",
+          "url": "https://snl.no/%C3%85_-_bokstav"
+        },
+        {
+          "title": "skrift – Store norske leksikon",
+          "url": "https://snl.no/skrift"
+        },
+        {
+          "title": "abjad – Store norske leksikon",
+          "url": "https://snl.no/abjad"
+        },
+        {
+          "title": "japansk – Store norske leksikon",
+          "url": "https://snl.no/japansk"
+        },
+        {
+          "title": "kinesisk – Store norske leksikon",
+          "url": "https://snl.no/kinesisk"
+        }
+      ],
+      "cards": [
+        {
+          "id": "spr-alfabetet-prinsipp",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva står tegnene for i et alfabet?",
+          "answer": "Én språklyd hver",
+          "distractors": [
+            "Ett helt ord hver",
+            "Én hel stavelse hver",
+            "Én bestemt ting hver"
+          ],
+          "explain": "Japansk viser forskjellen. Der brukes kinesiske tegn for ord og orddeler sammen med kana, der hvert tegn står for en hel stavelse. Et alfabet deler talen opp i enda mindre biter.",
+          "hint": "Tenk på hva bokstavene s, o og l gjør i ordet «sol»."
+        },
+        {
+          "id": "spr-alfabetet-ordet",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvor kommer ordet «alfabet» fra?",
+          "answer": "Navnene på de to første greske bokstavene",
+          "distractors": [
+            "Navnet på en gresk konge som samlet tegnene",
+            "Det latinske ordet for å skrive og lese",
+            "Det arabiske ordet for en hellig bok"
+          ],
+          "explain": "Bokstavnavnene er eldre enn grekerne. Alfa kommer av det semittiske alef. Tegnet var opprinnelig et kuhode med horn, og snur du en A på hodet, kan du fortsatt se det.",
+          "hint": "Vi gjør noe lignende når vi sier at noen må lære seg abc."
+        },
+        {
+          "id": "spr-alfabetet-fonikerne",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvilket handelsfolk spredte alfabetet rundt Middelhavet?",
+          "answer": "Fønikerne",
+          "distractors": [
+            "Egypterne",
+            "Perserne",
+            "Sumererne"
+          ],
+          "explain": "De grunnla handelsbyer og kolonier fra Libya til Spania. Den mest kjente ble Kartago i dagens Tunisia, som romerne ødela i 146 f.Kr. Språket deres var nært beslektet med hebraisk.",
+          "hint": "Folket kom fra byer som Tyros og Sidon og grunnla Kartago."
+        },
+        {
+          "id": "spr-alfabetet-mest-utbredt",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvilket alfabet er det mest utbredte i verden?",
+          "answer": "Det latinske",
+          "distractors": [
+            "Det arabiske",
+            "Det kyrilliske",
+            "Det greske"
+          ],
+          "explain": "Det arabiske er nummer to og brukes også til språk som ikke er i slekt med arabisk, som persisk. Hindi skrives med devanagari, en indisk skrift som trolig har fjerne røtter i de samme semittiske bokstavene.",
+          "hint": "Du leser det nå."
+        },
+        {
+          "id": "spr-alfabetet-greske-vokaler",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hva var grekernes viktigste nyskaping da de overtok alfabetet?",
+          "answer": "Egne tegn for vokalene",
+          "distractors": [
+            "Egne tegn for tallene",
+            "Egne tegn for store bokstaver",
+            "Egne tegn for komma og punktum"
+          ],
+          "explain": "Det fønikiske alfabetet hadde tegn for konsonanter som ikke fantes på gresk. Dem kunne grekerne bruke til noe annet. Alef, som sto for en strupelyd, ble til vokalen a.",
+          "hint": "Tenk på hva leseren måtte legge til selv i det fønikiske alfabetet."
+        },
+        {
+          "id": "spr-alfabetet-etruskerne",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilket folk i Italia ga trolig alfabetet videre fra grekerne til romerne?",
+          "answer": "Etruskerne",
+          "accept": [
+            "Etrusker",
+            "Etruskere",
+            "Etruskarane"
+          ],
+          "explain": "Sporet finnes i bokstaven C. Etruskisk skilte ikke mellom k og g, og derfor brukte romerne lenge C for begge lydene. Bokstaven G ble laget senere ved å sette en ekstra strek på C.",
+          "hint": "Folket holdt til i området som i dag heter Toscana."
+        },
+        {
+          "id": "spr-alfabetet-kyrillisk",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva heter alfabetet som brukes til russisk, ukrainsk og bulgarsk?",
+          "answer": "Kyrillisk",
+          "accept": [
+            "Det kyrilliske",
+            "Det kyrilliske alfabetet",
+            "Kyrillisk alfabet"
+          ],
+          "explain": "Navnet kommer fra misjonæren Kyrillos, men han laget det ikke selv. Han og broren Methodios skapte en eldre skrift for slaviske språk, den glagolittiske, i 860-årene. Dagens alfabet bygger i hovedsak på det greske.",
+          "hint": "Alfabetet er oppkalt etter en misjonær blant slaverne på 800-tallet."
+        },
+        {
+          "id": "spr-alfabetet-uten-vokaler",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hva er vanligvis utelatt når arabisk og hebraisk skrives?",
+          "answer": "De fleste vokalene",
+          "distractors": [
+            "De fleste konsonantene",
+            "Mellomrommene mellom ordene",
+            "Endelsene på verbene"
+          ],
+          "explain": "Leseren fyller dem inn ut fra sammenhengen. I hellige tekster og barnebøker settes det små merker over og under bokstavene, fordi uttalen der skal være sikker.",
+          "hint": "Det fønikiske alfabetet manglet det samme."
+        },
+        {
+          "id": "spr-alfabetet-rekkefolge",
+          "step": 3,
+          "type": "order",
+          "prompt": "Sett hendelsene i alfabetets historie i rekkefølge, eldst først.",
+          "items": [
+            {
+              "label": "De eldste semittiske alfabetene",
+              "year": -1600
+            },
+            {
+              "label": "Grekerne får sitt alfabet",
+              "year": -900
+            },
+            {
+              "label": "Romerne tar i bruk alfabetet",
+              "year": -650
+            },
+            {
+              "label": "Kyrillos og Methodios lager skrift for slavisk",
+              "year": 860
+            },
+            {
+              "label": "Å erstatter aa i norsk",
+              "year": 1917
+            }
+          ],
+          "explain": "De tre eldste årstallene er anslag. Bokstavene har altså vandret i over 3500 år, og hvert folk har tilpasset dem til sitt eget språk.",
+          "hint": "Romerne lærte bokstavene av folk som hadde dem fra grekerne."
+        },
+        {
+          "id": "spr-alfabetet-skrift-sprak",
+          "step": 3,
+          "type": "match",
+          "prompt": "Koble skriften med et språk som skrives med den.",
+          "pairs": [
+            {
+              "left": "Latinsk alfabet",
+              "right": "Vietnamesisk"
+            },
+            {
+              "left": "Kyrillisk alfabet",
+              "right": "Bulgarsk"
+            },
+            {
+              "left": "Arabisk alfabet",
+              "right": "Persisk"
+            },
+            {
+              "left": "Devanagari",
+              "right": "Hindi"
+            }
+          ],
+          "explain": "Skrift og språkslekt er to forskjellige ting. Persisk og hindi er i slekt med norsk, men skrives med helt andre tegn. Vietnamesisk er ikke i slekt med latin, men gikk over fra kinesiske tegn til latinske bokstaver.",
+          "hint": "Bulgarsk er et slavisk språk, akkurat som russisk."
+        },
+        {
+          "id": "spr-alfabetet-alfabet-ordtegn",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hva som er fordelen med et alfabet framfor ordtegn, og hva ordtegn kan som et alfabet ikke kan.",
+          "answer": "Et alfabet har bare noen titalls tegn, som gjengir lyder og kan brukes til alle ord. Et system med ordtegn krever tusenvis av tegn. Til gjengjeld kan ordtegn leses av folk som uttaler ordene helt ulikt, slik som i Kina.",
+          "checklist": [
+            "Et alfabet har få tegn å lære",
+            "Lydtegn kan brukes til alle ord",
+            "Ordtegn kan leses uavhengig av uttalen"
+          ],
+          "explain": "En vanlig lesekyndig kineser kan trolig mellom 3000 og 4000 tegn. Mao var blant dem som tok til orde for latinske bokstaver, men det ble aldri noe av.",
+          "hint": "Tenk på antall tegn og på folk som snakker ulikt, men leser det samme."
+        },
+        {
+          "id": "spr-alfabetet-aa",
+          "step": 4,
+          "type": "year",
+          "prompt": "Hvilket år tok bokstaven å offisielt over for aa i norsk rettskriving?",
+          "answer": "1917",
+          "explain": "Bokstaven kom fra svensk, og ringen er egentlig en liten a skrevet over A-en. Danmark fulgte etter i 1948. Fordi å kom sist, står den også sist i det norske og danske alfabetet.",
+          "hint": "Det skjedde under første verdenskrig."
+        },
+        {
+          "id": "spr-alfabetet-hieroglyf-opphav",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hvilken skrift mener en del forskere at de eldste semittiske bokstavene er formet etter?",
+          "answer": "Egyptiske hieroglyfer",
+          "distractors": [
+            "Sumerisk kileskrift",
+            "Kinesiske tegn",
+            "Germanske runer"
+          ],
+          "explain": "Teorien bygger på innskrifter fra Sinai, som noen regner som den eldste bokstavskriften. Men ingen har klart å påvise en gradvis utvikling fra bildetegn til bokstaver, og derfor er spørsmålet fortsatt åpent.",
+          "hint": "Innskriftene som peker i den retningen, er funnet på Sinai."
+        }
+      ]
+    },
+    {
+      "id": "spr-runer-til-norsk",
+      "title": "Fra runer til norsk",
+      "tier": 2,
+      "prerequisites": [
+        "spr-sprakfamilier",
+        "nh-forhistorie"
+      ],
+      "years": {
+        "from": 150,
+        "to": 1537
+      },
+      "summary": "Runene viser hvordan urnordisk ble til norrønt, og hvordan svartedauden, hansaen og Danmark formet språket vi snakker i dag.",
+      "lesson": [
+        "Runene er den eldste skriften i Norden. De ble brukt fra 100-tallet e.Kr. og er formet etter andre alfabeter, trolig først og fremst det latinske. Full enighet om opphavet finnes ikke. Runerekken kalles futhark etter de første seks runene. Runer var vanlige skrifttegn og ble brukt til praktiske, høytidelige og magiske formål.",
+        "De eldste innskriftene er på urnordisk, som norsk, svensk og dansk stammer fra. Mellom 500 og 700 ble ordene kortere, og nye vokaler som y, æ og ø oppsto. Språket som ble til i Norge og på Island, kalles norrønt og regnes fra omkring 700 til 1350. Med kristendommen kom det latinske alfabetet, men runene ble brukt side om side med det gjennom middelalderen.",
+        "Etter svartedauden ble bøyningen kraftig forenklet. Hansakjøpmennene snakket nedertysk og ga norsk ord som arbeid, handel og frukt. Samtidig tok dansk over som skriftspråk, og tidlig på 1500-tallet var norsk skriftspråk stort sett borte. Islandsk gikk en annen vei og har beholdt mye av den norrøne grammatikken."
+      ],
+      "keyPoints": [
+        "Runene ble brukt fra 100-tallet og gjennom middelalderen, og de var vanlige skrifttegn.",
+        "Urnordisk er opphavet til norsk, svensk og dansk.",
+        "Mellom 500 og 700 ble ordene kortere, og urnordisk ble til norrønt.",
+        "Hansakjøpmennenes nedertysk ga norsk en mengde nye ord.",
+        "Islandsk har beholdt mye av den norrøne grammatikken, mens norsk er blitt forenklet."
+      ],
+      "sources": [
+        {
+          "title": "runer – Store norske leksikon",
+          "url": "https://snl.no/runer"
+        },
+        {
+          "title": "futhark – Store norske leksikon",
+          "url": "https://snl.no/futhark"
+        },
+        {
+          "title": "runer – Lille norske leksikon",
+          "url": "https://lille.snl.no/runer"
+        },
+        {
+          "title": "urnordisk – Store norske leksikon",
+          "url": "https://snl.no/urnordisk"
+        },
+        {
+          "title": "norrønt – Store norske leksikon",
+          "url": "https://snl.no/norr%C3%B8nt"
+        },
+        {
+          "title": "mellomnorsk – Store norske leksikon",
+          "url": "https://snl.no/mellomnorsk"
+        },
+        {
+          "title": "norsk språkhistorie – Store norske leksikon",
+          "url": "https://snl.no/norsk_spr%C3%A5khistorie"
+        },
+        {
+          "title": "nedertysk – Store norske leksikon",
+          "url": "https://snl.no/nedertysk"
+        },
+        {
+          "title": "middelnedertysk – Store norske leksikon",
+          "url": "https://snl.no/middelnedertysk"
+        },
+        {
+          "title": "islandsk – Store norske leksikon",
+          "url": "https://snl.no/islandsk"
+        },
+        {
+          "title": "Tunesteinen – Store norske leksikon",
+          "url": "https://snl.no/Tunesteinen"
+        },
+        {
+          "title": "Found the world's oldest rune stone – Kulturhistorisk museum, Universitetet i Oslo",
+          "url": "https://www.khm.uio.no/english/news/found-the-world-s-oldest-rune-stone.html"
+        }
+      ],
+      "cards": [
+        {
+          "id": "spr-runer-til-norsk-futhark",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er futhark?",
+          "answer": "Navnet på runealfabetet",
+          "distractors": [
+            "Navnet på en norrøn gud",
+            "Navnet på en type runestein",
+            "Navnet på et skaldedikt"
+          ],
+          "explain": "Den eldste utgaven hadde 24 tegn, den yngre bare 16. Rekkefølgen er helt annerledes enn i det latinske alfabetet og finnes ikke i noe annet kjent alfabet. Hver rune hadde også et navn, som «hagl», «is» og «år».",
+          "hint": "Ordet er laget på samme måte som «abc»."
+        },
+        {
+          "id": "spr-runer-til-norsk-bruk",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva mener de fleste forskere i dag at runene var?",
+          "answer": "Vanlige skrifttegn til mange slags bruk",
+          "distractors": [
+            "Hemmelige tegn som bare ble brukt til magi",
+            "Mønstre til pynt uten språklig innhold",
+            "Talltegn som bare ble brukt i kalendere"
+          ],
+          "explain": "Forestillingen om runer som trolldom henger sammen med mytene, der Odin er knyttet til kunnskapen om dem. I byer som Bergen og Trondheim er det gravd fram mange biter av tre og bein med runer fra middelalderen.",
+          "hint": "Tenk på at det er funnet runer på både kammer, våpen og byggverk."
+        },
+        {
+          "id": "spr-runer-til-norsk-urnordisk",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvilket språk er opphavet til norsk, svensk og dansk?",
+          "answer": "Urnordisk",
+          "distractors": [
+            "Islandsk",
+            "Gotisk",
+            "Nedertysk"
+          ],
+          "explain": "Vi kjenner det fra runeinnskrifter fra omkring 200 til 700. Finsk har tatt vare på et gammelt lån: «kuningas», som betyr konge, ligner fortsatt på den urnordiske formen «kuningaR».",
+          "hint": "Det ble skrevet med de eldste runene."
+        },
+        {
+          "id": "spr-runer-til-norsk-kortere-ord",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva var typisk for overgangen til norrønt mellom 500 og 700?",
+          "answer": "Ordene ble kortere",
+          "distractors": [
+            "Ordene ble lånt fra dansk",
+            "Bøyningen forsvant helt",
+            "Runene gikk ut av bruk"
+          ],
+          "explain": "Korte vokaler mot slutten av ordene falt bort, slik at «horna» ble til «horn». Samtidig oppsto nye vokaler som y, æ og ø. Derfor ser urnordiske innskrifter fremmede ut, mens vi kan kjenne igjen mye i norrønt.",
+          "hint": "Sammenlign urnordisk «horna» med det vi sier i dag."
+        },
+        {
+          "id": "spr-runer-til-norsk-runer-forbilde",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hvilket alfabet mener mange forskere at runene er laget etter?",
+          "answer": "Det latinske",
+          "distractors": [
+            "Det kyrilliske",
+            "Det arabiske",
+            "Det hebraiske"
+          ],
+          "explain": "Også gresk og norditaliensk skrift er foreslått, så saken er ikke avgjort. De eldste funnene er fra en tid da folk i Skandinavia hadde kontakt med Romerriket. En runestein funnet i Hole ved Tyrifjorden i 2021 er trolig fra de første to–tre hundreårene e.Kr.",
+          "hint": "Tenk på hvilket stort rike folk i Norden handlet med i de første hundreårene e.Kr."
+        },
+        {
+          "id": "spr-runer-til-norsk-nedertysk",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilket språk ga norsk ord som arbeid, handel og frukt gjennom hansakjøpmennene?",
+          "answer": "Nedertysk",
+          "accept": [
+            "Lavtysk",
+            "Middelnedertysk",
+            "Platt-tysk",
+            "Plattysk"
+          ],
+          "explain": "Rundt 30 prosent av de norske dagligordene skal ha slikt opphav. I hansatiden var det fellesspråk i store deler av Nord-Europa, og i Bergen hadde kjøpmennene sitt eget kontor på Bryggen.",
+          "hint": "Det ble snakket i lavlandet nord i Tyskland."
+        },
+        {
+          "id": "spr-runer-til-norsk-islandsk",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilket av de nordiske språkene i dag har beholdt mest av den norrøne grammatikken?",
+          "answer": "Islandsk",
+          "accept": [
+            "Islansk",
+            "Íslenska"
+          ],
+          "explain": "Substantivene har fortsatt fire kasus. I skrift lager språket helst egne ord i stedet for å låne: Elektrisitet heter «rafmagn», «ravkraft». Færøysk ligger også nær norrønt, men har mistet mer.",
+          "hint": "De som først snakket det, var utvandrere fra Norge."
+        },
+        {
+          "id": "spr-runer-til-norsk-runer-latin",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hva skjedde med runene da det latinske alfabetet kom til Norge?",
+          "answer": "De ble brukt videre i flere hundre år",
+          "distractors": [
+            "De gikk ut av bruk med en gang",
+            "De ble forbudt av de kristne kongene",
+            "De ble bare brukt på Island"
+          ],
+          "explain": "De to skriftene delte på oppgavene. Bøker og brev ble skrevet med blekk på skinn med latinske bokstaver, mens runer ble risset i tre, bein og stein. Runetiden i Norden tok slutt utover 1400-tallet.",
+          "hint": "Det er funnet runer i stavkirker."
+        },
+        {
+          "id": "spr-runer-til-norsk-rekkefolge",
+          "step": 3,
+          "type": "order",
+          "prompt": "Sett hendelsene i språkhistorien i rekkefølge, eldst først.",
+          "items": [
+            {
+              "label": "Runer risses på en kam fra Fyn i Danmark",
+              "year": 160
+            },
+            {
+              "label": "Tunesteinen i Østfold får innskrift",
+              "year": 350
+            },
+            {
+              "label": "Norrønt har avløst urnordisk",
+              "year": 700
+            },
+            {
+              "label": "Svartedauden svekker den norske skrivetradisjonen",
+              "year": 1350
+            },
+            {
+              "label": "Reformasjonen styrker dansk som skriftspråk",
+              "year": 1537
+            }
+          ],
+          "explain": "Kammen har den eldste sikre runeinnskriften vi kjenner. Tunesteinen er fra 300-tallet og er skrevet på urnordisk. Den ble reist etter en mann som het Wodurid, og nevner tre døtre og arvinger.",
+          "hint": "Tunesteinen er skrevet på urnordisk."
+        },
+        {
+          "id": "spr-runer-til-norsk-etter-svartedauden",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Hvorfor endret det norske skriftspråket seg så tydelig i tiårene etter 1350?",
+          "answer": "Mange av dem som kunne skrive, døde i pesten",
+          "distractors": [
+            "Kongen forbød norrønt i alle offentlige brev",
+            "Kirken krevde at alle brev ble skrevet på latin",
+            "Hansaen overtok all skriving i norske byer"
+          ],
+          "explain": "Den nye generasjonen skrivere kjente den gamle skrivenormen dårligere og skrev oftere slik de snakket. Mange av endringene i talen hadde begynt lenge før. Pesten forklarer derfor skriften bedre enn talen.",
+          "hint": "Tenk på hva som må til for at en skrivetradisjon skal gå videre til nye generasjoner."
+        },
+        {
+          "id": "spr-runer-til-norsk-norsk-islandsk",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvorfor norsk og islandsk er blitt så ulike, selv om begge kommer fra norrønt.",
+          "answer": "Norsk ble i seinmiddelalderen sterkt påvirket av nedertysk og dansk, og bøyningen ble forenklet. Dansk tok også over som skriftspråk. På Island levde skriftspråket videre uten brudd, folk leste den gamle litteraturen, og bøyningen er lite endret.",
+          "checklist": [
+            "Norsk ble påvirket av nedertysk og dansk",
+            "Bøyningen i norsk ble forenklet",
+            "Islandsk hadde en ubrutt skrifttradisjon"
+          ],
+          "explain": "Derfor er de gamle sagaene langt nærmere for en islending enn for en nordmann. I tale endret også islandsk seg, for uttalen av mange vokaler er en annen enn på norrønt.",
+          "hint": "Tenk både på kontakt med andre språk og på hva folk leste."
+        },
+        {
+          "id": "spr-runer-til-norsk-tunesteinen",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hva handler innskriften på Tunesteinen fra 300-tallet om?",
+          "answer": "Et gravminne og de som arvet den døde",
+          "distractors": [
+            "En seier over danene i et sjøslag",
+            "En handelsavtale med Romerriket",
+            "Et løfte om å gå over til kristendommen"
+          ],
+          "explain": "Den er trolig det eldste norske vitnesbyrdet om arv og gravskikk. Hva de tre døtrene gjorde, er usikkert, for deler av innskriften kan tolkes på flere måter. Steinen står i Kulturhistorisk museum i Oslo.",
+          "hint": "Steinen sto trolig ved en grav, og innskriften nevner tre døtre."
+        },
+        {
+          "id": "spr-runer-til-norsk-yngre-runer",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hva skjedde med runealfabetet fram mot vikingtiden?",
+          "answer": "Det fikk færre tegn, selv om språket fikk flere lyder",
+          "distractors": [
+            "Det fikk flere tegn, fordi språket fikk flere lyder",
+            "Det ble byttet ut med latinske bokstaver i hele Norden",
+            "Det holdt seg uendret med 24 tegn fram til kristningen"
+          ],
+          "explain": "Antallet sank fra 24 til 16, og én rune måtte dermed dekke flere lyder. U-runen kunne for eksempel også stå for o, ø og y, så leseren måtte gjette seg fram. Årsakene er usikre. Senere kom det til nye tegn igjen, etter møtet med det latinske alfabetet.",
+          "hint": "Vikingene måtte ofte la én rune stå for flere lyder."
+        }
+      ]
+    },
+    {
+      "id": "spr-skriftsprak-og-dialekter",
+      "title": "Bokmål, nynorsk og dialekter",
+      "tier": 2,
+      "prerequisites": [
+        "lit-norsk-sprak"
+      ],
+      "summary": "Norge har to skriftspråk, mange dialekter og ikke noe offisielt talespråk, og det er uvanlig i Europa.",
+      "lesson": [
+        "Bokmål og nynorsk er skriftspråk. I tale bruker de fleste dialekt, også i offentlige sammenhenger. Norge har ikke noe offisielt standardtalemål. I mange andre land går folk over til et felles standardspråk i offentlige sammenhenger, og dialekter har gjerne lavere status. Allerede rundt 1880 ble det bestemt at norske skolebarn skulle få bruke sitt eget talemål.",
+        "Dialektene deles vanligvis i fire grupper: østlandsk, vestlandsk, trøndersk og nordnorsk. Fjell, skog og store avstander gjorde at talen utviklet seg ulikt. Kjente skillemerker er tonegangen, r-lyden og tjukk l, som hører til på Østlandet og i Trøndelag. De fleste dialekter har også to tonelag, det vil si ulike melodier som skiller ord som «bønder» og «bønner».",
+        "Bokmål ble til ved at dansk ble fornorsket. Et vendepunkt var rettskrivingsreformen i 1907, som blant annet innførte «dyp» og «vite» for «dyb» og «vide». Hver grunnskole har enten bokmål eller nynorsk som hovedmål. Nynorsk står sterkest på Vestlandet, men andelen elever synker: fra 17,7 prosent i 1992 til 11,1 prosent i 2025. Samtidig blir dialektene likere, særlig innenfor hver region."
+      ],
+      "keyPoints": [
+        "Bokmål og nynorsk er skriftspråk, mens folk flest snakker dialekt.",
+        "Norge har ikke noe offisielt standardtalemål.",
+        "Dialektene deles gjerne i østlandsk, vestlandsk, trøndersk og nordnorsk.",
+        "Rettskrivingsreformen i 1907 skilte skriftspråket i Norge klart fra dansk.",
+        "Andelen elever med nynorsk synker, og dialektene blir likere innenfor hver region."
+      ],
+      "sources": [
+        {
+          "title": "dialekter i Noreg – Store norske leksikon",
+          "url": "https://snl.no/dialekter_i_Noreg"
+        },
+        {
+          "title": "dialekt – Store norske leksikon",
+          "url": "https://snl.no/dialekt"
+        },
+        {
+          "title": "standardtalemål – Store norske leksikon",
+          "url": "https://snl.no/standardtalem%C3%A5l"
+        },
+        {
+          "title": "endringar i norske dialektar – Store norske leksikon",
+          "url": "https://snl.no/endringar_i_norske_dialektar"
+        },
+        {
+          "title": "dialektendring – Store norske leksikon",
+          "url": "https://snl.no/dialektendring"
+        },
+        {
+          "title": "Rettskrivingsreforma av 1907 – Store norske leksikon",
+          "url": "https://snl.no/Rettskrivingsreforma_av_1907"
+        },
+        {
+          "title": "bokmål – Store norske leksikon",
+          "url": "https://snl.no/bokm%C3%A5l"
+        },
+        {
+          "title": "hovedmål – Store norske leksikon",
+          "url": "https://snl.no/hovedm%C3%A5l"
+        },
+        {
+          "title": "Kor mange har nynorsk som hovudmål i Noreg? – Statistisk sentralbyrå",
+          "url": "https://www.ssb.no/utdanning/grunnskoler/artikler/kor-mange-har-nynorsk-som-hovudmal-i-noreg"
+        }
+      ],
+      "cards": [
+        {
+          "id": "spr-skriftsprak-og-dialekter-skriftsprak",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er bokmål og nynorsk?",
+          "answer": "To måter å skrive norsk på",
+          "distractors": [
+            "To hovedgrupper av norske dialekter",
+            "Et talespråk og et skriftspråk",
+            "Et språk for byene og et for bygdene"
+          ],
+          "explain": "Derfor er det upresist å si at noen «snakker nynorsk». Ifølge Språkrådet er det svært få eller ingen som gjør det. En fra Voss og en fra Bodø kan skrive helt likt, men snakker hver sin dialekt.",
+          "hint": "Tenk på hva du velger når du skal levere en stil på skolen."
+        },
+        {
+          "id": "spr-skriftsprak-og-dialekter-uvanlig",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er uvanlig ved språkbruken i Norge sammenlignet med mange andre europeiske land?",
+          "answer": "Folk bruker dialekt også i offentlige sammenhenger",
+          "distractors": [
+            "Folk går over til et standardspråk på jobb",
+            "Barna lærer et felles talemål på skolen",
+            "Dialekt brukes bare hjemme og blant venner"
+          ],
+          "explain": "Slik har det ikke alltid vært. Fra 1700-tallet fantes et dannet talemål med dansk preg, og først fra omkring 1965 ble dialekt vanlig overalt. Forskere diskuterer om østlandsk tale nær bokmål i praksis er i ferd med å bli en ny standard.",
+          "hint": "Tenk på hvordan politikere fra ulike landsdeler snakker på Stortinget."
+        },
+        {
+          "id": "spr-skriftsprak-og-dialekter-fire-grupper",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvilke fire grupper deles de norske dialektene vanligvis i?",
+          "answer": "Østlandsk, vestlandsk, trøndersk og nordnorsk",
+          "distractors": [
+            "Østlandsk, vestlandsk, sørlandsk og nordnorsk",
+            "Østlandsk, vestlandsk, trøndersk og sørlandsk",
+            "Bymål, bygdemål, fjellmål og kystmål"
+          ],
+          "explain": "Sørlandet regnes altså ikke som en egen hovedgruppe. Tidligere var det vanlig med bare to: østnorsk, med Østlandet og Trøndelag, og vestnorsk, med Vestlandet og Nord-Norge.",
+          "hint": "Én landsdel med egen skjærgård får ikke sin egen gruppe."
+        },
+        {
+          "id": "spr-skriftsprak-og-dialekter-hvorfor-mange",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvorfor fikk Norge så mange ulike dialekter?",
+          "answer": "Fjell og store avstander skilte folk fra hverandre",
+          "distractors": [
+            "Hver landsdel hadde sitt eget skriftspråk",
+            "Folk innvandret fra ulike deler av Europa",
+            "Dansketidens embetsmenn delte inn landet"
+          ],
+          "explain": "Folk som møtes ofte, snakker likere. Derfor fulgte grensene ikke bare fjellene, men også gamle inndelinger for kirke og rettsvesen, der folk fra flere bygder kom sammen.",
+          "hint": "Tenk på hvem folk i en dal møtte og snakket med i hverdagen."
+        },
+        {
+          "id": "spr-skriftsprak-og-dialekter-tjukk-l",
+          "step": 2,
+          "type": "choice",
+          "prompt": "I hvilke landsdeler hører tjukk l hjemme?",
+          "answer": "Østlandet og Trøndelag",
+          "distractors": [
+            "Vestlandet og Sørlandet",
+            "Sørlandet og Finnmark",
+            "Vestlandet og Troms"
+          ],
+          "explain": "Lyden brukes i ord som «sol» og «dal», og også i ord som «gard» og «jord», som hadde rð på norrønt. I de samme landsdelene finnes kløyvd infinitiv, der verbene får ulik endelse, som i «å vera» og «å skrive».",
+          "hint": "Det er de samme landsdelene som i den gamle inndelingen ble kalt østnorske."
+        },
+        {
+          "id": "spr-skriftsprak-og-dialekter-tonelag",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hva skiller uttalen av «bønder» og «bønner» i de fleste norske dialekter?",
+          "answer": "Melodien i ordet",
+          "distractors": [
+            "Lengden på vokalen",
+            "Trykket på siste stavelse",
+            "Lyden i den første vokalen"
+          ],
+          "explain": "Norsk har to slike tonelag, som alene kan skille ett ord fra et annet. «Bønder» har det første tonelaget og «bønner» det andre. Tonelaget må ikke forveksles med tonegangen, som skiller østnorske dialekter fra vestnorske.",
+          "hint": "D-en i det ene ordet er stum, så lydene er de samme. Si ordene høyt etter hverandre."
+        },
+        {
+          "id": "spr-skriftsprak-og-dialekter-hovedmal",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles den av de to skriftformene som en elev har valgt å bruke til vanlig på skolen?",
+          "answer": "Hovedmål",
+          "accept": [
+            "Hovedmålet",
+            "Hovudmål"
+          ],
+          "explain": "Kommunen bestemmer hvilken form skolen skal bruke, ofte etter en rådgivende avstemning blant dem som bor der. Fra 8. trinn kan elevene velge selv. Den andre formen kalles sidemål.",
+          "hint": "Kommunen velger for skolen, men på ungdomsskolen kan eleven bytte."
+        },
+        {
+          "id": "spr-skriftsprak-og-dialekter-nynorsk-sterkest",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hvor står nynorsk sterkest i dag?",
+          "answer": "På Vestlandet",
+          "distractors": [
+            "I Nord-Norge",
+            "I Trøndelag",
+            "I Oslofjord-området"
+          ],
+          "explain": "I Vestland og Møre og Romsdal har over 45 prosent av grunnskoleelevene nynorsk som hovedmål. I Oslo, Trøndelag og Nord-Norge har over 98 prosent bokmål.",
+          "hint": "Ivar Aasen kom fra denne landsdelen."
+        },
+        {
+          "id": "spr-skriftsprak-og-dialekter-reform-1907",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Hvorfor var rettskrivingsreformen i 1907 et vendepunkt?",
+          "answer": "Den skilte skriftspråket klart fra dansk",
+          "distractors": [
+            "Den slo sammen bokmål og nynorsk",
+            "Den gjorde nynorsk til eneste skolespråk",
+            "Den hentet inn igjen norrøn bøyning"
+          ],
+          "explain": "Skolebarn hadde lest «dyb» og sagt «dyp». Nå ble skriften lagt nærmere uttalen, med harde konsonanter som p, t og k og flertall som «hester». Knud Knudsen hadde kjempet for dette i flere tiår, men levde ikke lenge nok til å oppleve det.",
+          "hint": "Tenk på hvordan vi skrev «dyp», «vite» og «sak» før reformen."
+        },
+        {
+          "id": "spr-skriftsprak-og-dialekter-skarre-r",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Hvordan spredte skarre-r-en seg trolig til Norge?",
+          "answer": "Fra by til by gjennom Europa, med start i Paris",
+          "distractors": [
+            "Fra dal til dal gjennom Sverige, med start i Uppsala",
+            "Fra gård til gård langs kysten, med start i Finnmark",
+            "Fra havn til havn med vikingene, med start i Dublin"
+          ],
+          "explain": "Den nådde Bergen og Kristiansand omkring 1800 og brer seg fortsatt på Sør- og Vestlandet. Språktrekk hopper ofte mellom byer først og sprer seg så til bygdene rundt.",
+          "hint": "Tenk på en storby der r-en uttales langt bak i munnen."
+        },
+        {
+          "id": "spr-skriftsprak-og-dialekter-likere",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvorfor norske dialekter blir likere i dag.",
+          "answer": "Folk flytter mer enn før, og mange bor i byer og tettsteder der ulike dialekter møtes. Barn er mye i barnehage og skole, og medier gir kontakt med andre talemål. Da forsvinner særlig trekk som bare finnes på små steder.",
+          "checklist": [
+            "Folk flytter og bor tettere sammen",
+            "Barnehage, skole og medier påvirker språket",
+            "Særpregede lokale trekk forsvinner først"
+          ],
+          "explain": "Dativ, som i «på væga», er et eksempel på et gammelt trekk som blir borte. Samtidig kommer noe nytt til: Mange unge skiller ikke lenger mellom kj- og sj-lyden i «kjenne» og «skjenne».",
+          "hint": "Tenk på hvem barn og unge snakker med i løpet av en dag."
+        },
+        {
+          "id": "spr-skriftsprak-og-dialekter-nynorsk-andel",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hvordan har andelen grunnskoleelever med nynorsk som hovedmål utviklet seg fra 1992 til 2025?",
+          "answer": "Den har falt fra knapt 18 til 11 prosent",
+          "distractors": [
+            "Den har steget fra 11 til knapt 18 prosent",
+            "Den har ligget stabilt på rundt 18 prosent",
+            "Den har falt fra 40 til rundt 30 prosent"
+          ],
+          "explain": "I tall var det 68 842 elever i 2025. Få bytter målform på ungdomsskolen, så hovedmålet følger stort sett skolen. Mellom 1970 og 2024 ble det holdt 336 lokale folkeavstemninger om skolens målform.",
+          "hint": "Tenk på om nynorsk er på vei opp eller ned, og på hvor stor del av landet som skriver bokmål."
+        },
+        {
+          "id": "spr-skriftsprak-og-dialekter-kloyvd-infinitiv",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Tradisjonelt østlandsk har «å vera», men «å skrive». Hva kalles dette trekket?",
+          "answer": "Kløyvd infinitiv",
+          "distractors": [
+            "Vokalharmoni",
+            "Dobbel bestemming",
+            "Diftongforenkling"
+          ],
+          "explain": "Endelsen avhenger av hvor lang ordets rot var på norrønt, og derfor er mønsteret nedarvet og ikke tilfeldig. På Vestlandet har alle infinitiver samme endelse, enten -a eller -e.",
+          "hint": "Det følger av jamvektsloven, som virker på Østlandet og i Trøndelag."
+        }
+      ]
+    },
+    {
+      "id": "spr-samisk-og-truede-sprak",
+      "title": "Samiske språk og språk som dør",
+      "tier": 2,
+      "prerequisites": [
+        "nh-samisk-historie",
+        "spr-sprakfamilier"
+      ],
+      "summary": "Samisk er flere språk, Norge har egne minoritetsspråk, og halvparten av verdens språk kan forsvinne.",
+      "lesson": [
+        "Samisk er ikke ett språk, men en gruppe på omkring ti språk i den uralske familien. De strekker seg fra sørsamisk i Trøndelag til kildinsamisk på Kolahalvøya. Nabospråk ligner på hverandre, men de som ligger langt fra hverandre, er ikke gjensidig forståelige. I Norge brukes mest nordsamisk, lulesamisk og sørsamisk. Rundt 90 prosent av dem som snakker samisk, snakker nordsamisk.",
+        "Kvensk, romani og romanes er nasjonale minoritetsspråk i Norge. Kvensk er nært beslektet med finsk og ble anerkjent som et eget språk i 2005. Romani er språket til romanifolket, også kalt taterne eller de reisende. Romanes er språket til rom. Begge har opphav i India.",
+        "Rundt halvparten av verdens omkring 7000 språk kan forsvinne. Et språk regnes som dødt når ingen lenger har det som morsmål. Vanligvis skjer det langsomt: Folk går over til et større språk, frivillig eller under press, og barna lærer ikke lenger det gamle. Men et språk kan også få nytt liv. Hebraisk ble dagligspråk igjen rundt 1900, etter å ha levd mest i religion og lærdom."
+      ],
+      "keyPoints": [
+        "Samisk er en gruppe på omkring ti språk, og nordsamisk er klart størst.",
+        "Kvensk, romani og romanes er nasjonale minoritetsspråk i Norge.",
+        "Et språk er dødt når ingen lenger har det som morsmål.",
+        "Språk dør oftest fordi folk går over til et større språk.",
+        "Språk kan få nytt liv, slik som hebraisk rundt 1900."
+      ],
+      "sources": [
+        {
+          "title": "samisk – Store norske leksikon",
+          "url": "https://snl.no/samisk"
+        },
+        {
+          "title": "samiske alfabet – Store norske leksikon",
+          "url": "https://snl.no/samiske_alfabet"
+        },
+        {
+          "title": "Fakta om samiske språk – regjeringen.no",
+          "url": "https://www.regjeringen.no/no/tema/urfolk-og-minoriteter/samepolitikk/samiske-sprak/fakta-om-samiske-sprak/id633131/"
+        },
+        {
+          "title": "språk i Norge – Store norske leksikon",
+          "url": "https://snl.no/spr%C3%A5k_i_Norge"
+        },
+        {
+          "title": "fornorsking – Store norske leksikon",
+          "url": "https://snl.no/fornorsking"
+        },
+        {
+          "title": "pitesamisk – Store norske leksikon",
+          "url": "https://snl.no/pitesamisk"
+        },
+        {
+          "title": "kvensk – Store norske leksikon",
+          "url": "https://snl.no/kvensk"
+        },
+        {
+          "title": "romani (språk) – Store norske leksikon",
+          "url": "https://snl.no/romani_-_spr%C3%A5k"
+        },
+        {
+          "title": "romanes (språk) – Store norske leksikon",
+          "url": "https://snl.no/romanes_-_spr%C3%A5k"
+        },
+        {
+          "title": "truede språk – Store norske leksikon",
+          "url": "https://snl.no/truede_spr%C3%A5k"
+        },
+        {
+          "title": "språkdød – Store norske leksikon",
+          "url": "https://snl.no/spr%C3%A5kd%C3%B8d"
+        },
+        {
+          "title": "hebraisk – Store norske leksikon",
+          "url": "https://snl.no/hebraisk"
+        }
+      ],
+      "cards": [
+        {
+          "id": "spr-samisk-og-truede-sprak-flere-sprak",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Er samisk ett språk?",
+          "answer": "Nei, det er en gruppe på omkring ti språk",
+          "distractors": [
+            "Ja, det er ett språk med ti dialekter",
+            "Ja, men det skrives på to ulike måter",
+            "Nei, det er to språk, ett i nord og ett i sør"
+          ],
+          "explain": "Grensene mellom språkene går på tvers av riksgrensene. De ligger som i en kjede, der naboer forstår hverandre, men ikke de som bor i hver sin ende. Kildinsamisk i Russland skrives med kyrilliske bokstaver, de andre med latinske.",
+          "hint": "En fra Røros og en fra Kolahalvøya kan ikke uten videre snakke samisk sammen."
+        },
+        {
+          "id": "spr-samisk-og-truede-sprak-storst",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvilket samisk språk har klart flest brukere?",
+          "answer": "Nordsamisk",
+          "distractors": [
+            "Lulesamisk",
+            "Sørsamisk",
+            "Kildinsamisk"
+          ],
+          "explain": "UNESCO regner likevel også dette språket som truet, og lulesamisk og sørsamisk som alvorlig truet. For pitesamisk, umesamisk og skoltesamisk arbeider folk med å få språkene i bruk igjen. Det kalles revitalisering.",
+          "hint": "Språket dominerer i Kautokeino og Karasjok."
+        },
+        {
+          "id": "spr-samisk-og-truede-sprak-dodt",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Når regnes et språk som dødt?",
+          "answer": "Når ingen lenger har det som morsmål",
+          "distractors": [
+            "Når ingen lenger skriver bøker på det",
+            "Når det ikke lenger blir brukt på skolen",
+            "Når det har færre enn tusen brukere"
+          ],
+          "explain": "Grensen nås sjelden brått. Over 470 språk i verden har færre enn 100 morsmålsbrukere. Lærer ikke barna språket, kan det i teorien være borte på én generasjon.",
+          "hint": "Tenk på hvem som må snakke et språk for at det skal gå videre."
+        },
+        {
+          "id": "spr-samisk-og-truede-sprak-arsak",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er den vanligste grunnen til at språk dør ut?",
+          "answer": "Folk går over til et større språk",
+          "distractors": [
+            "Alle som snakker det, dør i en epidemi",
+            "Språket blir for vanskelig for barna",
+            "Myndighetene avskaffer skriftspråket"
+          ],
+          "explain": "Epidemier, sult og folkemord har også utslettet språk, men det er unntak. Oftest gir det store språket adgang til skole og arbeid, og foreldre velger det for barna sine. Andre ganger blir de presset til det.",
+          "hint": "Tenk på hvilket språk som gir jobb og utdanning."
+        },
+        {
+          "id": "spr-samisk-og-truede-sprak-kvensk",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilket språk i Nord-Norge er nært beslektet med finsk og ble anerkjent som eget språk i 2005?",
+          "answer": "Kvensk",
+          "accept": [
+            "Kvænsk",
+            "Kainun kieli",
+            "Kvensk språk"
+          ],
+          "explain": "Det kom med innvandrere fra Tornedalen, særlig på 1700- og 1800-tallet. Språket har mange norske lånord som finner ikke forstår. Bil heter «piili», mens det heter «auto» på finsk.",
+          "hint": "Folkegruppen som snakker det, har vært nasjonal minoritet siden 1998."
+        },
+        {
+          "id": "spr-samisk-og-truede-sprak-romani-opphav",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hvor har minoritetsspråkene romani og romanes sitt opphav?",
+          "answer": "I India",
+          "distractors": [
+            "I Egypt",
+            "I Romania",
+            "I Finland"
+          ],
+          "explain": "Ordforrådet viser veien folket har vandret: en indisk kjerne og lag av persiske og greske lånord på vei mot Europa. Språkene er indoeuropeiske og dermed i fjern slekt med norsk.",
+          "hint": "Språkene er i slekt med hindi."
+        },
+        {
+          "id": "spr-samisk-og-truede-sprak-hebraisk",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hvilket språk ble dagligspråk igjen rundt 1900, etter å ha levd mest i religion og lærdom?",
+          "answer": "Hebraisk",
+          "accept": [
+            "Hebraisk språk",
+            "Moderne hebraisk",
+            "Ivrit"
+          ],
+          "explain": "Eliezer Ben-Yehuda har fått mye av æren, men han var ikke alene, og språket var aldri helt ute av bruk. Det var likevel uvanlig at et språk nesten ingen hadde som morsmål, ble hverdagsspråk for millioner.",
+          "hint": "Det skrives fra høyre mot venstre med 22 bokstaver."
+        },
+        {
+          "id": "spr-samisk-og-truede-sprak-revitalisering",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hva vil det si å revitalisere et språk?",
+          "answer": "Å få det i bruk igjen blant folk",
+          "distractors": [
+            "Å ta opptak av de siste som kan det",
+            "Å gi ut ordbøker for språkforskere",
+            "Å oversette det til et større språk"
+          ],
+          "explain": "Opptak og ordbøker hjelper, men avgjørende er at noen snakker språket. Pitesamisk fikk godkjent rettskriving i 2019, men brukes fortsatt av bare rundt 30 mennesker, de fleste i Sverige.",
+          "hint": "Ordet kommer av latin «vita», som betyr liv."
+        },
+        {
+          "id": "spr-samisk-og-truede-sprak-kvensk-status",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Kvensk og finsk ligner mye på hverandre. Hvorfor regnes kvensk likevel som et eget språk?",
+          "answer": "Det har utviklet seg for seg selv i Norge",
+          "distractors": [
+            "Det skrives med et annet alfabet enn finsk",
+            "Det er i slekt med samisk og ikke med finsk",
+            "Det er langt eldre enn det finske språket"
+          ],
+          "explain": "Regjeringen avgjorde saken i 2005 etter en utredning. Blant argumentene var at kvener og finner kan ha problemer med å forstå hverandre, særlig når de snakker om det moderne samfunnet. Grensen mellom språk og dialekt er altså også politisk.",
+          "hint": "Tenk på hva som skjer når to grupper lever atskilt i flere generasjoner."
+        },
+        {
+          "id": "spr-samisk-og-truede-sprak-minoriteter",
+          "step": 3,
+          "type": "match",
+          "prompt": "Koble språket med folket som bruker det.",
+          "pairs": [
+            {
+              "left": "Kvensk",
+              "right": "Etterkommere av innvandrere fra Tornedalen"
+            },
+            {
+              "left": "Romani",
+              "right": "Taterne, også kalt de reisende"
+            },
+            {
+              "left": "Romanes",
+              "right": "Rom"
+            },
+            {
+              "left": "Norsk tegnspråk",
+              "right": "Døve i Norge"
+            }
+          ],
+          "explain": "Romani og romanes blir ofte forvekslet. De er i slekt, men så ulike at de som snakker dem, må bruke et annet språk når de skal føre en samtale. Romani kom til Norden rundt 1500, romanes til Norge på 1800-tallet.",
+          "hint": "Tornedalen ligger på grensen mellom Sverige og Finland."
+        },
+        {
+          "id": "spr-samisk-og-truede-sprak-fornorsking",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvordan fornorskingen gjorde de samiske språkene truet.",
+          "answer": "Staten gjorde norsk til undervisningsspråk og forsøkte å fjerne samisk fra skolen. Barna lærte at språket deres hadde lav status, og mange bodde på internat borte fra familien. Når færre brukte samisk med neste generasjon, forsvant språket fra store områder.",
+          "checklist": [
+            "Norsk ble undervisningsspråk",
+            "Samisk fikk lav status, og barn ble skilt fra språkmiljøet",
+            "Færre barn lærte språket videre"
+          ],
+          "explain": "Politikken varte fra rundt 1850 til 1960-tallet. Siden har nordsamisk fått en sterkere stilling med egne medier, litteratur og skolefag, mens lulesamisk og sørsamisk har kommet kortere.",
+          "hint": "Tenk på skolen, på internatene og på hva som skjer når barn ikke lærer språket."
+        },
+        {
+          "id": "spr-samisk-og-truede-sprak-halvparten",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Omtrent hvor stor del av verdens språk regner forskere med kan forsvinne?",
+          "answer": "Omtrent halvparten",
+          "distractors": [
+            "Omtrent en tiendedel",
+            "Omtrent en firedel",
+            "Nesten alle"
+          ],
+          "explain": "Anslagene er usikre. Språkdatabasen Ethnologue regnet i 2020 med at rundt 1500 av drøyt 7000 språk var i ferd med å dø ut, og at rundt 1000 andre var truet. Vel 3900 språk har færre enn 10 000 brukere.",
+          "hint": "De fleste av verdens språk har svært få brukere."
+        },
+        {
+          "id": "spr-samisk-og-truede-sprak-kildin",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hvilket alfabet skrives kildinsamisk med?",
+          "answer": "Det kyrilliske",
+          "distractors": [
+            "Det latinske",
+            "Det greske",
+            "Det arabiske"
+          ],
+          "explain": "Det er det største samiske språket i Russland, men har bare rundt 700 brukere. De samiske språkene i Norden bruker latinske bokstaver med noen tillegg, som á, č og ŋ i nordsamisk.",
+          "hint": "Språket brukes på Kolahalvøya i Russland."
+        }
+      ]
+    },
+    {
+      "id": "spr-endring-og-verdenssprak",
+      "title": "Språk i endring og verdensspråk",
+      "tier": 2,
+      "prerequisites": [
+        "spr-sprakfamilier"
+      ],
+      "summary": "Språk endrer seg, låner av hverandre og brer seg med makt, og derfor er engelsk verdensspråk i dag.",
+      "lesson": [
+        "Alle levende språk endrer seg: lyder, ord, bøyning og betydning. Det er normalt og ikke et tegn på forfall. Skriften endrer seg langsommere, og derfor er det stor avstand mellom skrift og uttale på engelsk. Også betydninger skifter. Norrønt «verpa» betydde å kaste, men i dag betyr «verpe» bare å legge egg.",
+        "Språk låner av hverandre når folk møtes. Ord følger gjerne med nye ting eller med et språk som har høy status. Der folk uten felles språk måtte handle eller arbeide sammen, oppsto forenklede hjelpespråk, såkalte pidginspråk. Når et slikt språk blir bygd ut og får morsmålsbrukere, kalles det et kreolspråk.",
+        "Et språk som brukes mellom folk med ulike morsmål, kalles et lingua franca. I middelalderens Europa hadde latin denne rollen. Senere var fransk lenge diplomatiets språk. I dag er det engelsk, først og fremst på grunn av det britiske imperiet og USAs makt. Rundt 1,5 milliarder mennesker bruker engelsk, men bare rundt 380 millioner har det som morsmål."
+      ],
+      "keyPoints": [
+        "Alle levende språk endrer seg hele tiden, mens skriften henger etter.",
+        "Språk låner ord når folk møtes, og særlig fra språk med høy status.",
+        "Pidginspråk er forenklede hjelpespråk, og de kan utvikle seg til kreolspråk med morsmålsbrukere.",
+        "Et lingua franca brukes mellom folk som ikke har felles morsmål.",
+        "Engelsk ble verdensspråk på grunn av det britiske imperiet og USAs makt."
+      ],
+      "sources": [
+        {
+          "title": "språk – Store norske leksikon",
+          "url": "https://snl.no/spr%C3%A5k"
+        },
+        {
+          "title": "engelsk – Store norske leksikon",
+          "url": "https://snl.no/engelsk"
+        },
+        {
+          "title": "latin – Store norske leksikon",
+          "url": "https://snl.no/latin"
+        },
+        {
+          "title": "lånord – Store norske leksikon",
+          "url": "https://snl.no/l%C3%A5nord"
+        },
+        {
+          "title": "norrønt – Store norske leksikon",
+          "url": "https://snl.no/norr%C3%B8nt"
+        },
+        {
+          "title": "middelnedertysk – Store norske leksikon",
+          "url": "https://snl.no/middelnedertysk"
+        },
+        {
+          "title": "betydningsendring – Store norske leksikon",
+          "url": "https://snl.no/betydningsendring"
+        },
+        {
+          "title": "pidgin – Store norske leksikon",
+          "url": "https://snl.no/pidgin"
+        },
+        {
+          "title": "kreolspråk – Store norske leksikon",
+          "url": "https://snl.no/kreolspr%C3%A5k"
+        },
+        {
+          "title": "russenorsk – Store norske leksikon",
+          "url": "https://snl.no/russenorsk"
+        },
+        {
+          "title": "lingua franca – Store norske leksikon",
+          "url": "https://snl.no/lingua_franca"
+        },
+        {
+          "title": "hjelpespråk – Store norske leksikon",
+          "url": "https://snl.no/hjelpespr%C3%A5k"
+        },
+        {
+          "title": "verdensspråk – Store norske leksikon",
+          "url": "https://snl.no/verdensspr%C3%A5k"
+        },
+        {
+          "title": "esperanto – Store norske leksikon",
+          "url": "https://snl.no/esperanto"
+        },
+        {
+          "title": "truede språk – Store norske leksikon",
+          "url": "https://snl.no/truede_spr%C3%A5k"
+        },
+        {
+          "title": "islandsk – Store norske leksikon",
+          "url": "https://snl.no/islandsk"
+        },
+        {
+          "title": "Rettskrivingsreforma av 1907 – Store norske leksikon",
+          "url": "https://snl.no/Rettskrivingsreforma_av_1907"
+        }
+      ],
+      "cards": [
+        {
+          "id": "spr-endring-og-verdenssprak-endring",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er felles for alle levende språk?",
+          "answer": "De endrer seg hele tiden",
+          "distractors": [
+            "De blir enklere for hver generasjon",
+            "De får stadig flere bøyningsformer",
+            "De har én riktig og opprinnelig form"
+          ],
+          "explain": "Vi merker det sjelden mens det skjer. I norsk er kj- og sj-lyden i ferd med å falle sammen hos mange unge. Språk kan også miste bøyning, slik engelsk har gjort, og få nye ord for nye ting.",
+          "hint": "Sammenlign en norrøn saga med en avis i dag."
+        },
+        {
+          "id": "spr-endring-og-verdenssprak-engelsk-makt",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva er hovedgrunnen til at engelsk er blitt verdensspråk?",
+          "answer": "Det britiske imperiet og USAs makt",
+          "distractors": [
+            "Den enkle grammatikken i engelsk",
+            "Et vedtak i FN etter andre verdenskrig",
+            "At flest har engelsk som morsmål"
+          ],
+          "explain": "Flere har mandarin og spansk som morsmål. Det spesielle ved engelsk er alle som har lært det som andrespråk. Under andre verdenskrig foreslo en kommisjon å gjøre det til offisielt verdensspråk, men det ble det ikke noe av.",
+          "hint": "Tenk på hvem som hadde kolonier og hvem som var supermakt."
+        },
+        {
+          "id": "spr-endring-og-verdenssprak-latin-middelalder",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hvilket språk var fellesspråk for lærde i Europa i middelalderen?",
+          "answer": "Latin",
+          "distractors": [
+            "Fransk",
+            "Gresk",
+            "Engelsk"
+          ],
+          "explain": "Det var det dominerende skriftspråket i Europa langt inn i nyere tid, lenge etter at talen var blitt til fransk, spansk og italiensk. Vitenskapen henter fortsatt mange faguttrykk derfra og fra gresk.",
+          "hint": "Kirken brukte det i gudstjenester over hele Vest-Europa."
+        },
+        {
+          "id": "spr-endring-og-verdenssprak-lan",
+          "step": 1,
+          "type": "choice",
+          "prompt": "Hva fører ofte til at et språk låner ord fra et annet?",
+          "answer": "Nye ting og språk med høy status",
+          "distractors": [
+            "Mangel på lyder i det egne språket",
+            "At språkene er i nær slekt med hverandre",
+            "At myndighetene vedtar nye ord"
+          ],
+          "explain": "Noen språk stritter imot. På islandsk lages det helst egne ord, som «farsími», «reisetråd», for mobiltelefon. Slik motstand mot lånord kalles purisme.",
+          "hint": "Tenk på hvordan ord som «pizza» og «server» kom inn i norsk."
+        },
+        {
+          "id": "spr-endring-og-verdenssprak-lingua-franca",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles et språk som brukes mellom folk som ikke har samme morsmål?",
+          "answer": "Lingua franca",
+          "accept": [
+            "Lingua-franca",
+            "Linguafranca",
+            "Hjelpespråk",
+            "Fellesspråk"
+          ],
+          "explain": "Navnet betyr «frankisk språk» og ble først brukt om et blandingsspråk blant handelsfolk rundt Middelhavet. Araberne kalte alle vesteuropeere for frankere. I Øst-Afrika har swahili en slik rolle i dag, og kunstspråket esperanto ble laget for å få det.",
+          "hint": "Uttrykket er italiensk og kommer fra handelen rundt Middelhavet."
+        },
+        {
+          "id": "spr-endring-og-verdenssprak-pidgin",
+          "step": 2,
+          "type": "text",
+          "prompt": "Hva kalles et forenklet språk som oppstår når folk uten felles språk må handle eller arbeide sammen?",
+          "answer": "Pidgin",
+          "accept": [
+            "Pidginspråk",
+            "Pidgin-språk",
+            "Et pidginspråk"
+          ],
+          "explain": "Norge har hatt sitt eget: russenorsk, som ble brukt i pomorhandelen mellom russere og nordmenn i Nord-Norge fram til første verdenskrig. De som brukte det, trodde ofte at de snakket den andres språk.",
+          "hint": "Russenorsk i pomorhandelen er et norsk eksempel."
+        },
+        {
+          "id": "spr-endring-og-verdenssprak-kreol",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Hva skiller et kreolspråk fra et pidginspråk?",
+          "answer": "Det er morsmål for en gruppe mennesker",
+          "distractors": [
+            "Det brukes bare i handel mellom to folk",
+            "Det har bare ord fra ett eneste språk",
+            "Det finnes bare i skrift og ikke i tale"
+          ],
+          "explain": "Haitisk kreol har ord fra fransk, men sin egen grammatikk, og er offisielt språk i Haiti sammen med fransk. Hvordan slike språk blir til, er omstridt: Noen mener at barn skaper grammatikken på én generasjon, andre at det skjer gradvis.",
+          "hint": "Tenk på hva som skjer når barn vokser opp med språket."
+        },
+        {
+          "id": "spr-endring-og-verdenssprak-verpe",
+          "step": 2,
+          "type": "choice",
+          "prompt": "Norrønt «verpa» betydde å kaste. Hva slags endring har skjedd når «verpe» i dag betyr å legge egg?",
+          "answer": "Ordet har fått en smalere betydning",
+          "distractors": [
+            "Ordet har fått en videre betydning",
+            "Ordet er lånt inn på nytt fra tysk",
+            "Ordet har bare fått ny skrivemåte"
+          ],
+          "explain": "Det motsatte skjer også. Det franske «arriver» betydde opprinnelig å komme til land med båt, men brukes nå om å ankomme på alle måter. Betydningen kan altså både trekke seg sammen og vide seg ut.",
+          "hint": "Tenk på om ordet kan brukes i flere eller færre sammenhenger enn før."
+        },
+        {
+          "id": "spr-endring-og-verdenssprak-lanord-perioder",
+          "step": 3,
+          "type": "match",
+          "prompt": "Koble perioden med språket norsk særlig lånte ord fra.",
+          "pairs": [
+            {
+              "left": "Kristningen",
+              "right": "Latin og gresk"
+            },
+            {
+              "left": "Hansatiden",
+              "right": "Nedertysk"
+            },
+            {
+              "left": "1700-tallet",
+              "right": "Fransk"
+            },
+            {
+              "left": "Vår tid",
+              "right": "Engelsk"
+            }
+          ],
+          "explain": "Lånordene er spor etter hvem nordmenn har hatt kontakt med og sett opp til. «Biskop» og «alter» kom med kirken, «handel» og «toll» med kjøpmennene.",
+          "hint": "Biskop og alter er lånord som kom med en ny religion."
+        },
+        {
+          "id": "spr-endring-og-verdenssprak-engelsk-skrift",
+          "step": 3,
+          "type": "choice",
+          "prompt": "Hvorfor er det så stor avstand mellom skrift og uttale på engelsk?",
+          "answer": "Uttalen endret seg, men skrivemåten ble stående",
+          "distractors": [
+            "Skriften ble laget for å gjengi fransk uttale",
+            "Språket fikk aldri noen fast skrivemåte",
+            "Skriften følger uttalen i USA, ikke i England"
+          ],
+          "explain": "Fra seinmiddelalderen skjedde det en stor endring i vokalene, mens en skriftstandard basert på språket i London festet seg. I Norge har rettskrivingsreformer flere ganger flyttet skriften nærmere talen.",
+          "hint": "Tenk på hva som endrer seg raskest i et språk: det vi sier eller det vi skriver."
+        },
+        {
+          "id": "spr-endring-og-verdenssprak-makt",
+          "step": 3,
+          "type": "explain",
+          "prompt": "Forklar hvorfor store språk ofte brer seg på bekostning av små.",
+          "answer": "Et språk brer seg når de som bruker det, har politisk, økonomisk eller kulturell makt. Det gir adgang til utdanning, arbeid og handel, og derfor velger mange å bruke det. Noen ganger blir folk også tvunget til å gi opp sitt eget språk.",
+          "checklist": [
+            "Språk følger politisk og økonomisk makt",
+            "Det store språket gir utdanning og arbeid",
+            "Språkskifte kan være valg eller tvang"
+          ],
+          "explain": "Latin fortrengte de fleste andre språk vest i Romerriket, særlig fordi det hadde høy status. Fornorskingen av samene er et eksempel på tvang. I begge tilfeller er det avgjørende om barna lærer det gamle språket.",
+          "hint": "Tenk på hva folk får igjen for å lære det store språket, og på om de har noe valg."
+        },
+        {
+          "id": "spr-endring-og-verdenssprak-esperanto",
+          "step": 4,
+          "type": "text",
+          "prompt": "Hva heter kunstspråket som den polske legen Zamenhof la fram i 1887?",
+          "answer": "Esperanto",
+          "accept": [
+            "Esperanto-språket"
+          ],
+          "explain": "Han håpet at et lett og nøytralt fellesspråk kunne fremme fred. Språket har aldri vært offisielt i noe land, men det er det eneste kunstspråket som har fått en viss utbredelse. Trolig har over tusen mennesker det som morsmål.",
+          "hint": "Alle substantiver i dette språket ender på -o."
+        },
+        {
+          "id": "spr-endring-og-verdenssprak-morsmal",
+          "step": 4,
+          "type": "choice",
+          "prompt": "Hvilket språk har flest morsmålsbrukere i verden?",
+          "answer": "Mandarin",
+          "distractors": [
+            "Engelsk",
+            "Spansk",
+            "Hindi"
+          ],
+          "explain": "Rundt 940 millioner har det som morsmål. Deretter følger spansk med rundt 485 millioner og engelsk med rundt 380 millioner. Regner vi med alle som kan språket, er engelsk størst.",
+          "hint": "De fleste brukerne bor i ett og samme land."
+        }
+      ]
+    }
+  ]
+}
