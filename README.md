@@ -43,6 +43,8 @@ Ikke kontrollert: tellingen av spørsmål man hopper over, etter at den ble rett
 
 **Prøv dette på telefonen:** lås skjermen mens noe leses, og se om stemmen fortsetter. Slå på lydløs. Lytt etter navn og ord som høres feil ut, og send dem som tilbakemelding.
 
+Publisert 22. desember 2026: app 1.21.0, utgivelse `c32e418e2a2f`, kunnskapspakke 2.4.2, via Wrangler fra `main` (`dd1c00d`), som alt var sendt til GitHub. `/version.json` viser den nye utgivelsen, `/` svarer med sikkerhetshodene, og `/api/*` som ikke finnes, svarer 404. Den installerte hjemmeskjermappen for den publiserte adressen i iPhone 17 Pro-simulatoren viste «En ny utgave er klar» og oppdaterte seg fra 1.20.0. Der ble en artikkel lest opp med markert setning, Samlingen, Spill og Quiz-off åpnet, og dagens kapittel påbegynt; svaret sto på skjermen etter at appen var lukket helt og åpnet igjen. To skriptede spillere spilte et helt spill mot rommet for quiz-off på Cloudflare (`scripts/quizoff-smoke.mjs`).
+
 ## 1.20.0: Dagens gåte
 
 Én gåte om dagen, den samme for alle. Et svar er skjult, og seks ledetråder kommer én om gangen, fra vag til tydelig. Den tar to–tre minutter og er laget for å snakke om etterpå.
