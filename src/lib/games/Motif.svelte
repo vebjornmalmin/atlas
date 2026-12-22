@@ -10,6 +10,9 @@
   {:else if name === 'globe'}
     <rect class="s" width="96" height="96" rx="14" /><circle class="w" cx="48" cy="50" r="34" /><path class="l" d="M30 24c8-4 18-5 24-3l4 7-7 5 2 7-9 3-4 8-9-2-9 3c0-11 3-20 8-28Zm26 26 12-5 11 4c0 12-5 21-13 27l-6-6 1-9-7-4Zm-32 8 9 3 6 9-3 9c-8-4-14-12-16-19Z" />
     <path class="g" d="M14 50h68M48 16c-22 20-22 48 0 68 22-20 22-48 0-68Z" /><path class="e" d="M42 13a13 13 0 0 1 26 0c0 9-13 21-13 21S42 22 42 13Z" /><path class="p" d="M49 9.5c2.4-1 4.200-.8 6 .4 1.800-1.200 3.600-1.400 6-.4v7.500c-2.400-.9-4.200-.7-6 .5-1.800-1.200-3.600-1.400-6-.5Z" />
+  {:else if name === 'stones'}
+    <rect class="wood" width="96" height="96" rx="14" /><path class="grid" d="M14 0V96M37 0V96M60 0V96M83 0V96M0 14H96M0 37H96M0 60H96M0 83H96" />
+    <g class="ink"><circle cx="37" cy="37" r="10.5" /><circle cx="60" cy="60" r="10.5" /><circle cx="37" cy="60" r="10.5" /><circle cx="83" cy="37" r="10.5" /></g><g class="chalk"><circle cx="60" cy="37" r="10.5" /><circle cx="60" cy="14" r="10.5" /><circle cx="37" cy="83" r="10.5" /></g>
   {/if}
 </svg>
 
@@ -21,6 +24,8 @@
   :global([data-look="boring"]) .motif :is(.s,.w){fill:var(--surface-2)}
   :global([data-look="boring"]) .motif .l{fill:var(--line)}
   :global([data-look="boring"]) .motif .g{stroke:var(--line-strong)}
+  .wood{fill:light-dark(#f2c572,#8a6636)}.grid{fill:none;stroke:light-dark(#6b4f28,#2c1f0e);stroke-width:1.6}.ink{fill:#1d1a22}.chalk{fill:#fbf8f0;stroke:light-dark(#6f6450,#2a241c);stroke-width:1.4}
+  :global([data-look="boring"]) .motif .wood{fill:var(--surface-2)}
   :global([data-look="boring"]) .motif :is(.a,.b){fill:var(--surface-2)}
   :global([data-look="boring"]) .motif :is(.c,.e){fill:var(--line-strong)}
   :global([data-look="boring"]) .motif .d{stroke:var(--line-strong)}

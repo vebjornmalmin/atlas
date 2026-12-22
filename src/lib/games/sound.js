@@ -9,5 +9,7 @@ export const createGameSounds = options => createPlayer(({tone, hiss}) => ({
   find() { hiss({length: .12, gain: .12, from: 1500, to: 3200}); [659.25, 880].forEach((note, i) => tone(note, {delay: .05 + i * .09, length: .6, gain: .1})); },
   guardian() { tone(98, {length: 1.4, gain: .26, type: 'triangle'}); tone(146.8, {delay: .05, length: 1.1, gain: .1}); },
   arrive() { [392, 493.88, 587.33, 783.99].forEach((note, i) => tone(note, {delay: i * .13, length: 1.1, gain: .12})); },
+  stone() { hiss({length: .035, gain: .34, from: 2300, to: 1500, q: 1.4}); tone(310, {length: .07, gain: .2, type: 'triangle', to: 190}); },
+  capture() { hiss({length: .035, gain: .3, from: 2300, to: 1500, q: 1.4}); for (const delay of [.07, .12, .18]) { hiss({delay, length: .03, gain: .2, from: 2900, to: 2100, q: 2}); tone(420, {delay, length: .05, gain: .08, type: 'triangle', to: 300}); } },
   end() { [392, 329.63].forEach((note, i) => tone(note, {delay: i * .2, length: .9, gain: .11})); }
 }), options);

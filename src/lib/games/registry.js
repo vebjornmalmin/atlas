@@ -23,6 +23,15 @@ export const GAMES = [
     minutes: '10–20 minutter',
     load: () => import('../erobringen/Erobringen.svelte'),
     resume: run => typeof run?.resume === 'string' && run.resume ? run.resume : 'Du er midt i et spill'
+  },
+  {
+    id: 'go',
+    title: 'Go',
+    line: 'Brettspillet med svarte og hvite steiner. Lær det fra bunnen av, og spill mot telefonen på 9×9 eller 13×13.',
+    motif: 'stones',
+    minutes: '10–30 minutter',
+    load: () => import('../go/Go.svelte'),
+    resume: run => typeof run?.resume === 'string' && run.resume ? run.resume : 'Du er midt i et parti'
   }
 ];
 export const gameById = id => GAMES.find(game => game.id === id) || null;

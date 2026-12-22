@@ -33,7 +33,7 @@
 {:else}
   <div class="today">
     <header class="t-head"><h1>Spill</h1></header>
-    <p class="lead">Spill du spiller alene, med spørsmål fra Atlas. De påvirker ikke repetisjonene dine.</p>
+    <p class="lead">Spill du spiller alene. De påvirker ikke repetisjonene dine.</p>
     {#if ready}
       {#each started as item (item.id)}
         <div class="t-chapter t-resume"><p class="eyebrow">Påbegynt</p><h2>{item.title}</h2><p class="t-sub">{item.resume(records[item.id].run)}</p><div class="t-actions"><button class="primary" onclick={() => choose(item.id)}>Fortsett</button></div></div>

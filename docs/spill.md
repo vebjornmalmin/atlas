@@ -23,7 +23,8 @@ Delene som er felles for spillene, ligger i `src/lib/games/`:
 2. Legg ID-en i `ids.js`. Den er en del av lagringsposten og kistenes protokoll, så den endres aldri.
 3. Legg spillet i `registry.js`, og tegn et motiv i `Motif.svelte`.
 4. Komponenten får egenskapene under. Startsiden, «Fortsett», kopier, sammenslåing og tilbakemelding virker da av seg selv.
-5. Et spill vises først når det kan spilles. Det finnes ingen «kommer snart».
+5. Et spill trenger ikke spørsmål. Go bruker bare posten, kistene, lydene, arket og startsiden.
+6. Et spill vises først når det kan spilles. Det finnes ingen «kommer snart».
 
 | Egenskap | Innhold |
 |---|---|

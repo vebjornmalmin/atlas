@@ -4,7 +4,43 @@ Offline kunnskapstrening på norsk, laget for iPhone 17 Pro.
 
 Live app: https://atlas-first-app.atlas-memory.workers.dev
 
-## Gjeldende utgave — 1.18.0: Hukommelsestreneren
+## Gjeldende utgave — 1.19.0: Go
+
+Brettspillet go er kommet til Spill-fanen, på 9×9 og 13×13. Du kan lære det fra bunnen av, løse oppgaver og spille mot telefonen. Alt virker uten nett.
+
+- **Innføringen** er ti korte leksjoner der du setter steinene selv: friheter, fangst, atari, å forbinde og kutte, øyne, ko, område, telling og de første trekkene. Et galt trekk forteller hva du skal se etter.
+- **30 oppgaver** på fire trinn, fra å fange en stein til offer som ser gale ut. Hver har ett riktig første trekk. Etter et galt trekk viser Hvit hvorfor det ikke holder.
+- **Motspilleren** har sju nivåer, tenker på telefonen og svarer oftest på under et sekund. Du kan gjøre den lettere midt i et parti, og gi eller få handikap.
+- **Rolig innsetting.** Steinen vises først, med et kors over brettet. Du kan dra den på plass og bekrefte. På 13×13 kommer en forstørret bit av brettet mens du drar.
+- **Hjelp når du vil ha den:** ring rundt grupper i atari, hvor mange friheter et trekk gir, angre, og et forslag med begrunnelse.
+- **Slutten er til å forstå.** Atlas foreslår hvilke steiner som er døde. Du kan endre det eller spille videre, og det koster ingenting.
+- **Etterpå** ser du områdene, tellingen, en kurve over hvem som ledet, og trekkene der det snudde, med et bedre alternativ. De siste partiene kan åpnes igjen.
+- **Historien om go** i Kina, Korea og Japan, og AlphaGo i 2016, med kilder.
+- **En trekiste** første gang du vinner på hvert nivå på hvert brett, uten forslag og uten handikap til deg. Spill gir fortsatt høyst én kiste om dagen.
+
+Reglene er kinesiske, med områdetelling og 7,5 i komi, fordi det er lettest å lære når man kan spille videre uten å tape på det. Alt om regler, motspiller og måling står i `docs/go.md`.
+
+Rettet underveis: Skjermbildet i en tilbakemelding kunne mangle den største tegningen på skjermen.
+
+Beslutninger som skal holde:
+
+- Å spille videre er alltid mulig, og det koster ingenting.
+- Appen lover ikke hvor sterk motspilleren er mot mennesker før det er målt.
+- En oppgave er ikke ferdig før testen har lest den til bunns og bare finner ett svar.
+- Et trekk bekreftes som standard. Ingen skal tape på et feiltrykk.
+- Partier med forslag gir ikke kiste, for da er det motspilleren som spiller mot seg selv.
+
+Nivåene er spilt mot hverandre. På 9×9 slår hvert nivå det under i mellom 79 og 98 % av partiene. En enkel erstatning for en nybegynner, som bare ser atari og ellers spiller tilfeldig, slår nivå 1 i 39 av 60. Nivåene er ikke målt mot mennesker eller andre go-programmer, så vi vet ikke hvilken grad de svarer til.
+
+704 automatiske tester består, og produksjonsbygget lages uten feil. De nye testene spiller tusenvis av trekk på to uavhengige utgaver av reglene og sammenligner dem, og dekker ko, superko med tre koer, tilbakefangst, seki, alle 30 oppgavene lest til bunns med og uten kotrusler, hvert steg i innføringen, partier lest tilbake i alle tilstander, skadde poster, to telefoner, kistene, og en worker som dør, henger eller svarer for sent.
+
+Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygget kjørt lokalt: de to første stegene i innføringen, med et galt trekk; de første trekkene mot nivå 1 på 9×9 og mot nivå 7 på 13×13 med handikap; forslag, menyen og et punkt skrevet inn; hjem-knappen rett etter et trekk; en oppgave løst, med et galt trekk først; slutten av et parti med pass, telling, en gruppe endret og endret tilbake, seier, trekiste, kurven og et vendepunkt; appen lukket helt i et parti og på resultatet, og åpnet igjen på samme sted; oppdateringsbanneret med påbegynt parti; historien med kilder; tilbakemelding med bilde av brettet; og et trekk mot nivå 7 etter kald start uten server. Morsom i lyst og mørkt og Normal i lyst. Slutten av partiet og forstørrelsen ble hentet fram med et lokalt hjelpebygg som ikke er med i utgaven.
+
+I tillegg er hele innføringen, alle 30 oppgavene, Kjedelig i lyst og mørkt, og en omstart mens motspilleren tenkte, kjørt gjennom i WebKit på Mac-en med et skript.
+
+Ikke kontrollert: et helt parti spilt for hånd, å åpne trekisten, partier som Hvit, VoiceOver i bruk (navnene på punktene er lest i tilgjengelighetstreet), redusert bevegelse, at lydene høres riktig ut, og tenketid og batteribruk på en ekte telefon. To telefoner og skadde partier er dekket av tester.
+
+## 1.18.0: Hukommelsestreneren
 
 Atlas finner det du blander sammen, det du holder på å glemme og det som ikke vil sitte, og gir deg øving på akkurat det.
 
@@ -47,6 +83,8 @@ Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygge
 Ved gjennomgangen etterpå ble siden også sett på med 1273 eldre svar, etter en oppdatering fra 1.17.0. Der ble det rettet at avlesingen i kurven forsvant når fingeren ble løftet, og at siden sa at ingen par var byttet om når den ikke kunne vite det.
 
 Ikke kontrollert i simulatoren: et kort i dagens økt der svaret nettopp er vist i en øving (dekket av tester), øving på koblinger, rekkefølger og årstall, sammenslåing fra to telefoner, Normal stil, redusert bevegelse, VoiceOver i bruk, og farten på en ekte telefon. Sjekken av anslaget er ikke prøvd mot en ekte historikk.
+
+Publisert 22. desember 2026: app 1.18.0, utgivelse `538f306e2543`, kunnskapspakke 2.4.1, via Wrangler fra `main` (`981c0ce`), som alt var sendt til GitHub. `/version.json` viser den nye utgivelsen, `/` svarer med sikkerhetshodene, og `/api/*` som ikke finnes, svarer 404. Den installerte hjemmeskjermappen for den publiserte adressen i iPhone 17 Pro-simulatoren viste «En ny utgave er klar», oppdaterte seg fra 1.17.0, åpnet Hukommelse med «Ingenting å regne på ennå», siden den ikke har svar, og sto på samme side etter at den var lukket helt og åpnet igjen.
 
 ## 1.17.0: Erobringen
 
