@@ -36,6 +36,8 @@ Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygge
 
 Ikke kontrollert i simulatoren: at lyden høres riktig ut, redusert bevegelse på telefonen (den rolige åpningen er sett i Kjedelig), åpningen med mørk modus valgt, velkomstgaven, en økt helt uten nett og gjenoppretting fra en fil (dekket av tester), VoiceOver i bruk, og bildefrekvensen på en ekte telefon.
 
+Publisert 22. desember 2026: app 1.12.0, utgivelse `71aadc12c717`, kunnskapspakke 2.3.0, via Wrangler fra `main` (`67adf33`), som alt var sendt til GitHub. `/version.json` viser den nye utgivelsen, `/` svarer med sikkerhetshodene, og `/api/*` som ikke finnes, svarer 404. Den installerte hjemmeskjermappen for den publiserte adressen i iPhone 17 Pro-simulatoren viste «En ny utgave er klar», oppdaterte seg, viste Samlingen med 636 kort, og sto på samme sted etter at den var lukket helt og åpnet igjen. Den hadde ingen læringshistorikk, så velkomstkistene er ikke prøvd der.
+
 ## 1.11.0: Quiz-off mot venner
 
 **Quiz-off** er en direkte quiz for 2–8 spillere, hver på sin telefon. Den har sin egen fane, mellom Atlas og Deg.
