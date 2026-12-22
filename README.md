@@ -41,6 +41,8 @@ Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygge
 
 Ikke kontrollert i simulatoren: overgangen ved midnatt og en klokke som stilles (bare i testene), Normal, Kjedelig i mørkt, å bringe inn en kopi med gåter i, «På denne dagen» mens en gåte er åpen, uten nett, redusert bevegelse, VoiceOver i bruk, selve åpningen av kisten, lydene og en ekte telefon.
 
+Publisert 22. desember 2026: app 1.20.0, utgivelse `38719ecd0365`, kunnskapspakke 2.4.2, via Wrangler fra `main` (`83c5d19`), som alt var sendt til GitHub. `/version.json` viser den nye utgivelsen, `/` svarer med sikkerhetshodene, og `/api/*` som ikke finnes, svarer 404. Den installerte hjemmeskjermappen for den publiserte adressen i iPhone 17 Pro-simulatoren viste «En ny utgave er klar», oppdaterte seg fra 1.19.0, viste linjen om gåten på I dag, og sto på startsiden for gåten etter at den var lukket helt og åpnet igjen. Gåter er bare spilt lokalt.
+
 ## 1.19.0: Go
 
 Brettspillet go er kommet til Spill-fanen, på 9×9 og 13×13. Du kan lære det fra bunnen av, løse oppgaver og spille mot telefonen. Alt virker uten nett.
