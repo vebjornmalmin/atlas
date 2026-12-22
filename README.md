@@ -4,7 +4,40 @@ Offline kunnskapstrening på norsk, laget for iPhone 17 Pro.
 
 Live app: https://atlas-first-app.atlas-memory.workers.dev
 
-## Gjeldende utgave — 1.13.0: Trygg lagring
+## Gjeldende utgave — 1.14.0: Spill-fanen og Ekspedisjonen
+
+Atlas har fått et sted for spill du spiller alene, og det første spillet: en reise der svarene holder deg i gang, og det du bommer på, kommer igjen.
+
+- **Spill** er en ny fane, mellom Atlas og Quiz-off. Der ligger spillene som finnes, og et påbegynt spill står øverst med «Fortsett».
+- **Ekspedisjonen** er en reise på 10–15 minutter. Velg Silkeveien, Langs norskekysten, Oldtidens Middelhav eller Til Månen og videre. Hver reise har sitt eget kart, 14 virkelige steder og spørsmål som passer til ruten.
+- **Du velger veien selv.** Kartet deler seg, og du ser hva de neste stoppene er: et spørsmål, et hardt spørsmål med større lønn, et hvilested, et marked, et funn eller noe som hender. På slutten av hver etappe står en vokter som stiller flere spørsmål om ett emne.
+- **Proviant** er det du lever av. Et galt svar koster, og forklaringen kommer alltid. Kortet du bommet på, kommer igjen senere på reisen, og klarer du det da, får du tilbake det du tapte.
+- **26 gjenstander** virker sammen på ulike måter. Sekken har plass til fem, så du må velge. Regelen for hver av dem kan leses når som helst.
+- **Når reisen er over,** ser du ruten på kartet, hva du tok igjen, og hvilke kort du kan øve mer på i en vanlig quiz. Kommer du fram, åpnes neste av fem trinn.
+- **En trekiste** første gang du fullfører et trinn på en reise. Spill gir høyst én kiste om dagen. Vinner du mer, kommer neste kiste dagen etter.
+- **Lyder** er korte og dempede, følger lydbryteren og kan slås av i sekken eller under Deg → Innstillinger.
+
+Svarene i spill påvirker ikke repetisjonene og teller ikke i fremgangen. Historikken brukes bare til å velge kort, helst kort du har sett før. Reglene, balansen og kildene står i `docs/ekspedisjonen.md`, og delene neste spill skal bruke, i `docs/spill.md`.
+
+Beslutninger som skal holde:
+
+- Spill er for det du spiller alene. Quiz-off beholder sin egen fane. Bare spill som finnes, vises.
+- Spill rører aldri repetisjonsplanen eller svarene. Vil du øve videre, starter spillet en vanlig quiz.
+- Hvert steg lagres før noe beveger seg på skjermen, og tilfeldigheter avgjøres av reisens frø. Å lukke appen og prøve igjen gir det samme.
+- Hva et svar kan koste, og hva som er usikkert, står på skjermen før du velger.
+- Høyst én kiste om dagen fra spill til sammen, men ingenting fortjent går tapt.
+- Alt som står om et sted, er kontrollert mot kilden som vises i spillet. Menneskene og hendelsene på veien er oppdiktet, og det står der også.
+- Kort om Holocaust brukes ikke i spill.
+
+Balansen er simulert med tusenvis av reiser. På trinn 1 kommer den som svarer riktig på 70 %, fram på 56 % av reisene. Med 90 % riktig er det 93 %, og med 50 % er det 17 %.
+
+528 automatiske tester består (449 før 1.14.0), og produksjonsbygget lages uten feil. De nye testene dekker blant annet 2000 kart uten blindveier, hver gjenstand og hvert valg i hendelsene, at en reise lest tilbake i alle tilstander fortsetter likt, skadde og nyere lagringsposter, kort som forsvinner, to telefoner, én kiste om dagen og at ingenting gis to ganger.
+
+Kontrollert i iPhone 17 Pro-simulatoren i hjem-skjerm-appen mot produksjonsbygget kjørt lokalt: de fire første stoppene av en reise spilt for hånd, med galt svar, kart brukt, marked, hvilested og kortet tilbake; en hendelse; appen lukket helt på kartet, midt i et skrevet svar med hint og på resultatet, og åpnet igjen på samme sted; oppdateringsbanneret med påbegynt reise; siste vokter klart, trekisten gitt og åpnet; en seier til samme dag, med beskjed om at kisten kommer senere; proviant som tok slutt; en reise avsluttet før tiden; «Svaret mitt var riktig»; øving på kortene i en vanlig quiz; sekken, reglene og kortet om et sted; tilbakemelding med skjermbilde av kartet. Morsom i lyst og mørkt, Normal i lyst og Kjedelig i mørkt, med fem faner på én linje i alle tre. Tilstander langt ut i reisen ble lagt inn med et lokalt hjelpeskript som ikke er med i utgaven.
+
+Ikke kontrollert i simulatoren: en hel reise spilt fra start til slutt for hånd, kisten som kommer dagen etter, reiser på trinn 3 til 5, sammenslåing fra to telefoner og skadde reiser (dekket av tester), at lydene høres riktig ut, redusert bevegelse på telefonen, VoiceOver i bruk, og bildefrekvensen på en ekte telefon. Balansen er simulert, ikke prøvd med ekte spillere.
+
+## 1.13.0: Trygg lagring
 
 Månedene med øving skal overleve det en telefon kan møte: en skadet database, en lagring som ble avbrutt, en dårlig utgave eller en ny telefon. Og du skal kunne se at det er trygt.
 

@@ -2,6 +2,7 @@
 import {get} from '../storage.js';
 import {buildCatalogue} from './catalogue.js';
 import {RECENT_DAYS} from './rules.js';
+import {gameChests, readWins} from '../games/rewards.js';
 import {RECORD_ID, readRecord, grantEarned, openRecord, finishRecord, seeRecord, exchangeRecord} from './record.js';
 
 /** Runs `change(saved)` on the stored record and writes the result, all or nothing. Returns what `change` returned. */
@@ -43,8 +44,8 @@ export function catalogueFor(pack) {
 }
 
 export async function syncChests(db, {pack, sessions, reviews, progress}, now = new Date()) {
-  const catalogue = catalogueFor(pack);
-  return changeRecord(db, saved => grantEarned(saved, {history: {sessions, reviews, progress, units: pack?.curriculum?.units || []}, catalogue, recentDomains: recentDomains(pack, catalogue, reviews, now), now: now.toISOString()}));
+  const catalogue = catalogueFor(pack), games = gameChests(await readWins(db), now);
+  return changeRecord(db, saved => grantEarned(saved, {history: {games, sessions, reviews, progress, units: pack?.curriculum?.units || []}, catalogue, recentDomains: recentDomains(pack, catalogue, reviews, now), now: now.toISOString()}));
 }
 export const loadChests = async db => readRecord(await get(db, 'settings', RECORD_ID));
 export const openChest = (db, chestId, catalogue, now = new Date()) => changeRecord(db, saved => openRecord(saved, chestId, {catalogue, now: now.toISOString()}));

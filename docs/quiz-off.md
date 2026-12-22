@@ -17,7 +17,7 @@ Løsningen er ett lite rom på Cloudflare (en Durable Object, `QuizRoom`) per sp
 
 ## Et spill sett fra spilleren
 
-1. **Start.** Spilleren trykker på fanen «Quiz-off» (mellom Atlas og Deg), skriver navn og oppretter et rom eller skriver en kode. Navnet huskes til neste gang.
+1. **Start.** Spilleren trykker på fanen «Quiz-off» (mellom Spill og Deg), skriver navn og oppretter et rom eller skriver en kode. Navnet huskes til neste gang.
 2. **Kode, lenke og QR-kode.** Rommet får en kode på fire bokstaver (A–Z uten I og O, 331 776 mulige koder). I lobbyen står koden, en QR-kode og lenken til spillet. Man kan bli med på tre måter, se «Å bli med».
 3. **Lobby.** Spillerne dukker opp etter hvert som de kommer. Den første som kom er vert og velger fagområde, antall spørsmål, tid per spørsmål og form: «Flervalg», «Flervalg og skriving» eller «Med forklaringer». Vertens telefon plukker spørsmålene og sender dem med startmeldingen. Det trengs minst to spillere.
 4. **Runder.** Alle får samme spørsmål samtidig og en nedtelling. Svaret kan ikke endres. Runden lukkes når alle har svart eller tiden er ute.

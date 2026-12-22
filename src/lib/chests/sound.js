@@ -2,7 +2,8 @@
 // The iPhone's silent switch wins: the page asks for the «ambient» category, which also leaves music playing.
 const NOTES = {vanlig: [523.25], sjelden: [523.25, 659.25], epos: [440, 554.37, 659.25, 880], legende: [392, 493.88, 587.33, 783.99, 987.77, 1174.66]};
 
-export function createSounds({enabled = () => true, createContext = () => { const Ctor = globalThis.AudioContext || globalThis.webkitAudioContext; return Ctor ? new Ctor() : null; }} = {}) {
+/** Sounds for one part of the app: `make({tone, hiss})` gives the sounds by name. Games use this too. */
+export function createPlayer(make, {enabled = () => true, createContext = () => { const Ctor = globalThis.AudioContext || globalThis.webkitAudioContext; return Ctor ? new Ctor() : null; }} = {}) {
   let ctx = null, out = null, noise = null, before = null;
   const session = globalThis.navigator?.audioSession;
 
@@ -33,13 +34,7 @@ export function createSounds({enabled = () => true, createContext = () => { cons
     env.gain.setValueAtTime(gain, at); env.gain.exponentialRampToValueAtTime(0.0001, at + length);
     source.connect(band); band.connect(env); env.connect(out); source.start(at); source.stop(at + length + 0.02);
   }
-  const play = {
-    rattle() { for (const [delay, gain] of [[0, .3], [.09, .2], [.34, .36], [.42, .24], [.66, .45], [.73, .32], [.8, .25]]) { hiss({delay, gain, from: 420, length: .07, q: 2}); tone(110, {delay, length: .08, gain: gain * .4, type: 'triangle', to: 70}); } },
-    open() { tone(180, {length: .16, gain: .4, type: 'triangle', to: 80}); hiss({length: .5, gain: .3, from: 500, to: 4200, q: .8}); [523.25, 659.25, 783.99, 1046.5].forEach((note, i) => tone(note, {delay: .12 + i * .06, length: 1.3, gain: .13})); },
-    deal() { hiss({length: .07, gain: .16, from: 2600, to: 1400}); },
-    flip() { hiss({length: .11, gain: .22, from: 1500, to: 3400}); },
-    reveal(rarity) { (NOTES[rarity] || NOTES.vanlig).forEach((note, i) => { tone(note, {delay: i * .075, length: rarity === 'legende' ? 1.8 : .9, gain: .16}); if (rarity === 'legende' || rarity === 'epos') tone(note * 2, {delay: i * .075 + .02, length: .7, gain: .05, type: 'triangle'}); }); }
-  };
+  const play = make({tone, hiss});
   return {
     /** Call from a tap, so iOS lets the sound start. */
     wake: () => ready(),
@@ -47,3 +42,11 @@ export function createSounds({enabled = () => true, createContext = () => { cons
     dispose() { const closing = ctx; ctx = null; if (session && before !== null) try { session.type = before; } catch { /* Not every Safari lets it be set back. */ } if (closing?.close) setTimeout(() => Promise.resolve(closing.close()).catch(() => {}), 400); }
   };
 }
+
+export const createSounds = options => createPlayer(({tone, hiss}) => ({
+  rattle() { for (const [delay, gain] of [[0, .3], [.09, .2], [.34, .36], [.42, .24], [.66, .45], [.73, .32], [.8, .25]]) { hiss({delay, gain, from: 420, length: .07, q: 2}); tone(110, {delay, length: .08, gain: gain * .4, type: 'triangle', to: 70}); } },
+  open() { tone(180, {length: .16, gain: .4, type: 'triangle', to: 80}); hiss({length: .5, gain: .3, from: 500, to: 4200, q: .8}); [523.25, 659.25, 783.99, 1046.5].forEach((note, i) => tone(note, {delay: .12 + i * .06, length: 1.3, gain: .13})); },
+  deal() { hiss({length: .07, gain: .16, from: 2600, to: 1400}); },
+  flip() { hiss({length: .11, gain: .22, from: 1500, to: 3400}); },
+  reveal(rarity) { (NOTES[rarity] || NOTES.vanlig).forEach((note, i) => { tone(note, {delay: i * .075, length: rarity === 'legende' ? 1.8 : .9, gain: .16}); if (rarity === 'legende' || rarity === 'epos') tone(note * 2, {delay: i * .075 + .02, length: .7, gain: .05, type: 'triangle'}); }); }
+}), options);

@@ -23,12 +23,14 @@ Læring gir kister, kistene gir samlekort, og kortene er laget av kunnskapen i A
 | Emnet sitter godt | Gullkiste fra faget | `secure:<emne>` |
 | Hvert 25. riktige svar uten hjelp | Trekiste | `answers:<antall>` |
 | 3, 7, 14, 30, 50, 75 og 100 dager med øving, så hver 50. | Stjernekiste | `days:<antall>` |
+| Et trinn i et spill fullført første gang, høyst én kiste om dagen fra spill | Trekiste | `game:<spill>:<bane>:<trinn>` |
 | Første gang, for det som er lært før kistene kom | 1–5 kister | `welcome:<nummer>` |
 
 - **Hendelsene regnes ut av historikken** (økter, svar og emnestatus), og protokollen (`ledger`) i posten bestemmer hva som er nytt. Derfor spiller det ingen rolle når utregningen kjører, hvor ofte, eller om telefonen hadde nett. Lukkes appen rett etter siste svar, kommer kisten ved neste oppstart.
 - **Dagene trenger ikke komme på rad.** En fridag koster ingenting, og en brutt rekke nullstiller ikke noe.
 - **Riktig uten hjelp** betyr rettet av Atlas, uten hint, uten «Jeg vil lære dette først», uten egen godkjenning og ikke et nytt forsøk i samme økt. Svar i quiz-off lagres ikke og teller ikke.
 - **Velkomstgaven** er én gullkiste, pluss én sølvkiste per 100 riktige svar og per 4 emner der grunnlaget sitter, høyst fem til sammen. Alt som var fortjent før, skrives av i protokollen samtidig. Uten historikk er det ingen velkomstgave.
+- **Spill** lagrer seirene i sin egen post, og `lib/games/rewards.js` regner ut hvilke som har fått dagen sin. Vinner man to ganger samme dag, kommer den andre kisten dagen etter.
 - **Slått av** kjører ingenting. Slås kistene på igjen, finnes det som er fortjent i mellomtiden i historikken og gis da.
 - Ingen kjøp, ingen frist, ingenting som tapes.
 

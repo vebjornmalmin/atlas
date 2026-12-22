@@ -3,6 +3,8 @@
 import {RARITIES, RARITY_RANK} from './catalogue.js';
 import {UNIT_STATUS, isLessonEntry} from '../progression.js';
 import {isDaily} from '../session-journal.js';
+import {seeded, weighted} from '../seeded.js';
+export {seeded};
 
 export const CHESTS = {
   tre: {label: 'Trekiste', a: 'en trekiste', cards: 3, odds: {vanlig: 70, sjelden: 24, epos: 5, legende: 1}},
@@ -25,30 +27,6 @@ export const OWN_SET_WEIGHT = 16;
 export const RECENT_DAYS = 14;
 export const WELCOME_MAX = 5;
 
-// ---------- Chance from a name ----------
-
-function hash(text) {
-  let value = 2166136261;
-  for (let i = 0; i < text.length; i++) { value ^= text.charCodeAt(i); value = Math.imul(value, 16777619); }
-  return value >>> 0;
-}
-/** Numbers in [0, 1) that depend only on the text, so a chest holds the same cards however often it is worked out. */
-export function seeded(text) {
-  let state = hash(text);
-  return () => {
-    state = (state + 0x6D2B79F5) | 0;
-    let t = Math.imul(state ^ (state >>> 15), 1 | state);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-function weighted(items, weight, random) {
-  const total = items.reduce((sum, item) => sum + weight(item), 0);
-  let at = random() * total;
-  for (const item of items) { at -= weight(item); if (at < 0) return item; }
-  return items.at(-1);
-}
-
 // ---------- Earning ----------
 
 const dayOf = value => { const d = new Date(value); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -64,7 +42,7 @@ const milestones = days => { const list = DAY_MILESTONES.filter(day => day <= da
  * Everything the history has earned so far, each with a key that stays the same for ever. The ledger decides
  * what is new, so it does not matter when this runs, how often, or whether the phone had a network.
  */
-export function earnedEvents({sessions = [], reviews = [], progress = null, units = []}) {
+export function earnedEvents({sessions = [], reviews = [], progress = null, units = [], games = []}) {
   const events = [];
   // The active copy of a finished session has no completedAt; the archived one does, and wins.
   const finished = new Map();
@@ -96,6 +74,8 @@ export function earnedEvents({sessions = [], reviews = [], progress = null, unit
     if (rank >= UNIT_STATUS.grounded.rank) events.push({key: `unit:${unit.id}`, at, type: 'solv', from: 'unit', unitId: unit.id, set: unit.domainId, label: `${unit.title}: grunnlaget sitter`});
     if (rank >= UNIT_STATUS.secure.rank) events.push({key: `secure:${unit.id}`, at, type: 'gull', from: 'unit', unitId: unit.id, set: unit.domainId, label: `${unit.title}: sitter godt`});
   }
+  // Games already follow the rule of one chest a day (lib/games/rewards.js).
+  events.push(...games);
   return events.sort(byTime);
 }
 

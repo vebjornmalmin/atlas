@@ -43,7 +43,7 @@ const AWARDS = {
 const NOBEL_COLLECTION = [['nobel-medicine', 'medisin'], ['nobel-physics', 'naturvitenskap'], ['nobel-chemistry', 'naturvitenskap'], ['nobel-literature', 'litteratur'], ['nobel-peace', 'samfunn'], ['nobel-economics', 'samfunn'], ['nobel', 'naturvitenskap']];
 
 // Shown without fanfare: a dark, plain drawing and no light or music when the card is turned.
-const QUIET = new Set(['mh-holocaust']);
+export const QUIET = new Set(['mh-holocaust']);
 
 // Links worked out from the register or from news items say little about how central something is.
 const WEAK_LINKS = new Set(['knowledge-flow', 'mentions', 'award-time-affiliation', 'award-category']);

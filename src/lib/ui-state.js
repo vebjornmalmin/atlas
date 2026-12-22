@@ -5,7 +5,7 @@
 // (client.js) reopens its tab on its own, however long the break.
 const KEY = 'atlas-ui';
 export const UI_FRESH_HOURS = 12;
-const VIEWS = ['today', 'atlas', 'quizoff', 'me'];
+const VIEWS = ['today', 'atlas', 'spill', 'quizoff', 'me'];
 const ATLAS_TABS = ['tid', 'kart', 'emner', 'samlingen'];
 const ME_TABS = ['fremgang', 'okten', 'innstillinger'];
 const PROGRESS_TABS = ['overview', 'levels', 'topics', 'history'];
@@ -16,6 +16,8 @@ export const uiDefaults = () => ({
   quizSetup: false, quiz: {collection: '', level: 2, mode: 'mixed'},
   timeline: {zoom: '', domain: '', selectedId: ''},
   album: {set: '', card: ''},
+  // The game that is open on the Spill tab. The game itself is saved with its record in the database.
+  game: '',
   scrollY: 0
 });
 
@@ -43,9 +45,10 @@ export function readUiState(storage, now = Date.now()) {
   const timeline = saved.timeline || {};
   state.timeline = {zoom: text(timeline.zoom, 40), domain: text(timeline.domain, 80), selectedId: text(timeline.selectedId, 120)};
   state.album = {set: text(saved.album?.set, 80), card: text(saved.album?.card, 200)};
+  state.game = text(saved.game, 40);
   state.scrollY = Number.isFinite(saved.scrollY) && saved.scrollY > 0 ? Math.round(saved.scrollY) : 0;
   const fresh = Number.isFinite(saved.at) && now - saved.at >= 0 && now - saved.at < UI_FRESH_HOURS * 3600e3;
-  if (!fresh) Object.assign(state, {view: 'today', query: '', selectedUnit: '', detailId: '', quizSetup: false, scrollY: 0, album: {set: '', card: ''}, timeline: {...state.timeline, selectedId: ''}});
+  if (!fresh) Object.assign(state, {view: 'today', query: '', selectedUnit: '', detailId: '', quizSetup: false, scrollY: 0, album: {set: '', card: ''}, game: '', timeline: {...state.timeline, selectedId: ''}});
   return state;
 }
 

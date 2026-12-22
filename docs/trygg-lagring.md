@@ -64,6 +64,7 @@ Historikken ligger bare på telefonen. Derfor lager Atlas kopier av den, ser ove
 | Økter | Samme økt: fullført først, så den som kom lengst. To påbegynte: den sist brukte er aktiv, den andre settes til side og kan fortsettes. |
 | Innstillinger | Telefonens egne. En telefon uten historikk får dem fra kopien. |
 | Kister | Samme nøkkel er samme kiste, åpnet hvis den er åpnet ett av stedene. Ingen kort forsvinner. Støv fra kister som bare er åpnet på den andre, legges til; støv brukt der, trekkes fra. |
+| Spill (`game:…`) | Alle seire og resultater fra begge, det beste per bane, og spillet som ble spilt sist. |
 | Hentede bilder og spørsmål | Alle, opp til 8 MB. |
 | Andre poster i `settings` | Høyest `version`, ellers telefonens egen. |
 

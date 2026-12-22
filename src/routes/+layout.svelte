@@ -19,6 +19,7 @@
   const navigation = [
     { id: 'today', label: 'I dag' },
     { id: 'atlas', label: 'Atlas' },
+    { id: 'spill', label: 'Spill' },
     { id: 'quizoff', label: 'Quiz-off' },
     { id: 'me', label: 'Deg' }
   ];
@@ -96,6 +97,8 @@
           <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
         {:else if item.id === 'atlas'}
           <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/>
+        {:else if item.id === 'spill'}
+          <rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" stroke-width="2.4"/>
         {:else if item.id === 'quizoff'}
           <circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 19c.9-3 2.9-4.7 5.5-4.7 1.6 0 3 .6 4 1.8 1-1.2 2.4-1.8 4-1.8 2.6 0 4.6 1.7 5.5 4.7"/>
         {:else}

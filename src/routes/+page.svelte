@@ -88,13 +88,17 @@
   let quizoffOpen = $state(false);
   let quizoffInfo = $state.raw(null);
   let quizoffInvite = $state.raw(null);
+  // The Spill tab (lib/games): which game is open there, and what it reports for the shell and the feedback.
+  let gameOpen = $state('');
+  let gameInfo = $state.raw(null), gameWins = $state(0);
+  let playing = $derived(view==='spill' && Boolean(gameInfo?.playing));
   let progressTab = $state('overview');
   // Where the learner was (tabs, open page, search, timeline, quiz choices, scroll), kept between visits.
   let timelineState = $state({zoom:'',domain:'',selectedId:''});
   let scrollY = $state(0);
   let uiReady = $state(false);
   let restoreScroll = 0;
-  const uiSnapshot = () => ({view,atlasTab,meTab,progressTab,query,collectionFilter,selectedUnit,detailId,quizSetup,quiz:{collection:quizCollection,level:quizLevel,mode:quizMode},timeline:{...timelineState},album:{...album},scrollY});
+  const uiSnapshot = () => ({view,atlasTab,meTab,progressTab,query,collectionFilter,selectedUnit,detailId,quizSetup,quiz:{collection:quizCollection,level:quizLevel,mode:quizMode},timeline:{...timelineState},album:{...album},game:gameOpen,scrollY});
   function keepUiState(){try{saveUiState(localStorage,uiSnapshot());}catch{/* The app still works; it just opens at the start next time. */}}
   $effect(()=>{const state=uiSnapshot();if(uiReady && state)keepUiState();});
   let journalWarning = false;
@@ -109,7 +113,7 @@
   let revealed = $state(false);
   let answer = $state('');
   let formatDraft = $state.raw({});
-  $effect(()=>{document.documentElement.classList.toggle('quiz-active',view==='quizoff'?['question','vote','reveal'].includes(quizoffInfo?.phase):view==='today' && sessionScreen && session?.status==='active');});
+  $effect(()=>{document.documentElement.classList.toggle('quiz-active',playing || (view==='quizoff'?['question','vote','reveal'].includes(quizoffInfo?.phase):view==='today' && sessionScreen && session?.status==='active'));});
   $effect(()=>{if(view==='quizoff')quizoffOpen=true;});
   // The tab bar marks the Quiz-off tab while a game is going on and another tab is open.
   $effect(()=>{window.dispatchEvent(new CustomEvent('atlas-quizoff-live',{detail:Boolean(quizoffInfo?.inGame)}));});
@@ -440,12 +444,14 @@
   let chestKit = $state.raw(null), chestRecord = $state.raw(null), openChestId = $state(''), chestInfo = $state.raw(null);
   let album = $state({set:'',card:''});
   let chestsOn = $derived(prefs.chests !== false);
+  let chestDay = $derived(dayKey(new Date(clock)));
   let chestCatalogue = $derived(chestKit && data ? chestKit.catalogueFor(basePackage) : null);
   let openingChest = $derived(chestsOn && openChestId ? chestRecord?.chests.find(c=>c.id===openChestId) : null);
   let chestsLeft = $derived(chestRecord ? chestRecord.chests.filter(c=>!c.openedAt && c.id!==openChestId) : []);
   $effect(()=>{
     if(loading || !data?.curriculum || !chestsOn)return;
-    const input={pack:basePackage,sessions:savedSessions,reviews,progress:coreProgress};
+    // A win in a game, and a new day, can give a chest too.
+    const input={pack:basePackage,sessions:savedSessions,reviews,progress:coreProgress,wins:gameWins,day:chestDay};
     void (async()=>{chestKit ||= await import('../lib/chests/index.js');chestRecord=(await chestKit.syncChests(db,input)).record;})().catch(failure=>logEvent(db,'chests',failure?.message || String(failure),'error').catch(()=>{}));
   });
   // Switched off, the album's tab is gone; Atlas opens on one that exists.
@@ -472,7 +478,7 @@
   });
   const LEGACY_ROUTES = {learn:['atlas','emner'],world:['atlas','kart'],explore:['atlas',''],focus:['me','okten'],progress:['me','fremgang'],settings:['me','innstillinger']};
   function resolveRoute(route) {
-    const [next,tab] = LEGACY_ROUTES[route] || [['today','atlas','quizoff','me'].includes(route)?route:'today',''];
+    const [next,tab] = LEGACY_ROUTES[route] || [['today','atlas','spill','quizoff','me'].includes(route)?route:'today',''];
     if (next==='atlas' && tab) atlasTab = tab;
     if (next==='me' && tab) meTab = tab;
     return next;
@@ -701,7 +707,7 @@
     try{ui=readUiState(localStorage);}catch{/* No saved place; start on I dag. */}
     if(ui){
       ({atlasTab,meTab,progressTab,query,collectionFilter,selectedUnit}=ui);
-      quizCollection=ui.quiz.collection;quizLevel=ui.quiz.level;quizMode=ui.quiz.mode;timelineState=ui.timeline;album=ui.album;
+      quizCollection=ui.quiz.collection;quizLevel=ui.quiz.level;quizMode=ui.quiz.mode;timelineState=ui.timeline;album=ui.album;gameOpen=ui.game;
       if(!window.location.hash.slice(1))history.replaceState(null,'',`#${ui.view}`);
     }
     // A quiz-off saved on the phone is the exact activity to return to, whatever else was open.
@@ -711,9 +717,9 @@
     // A join link (?quizoff=CODE) opens the Quiz-off tab on joining that game, once: the parameter is removed so a reload does not join again.
     if(new URLSearchParams(window.location.search).has(INVITE_PARAM)){quizoffInvite={code:codeFromUrl(window.location.search)};history.replaceState(null,'',`${window.location.pathname}${withoutInvite(window.location.search)}#quizoff`);}
     route(); window.addEventListener('hashchange',route);
-    const tabAgain=event=>{if(event.detail===view && !sessionScreen){quizSetup=false;detailId='';album={set:'',card:''};}};
+    const tabAgain=event=>{if(event.detail===view && !sessionScreen){quizSetup=false;detailId='';album={set:'',card:''};gameOpen='';}};
     window.addEventListener('atlas-tab-again',tabAgain);
-    if(ui && view===ui.view){detailId=ui.detailId;quizSetup=ui.quizSetup && view==='today';restoreScroll=quizoffInvite?0:ui.scrollY;}
+    if(ui && view===ui.view){detailId=ui.detailId;quizSetup=ui.quizSetup && view==='today';restoreScroll=quizoffInvite || ui.game?0:ui.scrollY;}
     uiReady=true;
     let scrollTimer;
     const onScroll=()=>{if(!scrollTimer)scrollTimer=setTimeout(()=>{scrollTimer=undefined;scrollY=Math.round(window.scrollY);},300);};
@@ -821,7 +827,7 @@
 <main id="main-view" tabindex="-1">
   {#if error}<div class="banner error" role="alert"><p>{error}</p><button class="quiet" onclick={()=>error=''}>Lukk</button></div>{/if}
   {#if offlineTest}<div class="banner warm stacked" role="status"><div><p class="eyebrow">NETTVERKET ER AVSLÅTT FOR APPEN</p><p class="muted">Frakoblet test: innhold hentes bare fra det som er lagret på enheten.</p></div><button class="secondary sm" onclick={()=>run(()=>offlineMode(false))}>Avslutt frakoblet test</button></div>{/if}
-  {#if updateReady && !sessionScreen && !quizoffInfo?.inGame}<div class="banner" role="status"><div><p><strong>En ny utgave er klar.</strong></p><p class="muted">Fremgangen beholdes.</p></div><button class="primary sm" disabled={busy} onclick={()=>run(applyUpdate)}>Oppdater appen</button></div>{/if}
+  {#if updateReady && !sessionScreen && !quizoffInfo?.inGame && !playing}<div class="banner" role="status"><div><p><strong>En ny utgave er klar.</strong></p><p class="muted">Fremgangen beholdes.</p></div><button class="primary sm" disabled={busy} onclick={()=>run(applyUpdate)}>Oppdater appen</button></div>{/if}
   {#if loading}
     <section class="hero"><h1>Laster quiz…</h1></section><div class="card skeleton" aria-busy="true"><span></span><span></span></div>{#if slowStart}<p class="muted">Det tar lengre tid enn vanlig. Første gang hentes hele kunnskapsbiblioteket.</p><button class="secondary" onclick={()=>stopped=new SafetyStop('crash','Oppstarten tok for lang tid.')}>Få hjelp</button>{/if}
   {:else if !data}
@@ -1058,6 +1064,12 @@
       {/if}
     {/if}
     </div>
+  {:else if view === 'spill'}
+    {#snippet gameChest(key)}{#if chestsOn && chestKit}<chestKit.Notice record={chestRecord} chestId={`chest:${key}`} onopen={id=>openChestId=id} />{/if}{/snippet}
+    {#await import('../lib/games/Spill.svelte')}<p class="muted" aria-busy="true">Åpner spillene …</p>{:then {default: Spill}}
+      <Spill {db} {data} {maps} {reviews} {knownNames} index={recognitionIndex} look={prefs.look} sound={prefs.gameSound!==false} bind:open={gameOpen} {chestsOn} reward={gameChest} onsound={on=>prefs.gameSound=on} onstate={next=>gameInfo=next}
+        onwin={()=>{gameWins++;keepSafe(true);}} onpractise={(ids,title)=>run(()=>beginSession('mixed',{targetIds:ids,level:0,title:`Fra ${title}`}))} onunit={openUnit} onfail={failure=>{if(isConnectionError(failure))void reconnect();else void logEvent(db,'games',failure?.message || String(failure),'error').catch(()=>{});}} />
+    {:catch}<h1>Spill</h1><p>Spillene kunne ikke hentes. Åpne Atlas med nett én gang, og prøv igjen.</p>{/await}
   {:else if view === 'me'}
     <div class="me-page">
     <h1 class="me-title">Deg</h1>
@@ -1110,9 +1122,10 @@
       <div class="settings-row"><div><label for="look">Stil</label><p>{LOOKS.find(l=>l.id===prefs.look)?.note}</p></div><select id="look" class="select" bind:value={prefs.look}>{#each LOOKS as l}<option value={l.id}>{l.label}</option>{/each}</select></div>
       <div class="settings-row"><label for="theme">Lyst eller mørkt</label><select id="theme" class="select" bind:value={prefs.theme}><option value="system">Følg enheten</option><option value="light">Lyst</option><option value="dark">Mørkt</option></select></div>
       </div></section>
-      <section class="set-group"><h2 class="group-title">Kister og kort</h2><div class="set-rows">
+      <section class="set-group"><h2 class="group-title">Kister og spill</h2><div class="set-rows">
       <div class="settings-row"><div><label for="chests">Kister når du lærer</label><p>Slått av ser du verken kister eller Samlingen. Kortene beholdes, og slår du på igjen, får du kistene du har fortjent i mellomtiden.</p></div><select id="chests" class="select" value={chestsOn?'on':'off'} onchange={e=>prefs.chests=e.currentTarget.value==='on'}><option value="on">På</option><option value="off">Av</option></select></div>
-      {#if chestsOn}<div class="settings-row"><div><label for="chest-sound">Lyd når du åpner</label><p>Følger lydbryteren på telefonen.</p></div><select id="chest-sound" class="select" value={prefs.chestSound!==false?'on':'off'} onchange={e=>prefs.chestSound=e.currentTarget.value==='on'}><option value="on">På</option><option value="off">Av</option></select></div>{/if}
+      <div class="settings-row"><div><label for="game-sound">Lyd i spill</label><p>Følger lydbryteren på telefonen.</p></div><select id="game-sound" class="select" value={prefs.gameSound!==false?'on':'off'} onchange={e=>prefs.gameSound=e.currentTarget.value==='on'}><option value="on">På</option><option value="off">Av</option></select></div>
+      {#if chestsOn}<div class="settings-row"><div><label for="chest-sound">Lyd når du åpner kister</label><p>Følger lydbryteren på telefonen.</p></div><select id="chest-sound" class="select" value={prefs.chestSound!==false?'on':'off'} onchange={e=>prefs.chestSound=e.currentTarget.value==='on'}><option value="on">På</option><option value="off">Av</option></select></div>{/if}
       </div></section>
       <section class="set-group"><h2 class="group-title">Påminnelse</h2><div class="set-rows">
       <div class="settings-row"><div><label for="reminder">Daglig påminnelse</label><p>Legges i kalenderen din</p></div><input id="reminder" class="input" type="time" bind:value={prefs.reminderTime} onchange={()=>run(()=>savePreferences(true))}></div>
@@ -1142,5 +1155,5 @@
   {#if openingChest}{#key openingChest.id}<chestKit.Opening chest={openingChest} catalogue={chestCatalogue} {maps} look={prefs.look} sound={prefs.chestSound!==false} waiting={chestsLeft.length} onopen={async id=>(await changeChests(chestKit.openChest(db,id,chestCatalogue))).chest} ondone={(id,card)=>run(()=>leaveChest(id,card))} onnext={id=>run(()=>nextChest(id))} onsound={on=>prefs.chestSound=on} onstate={next=>chestInfo=next} />{/key}{/if}
   {#if pendingDestruction==='logs'}<div class="card confirm" role="alert"><h2>Tømme diagnostikkloggen?</h2><p>Læringshistorikken beholdes. Den lokale diagnostikkloggen slettes.</p><button class="primary" onclick={()=>run(async()=>{await safety?.copy(db,{kind:'before',label:'Før loggen ble tømt',force:true}).catch(()=>{});await clearLogs(db);pendingDestruction='';await refresh();})}>Tøm diagnostikkloggen</button><button class="secondary" onclick={()=>pendingDestruction=''}>Avbryt</button></div>{/if}
 </main>
-<Feedback context={()=>({appVersion:APP_VERSION,view,packageId:data?.id,packageVersion:data?.version,target:current && view!=='quizoff'?{id:current.id,prompt:current.prompt,mode:current.mode,entityId:current.entityId}:null,session:sessionScreen && view!=='quizoff'?{index:session?.index,total:session?.queue.length,revealed,correct,usedHint}:null,focus:JSON.parse(JSON.stringify(prefs)),selfApproved:selfApprovals(targets,reviews),offlineTest,error,quizoff:view==='quizoff' && quizoffInfo?{code:quizoffInfo.code,phase:quizoffInfo.phase,question:quizoffInfo.question,total:quizoffInfo.total,status:quizoffInfo.status}:null,chest:openingChest?chestInfo:null,album:view==='atlas' && atlasTab==='samlingen'?{...album}:null})}/>
+<Feedback context={()=>({appVersion:APP_VERSION,view,packageId:data?.id,packageVersion:data?.version,target:view==='spill'?gameInfo?.card || null:current && view!=='quizoff'?{id:current.id,prompt:current.prompt,mode:current.mode,entityId:current.entityId}:null,session:sessionScreen && view==='today'?{index:session?.index,total:session?.queue.length,revealed,correct,usedHint}:null,focus:JSON.parse(JSON.stringify(prefs)),selfApproved:selfApprovals(targets,reviews),offlineTest,error,quizoff:view==='quizoff' && quizoffInfo?{code:quizoffInfo.code,phase:quizoffInfo.phase,question:quizoffInfo.question,total:quizoffInfo.total,status:quizoffInfo.status}:null,game:view==='spill'?gameInfo:null,chest:openingChest?chestInfo:null,album:view==='atlas' && atlasTab==='samlingen'?{...album}:null})}/>
 {#if toast}<div id="toast" class="toast" role="status" aria-live="polite"><span>{toast}</span><button class="quiet" aria-label="Lukk melding" onclick={()=>toast=''}>×</button></div>{/if}

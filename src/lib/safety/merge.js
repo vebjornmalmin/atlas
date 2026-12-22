@@ -2,6 +2,7 @@
 // answered on either side is lost, and nothing is counted twice.
 import {PERSONAL_STORES} from '../storage.js';
 import {mergeRecords as mergeChests} from '../chests/record.js';
+import {isGameRecord, mergeGames} from '../games/record.js';
 import {CHECK_RECORD, FETCHED_RECORD, hasHistory} from './records.js';
 
 const latest = session => session?.updatedAt || session?.completedAt || session?.startedAt || '';
@@ -61,6 +62,8 @@ export const RECORD_RULES = {
   [FETCHED_RECORD]: mergeFetched,
   chests: (mine, theirs) => mergeChests(mine, theirs)
 };
+// Every game keeps its record in the same form, so one rule covers them all, also games this version does not have.
+const ruleFor = id => RECORD_RULES[id] || (isGameRecord(id) ? mergeGames : byVersion);
 const byVersion = (mine, theirs) => (Number(theirs.version) || 0) > (Number(mine.version) || 0) ? theirs : mine;
 
 function mergeSettings(mine, theirs, context) {
@@ -69,7 +72,7 @@ function mergeSettings(mine, theirs, context) {
     const known = result.get(item.id);
     // Never taken from the other side: when this phone last looked for new content.
     if (!known && item.id === CHECK_RECORD) continue;
-    result.set(item.id, known ? (RECORD_RULES[item.id] || byVersion)(known, item, context) : item);
+    result.set(item.id, known ? ruleFor(item.id)(known, item, context) : item);
   }
   // A side with answers but no chests (a copy from before 1.12.0, or chests switched off) has not had them counted.
   const chests = result.get('chests');

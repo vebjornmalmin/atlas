@@ -3,11 +3,12 @@
   import ChestArt from './ChestArt.svelte';
   import {CHESTS} from './rules.js';
   import {unfinishedChest, waitingChests} from './record.js';
-  let {record, sessionId = '', onopen} = $props();
-  let unfinished = $derived(unfinishedChest(record));
+  // `chestId` shows one chest and nothing else, for what a game has just given.
+  let {record, sessionId = '', chestId = '', onopen} = $props();
+  let unfinished = $derived(chestId ? null : unfinishedChest(record));
   let waiting = $derived(waitingChests(record));
-  let mine = $derived(sessionId ? waiting.find(chest => chest.id === `chest:session:${sessionId}`) : null);
-  let chest = $derived(unfinished || mine || waiting[0] || null);
+  let mine = $derived(chestId ? waiting.find(chest => chest.id === chestId) : sessionId ? waiting.find(chest => chest.id === `chest:session:${sessionId}`) : null);
+  let chest = $derived(unfinished || mine || (chestId ? null : waiting[0]) || null);
   let others = $derived(waiting.filter(item => item !== chest).length);
 </script>
 

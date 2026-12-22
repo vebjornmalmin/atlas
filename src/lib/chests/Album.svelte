@@ -101,6 +101,7 @@
         <li><strong>Et emne sitter.</strong> Når grunnlaget sitter, får du en sølvkiste fra faget, med emnets eget kort. Når emnet sitter godt, får du en gullkiste.</li>
         <li><strong>Riktige svar.</strong> Hvert {ANSWERS_PER_CHEST}. riktige svar uten hjelp gir en trekiste, uansett hvilken quiz du tar.</li>
         <li><strong>Dager med øving.</strong> {DAY_MILESTONES.join(', ')} dager gir en stjernekiste, og så hver 50. dag. Dagene trenger ikke komme på rad, så en fridag koster ingenting.</li>
+        <li><strong>Spill.</strong> Første gang du fullfører et trinn i et spill, får du en trekiste. Spill gir høyst én kiste om dagen. Vinner du mer, kommer neste kiste dagen etter.</li>
       </ul>
       <p>Kister kan ikke kjøpes, og de går ikke ut på dato.</p>
       <h3>Sjansen for hvert kort</h3>
